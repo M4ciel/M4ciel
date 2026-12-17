@@ -1,15 +1,8 @@
 import ProfileImage from "../assets/profile.webp";
 import ProfileImageSm from "../assets/profile-sm.webp";
-import { Button } from "./ui/button";
-import { Separator } from "./ui/separator";
+import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, Separator } from "@/shared/ui";
 import { useTranslation } from "react-i18next";
 import { ArrowUpRight, Code2, Download, Github, Linkedin } from "lucide-react";
-import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuItem,
-	DropdownMenuTrigger,
-} from "./ui/dropdown-menu";
 import PT_DATA_CV from "../assets/files/pt/cv_dados.pdf";
 import PT_DEV_CV from "../assets/files/pt/cv_dev.pdf";
 import EN_DATA_CV from "../assets/files/en/cv_data.pdf";

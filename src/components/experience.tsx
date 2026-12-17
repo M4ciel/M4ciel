@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Badge } from "./ui/badge";
+import { Badge } from "@/shared/ui";
 import { Building2, CheckCircle2, MapPin } from "lucide-react";
 
 type ExperienceMetric = {

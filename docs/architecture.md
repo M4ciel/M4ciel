@@ -55,29 +55,37 @@ O alias `@` (= `src`) continua válido enquanto o código legado existir.
 
 ## Estado atual da migração
 
-Esta é a **PR 4 (esqueleto)**: só o bootstrap foi movido para `app/`
-(`main.tsx`, `App.tsx`, `providers/` com QueryClient e i18n, `styles/index.css`).
-As demais camadas existem vazias (`.gitkeep`). `index.html` aponta para `src/app/main.tsx`.
+Já migrados: o bootstrap (`app/`) e a camada `shared` (UI kit, utilitários e i18n).
+As camadas `pages`, `widgets`, `features` e `entities` ainda estão vazias (`.gitkeep`).
+`index.html` aponta para `src/app/main.tsx`.
 
 ```
 src/
 ├─ app/
 │  ├─ main.tsx          # entrada (index.html)
 │  ├─ App.tsx           # composição da página
-│  ├─ providers/        # QueryClient, i18n
+│  ├─ providers/        # QueryClient, I18nextProvider
 │  └─ styles/index.css  # estilos globais (Tailwind)
 ├─ pages/  widgets/  features/  entities/
-├─ shared/{ui,lib,api,config}/
-└─ components/ hooks/ interfaces/ lib/ locales/ assets/   # legacy
+├─ shared/
+│  ├─ ui/               # primitivos (button, badge, card, sheet...) — API: index.ts
+│  ├─ lib/              # utilitários (cn) — API: index.ts
+│  ├─ i18n/             # init do i18next + locales/{pt,en}/common.json — API: index.ts
+│  └─ api/  config/     # vazios (.gitkeep)
+└─ components/ hooks/ interfaces/ assets/   # legacy
 ```
+
+`shared` aceita segmentos próprios além de `ui/model/api/lib/config` (aqui, `i18n`), e
+seus segmentos podem se importar entre si, sempre pela API pública (`index.ts`).
+Importe sempre do segmento: `import { Button } from "@/shared/ui"`.
 
 ### Código `legacy`
 
-`components/`, `hooks/`, `interfaces/`, `lib/`, `locales/` e `assets/` ainda não foram
-migrados e formam, no lint, o elemento temporário **`legacy`**. Ele pode importar de
-qualquer camada (exceto `app`) e de si mesmo. Cada PR seguinte migra uma seção
-(1º commit `refactor:` move para FSD sem mudança visual; 2º commit `style:` redesign) e
-o `legacy` encolhe até ser removido da configuração do lint.
+`components/`, `hooks/`, `interfaces/` e `assets/` ainda não foram migrados e formam, no
+lint, o elemento temporário **`legacy`**. Ele pode importar de qualquer camada (exceto
+`app`) e de si mesmo, mas `shared` não pode importar dele. Cada PR seguinte migra uma
+seção (1º commit `refactor:` move para FSD sem mudança visual; 2º commit `style:`
+redesign) e o `legacy` encolhe até ser removido da configuração do lint.
 
 ## Verificação visual
 
