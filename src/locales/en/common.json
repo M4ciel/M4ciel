@@ -37,8 +37,8 @@
 		"kicker": "Who I am",
 		"title": "A brief introduction about me",
 		"paragraphs": {
-			"first": "I'm Caio Maciel, a Software Engineer with over 5 years of experience building robust, scalable and performance-driven solutions. I love data, well-crafted APIs and clean architecture, and that shows up in every project I build, from pipelines with Airflow, dbt and BigQuery to modern applications in TypeScript, Go and Python.",
-			"second": "Away from the keyboard I'm passionate about sports (mainly volleyball 🏐), music (from sertanejo to Bruno Mars 🎵), playing guitar and good conversations. I believe technology is a bridge, and my goal is to build paths that connect data, people and real results."
+			"first": "I'm Caio Maciel, a Software Engineer at John Deere since June 2026. Over more than 5 years in my career I've worked with data and fullstack development, building robust, scalable and performance-driven solutions, from pipelines with Airflow, dbt and BigQuery to applications in TypeScript, Go and Python. I like well-crafted APIs and clean architecture.",
+			"second": "Away from the keyboard I'm passionate about sports (mainly volleyball 🏐), music (from sertanejo to Bruno Mars 🎵), playing guitar and good conversations. I believe technology is a bridge, and my goal is to build paths that connect people, technology and real results."
 		},
 		"cards": {
 			"values": {
@@ -48,7 +48,7 @@
 				"items": [
 					"Radical transparency with stakeholders.",
 					"Impact and risk reduction guide every priority.",
-					"Reliable data first, hype later."
+					"Quality and reliability first, hype later."
 				]
 			},
 			"softSkills": {
@@ -76,7 +76,7 @@
 				"title": "Community impact",
 				"description": "Mentoring & volunteering",
 				"items": [
-					"Crafting talks for data and product communities.",
+					"Crafting talks for tech and product communities.",
 					"Volunteer mentoring for juniors and career switchers.",
 					"Supporting social projects with analytics and automation."
 				]
@@ -85,7 +85,7 @@
 		"cta": "View full journey",
 		"modal": {
 			"title": "Detailed timeline",
-			"subtitle": "A walkthrough of the projects that show how I deliver value with data and software."
+			"subtitle": "A walkthrough of the projects that show how I deliver value with software and data."
 		},
 		"imageAlt": "About section illustration"
 	},

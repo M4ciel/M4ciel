@@ -37,18 +37,18 @@
 		"kicker": "Quem eu sou",
 		"title": "Uma breve introdução sobre mim",
 		"paragraphs": {
-			"first": "Sou o Caio Maciel, Engenheiro de Software com mais de 5 anos de experiência construindo soluções robustas, escaláveis e voltadas para performance. Tenho paixão por dados, APIs bem feitas e arquitetura limpa, e isso se reflete nos projetos que desenvolvo, desde pipelines com Airflow, dbt e BigQuery até aplicações modernas em TypeScript, Go e Python.",
-			"second": "Fora do teclado, sou apaixonado por esportes (vôlei principalmente 🏐), música (de sertanejo a Bruno Mars 🎵), violão e boas conversas. Acredito que a tecnologia é uma ponte e meu objetivo é construir caminhos que conectem dados, pessoas e resultados reais."
+			"first": "Sou o Caio Maciel, Engenheiro de Software na John Deere desde junho de 2026. Ao longo de mais de 5 anos de carreira atuei com dados e desenvolvimento fullstack, construindo soluções robustas, escaláveis e voltadas para performance, de pipelines com Airflow, dbt e BigQuery a aplicações em TypeScript, Go e Python. Gosto de APIs bem feitas e arquitetura limpa.",
+			"second": "Fora do teclado, sou apaixonado por esportes (vôlei principalmente 🏐), música (de sertanejo a Bruno Mars 🎵), violão e boas conversas. Acredito que a tecnologia é uma ponte e meu objetivo é construir caminhos que conectem pessoas, tecnologia e resultados reais."
 		},
 		"cards": {
 			"values": {
 				"id": "values",
 				"title": "Valores",
-				"description": "Como tomo decisões com clientes",
+				"description": "Como tomo decisões no dia a dia",
 				"items": [
 					"Transparência radical com executivos e squads.",
 					"Decisões guiadas por impacto e redução de risco.",
-					"Foco obsessivo em dados confiáveis antes do hype."
+					"Qualidade e confiabilidade antes do hype."
 				]
 			},
 			"softSkills": {
@@ -76,7 +76,7 @@
 				"title": "Impacto na comunidade",
 				"description": "Mentorias e voluntariado",
 				"items": [
-					"Narrativas para talks em comunidades de dados e produto.",
+					"Narrativas para talks em comunidades de tecnologia e produto.",
 					"Mentoria voluntária para devs iniciantes e transições de carreira.",
 					"Projetos sociais pontuais com análise de dados e automação."
 				]
@@ -85,7 +85,7 @@
 		"cta": "Ver trajetória completa",
 		"modal": {
 			"title": "Timeline detalhada",
-			"subtitle": "Projetos e contextos que explicam como entrego valor em dados e software."
+			"subtitle": "Projetos e contextos que explicam como entrego valor em software e dados."
 		},
 		"imageAlt": "Imagem da seção sobre"
 	},
