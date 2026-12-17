@@ -1,4 +1,5 @@
-import HeroImage from "../assets/home-right.png";
+import ProfileImage from "../assets/profile.webp";
+import ProfileImageSm from "../assets/profile-sm.webp";
 import { Button } from "./ui/button";
 import { Separator } from "./ui/separator";
 import { useTranslation } from "react-i18next";
@@ -159,12 +160,18 @@ const Hero = () => {
 				</div>
 			</div>
 			<div className="relative flex justify-center">
-				<div className="absolute inset-0 rounded-[2.5rem] border border-white/10 bg-white/5 blur-3xl" />
-				<div className="relative flex aspect-square max-w-sm items-center justify-center rounded-[2.5rem]">
+				<div className="pointer-events-none absolute inset-x-6 top-10 bottom-0 rounded-full bg-gradient-to-br from-blue-500/30 via-sky-400/10 to-pink-400/20 blur-3xl" />
+				<div className="relative w-full max-w-xs sm:max-w-sm">
 					<img
-						src={HeroImage}
+						src={ProfileImage}
+						srcSet={`${ProfileImageSm} 480w, ${ProfileImage} 656w`}
+						sizes="(min-width: 640px) 384px, 320px"
+						width={656}
+						height={875}
 						alt={t("hero.altImg")}
-						className="mx-auto w-full object-contain"
+						fetchPriority="high"
+						decoding="async"
+						className="mx-auto h-auto w-full [mask-image:linear-gradient(to_bottom,black_82%,transparent)] object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.45)]"
 					/>
 				</div>
 			</div>
