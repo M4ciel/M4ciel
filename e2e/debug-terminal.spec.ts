@@ -14,6 +14,7 @@ test("sobe com os logs de boot e com o terminal sempre expandido", async ({ page
 	await expect(log(page)).toContainText(/boot\s+app mounted \(react \d+\.\d+\.\d+\)/);
 	await expect(log(page)).toContainText(/i18n\.init\s+lang \w+ · \d+ keys/);
 	await expect(log(page)).toContainText(/GET api\.github\.com\/users\/M4ciel\/repos\s+200\s+\d+ms/);
+	await expect(log(page)).toContainText(/section\.enter\s+#hero\s+visible after \d+\.\ds/);
 	await expect(terminal(page)).toBeVisible();
 	// Sem botão de recolher e sem nada focável dentro.
 	await expect(terminal(page).locator("a, button, input, textarea, select, [tabindex]")).toHaveCount(0);

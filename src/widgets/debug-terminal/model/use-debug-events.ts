@@ -61,8 +61,8 @@ export function useDebugEvents() {
 					if (!entry.isIntersecting || enteredSections.has(id)) continue;
 					enteredSections.add(id);
 					observer.unobserve(entry.target);
-					const ms = Math.round(performance.now() - t0);
-					logEvent("DEBUG", `section.enter  #${id}  in view after ${ms}ms`);
+					const seconds = ((performance.now() - t0) / 1000).toFixed(1);
+					logEvent("DEBUG", `section.enter  #${id}  visible after ${seconds}s`);
 				}
 			},
 			{ threshold: 0.15 },

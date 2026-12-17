@@ -118,7 +118,7 @@ fade + `translateY(4px)` em 120 ms.
 | --- | --- |
 | carregamento | `boot  app mounted (react 19.x)` · `i18n.init  lang pt · N keys` |
 | clique na navbar | `nav.click → #about (smooth scroll 700ms)` (tempo medido do scroll; loga ao terminar) |
-| seção entra na tela (1× por seção) | `section.enter  #about  in view after 4210ms` |
+| seção entra na tela (1× por seção) | `section.enter  #about  visible after 3.8s` |
 | troca de idioma | `i18n.switch  pt→en  N keys` (N = chaves do bundle do idioma) |
 | repositórios do GitHub | `GET api.github.com/users/M4ciel/repos  200  143ms` (ou `ERROR … 403` / `network error`) |
 | clique no CV | `download  cv.pdf (data\|dev)` |
@@ -126,7 +126,7 @@ fade + `translateY(4px)` em 120 ms.
 | hover em card de projeto | `project.hover  <repo>  stars:<n>` (debounce 300 ms, sem repetir o mesmo seguido) |
 
 Todas as durações e contagens são medidas de verdade. `section.enter` mede o tempo desde que as seções
-foram montadas até entrarem no viewport; **não** é tempo de build/render (por isso "in view after", e
+foram montadas até entrarem no viewport; **não** é tempo de build/render (por isso "visible after", e
 não "built in"). Se o GitHub já estiver em cache (TanStack Query, 1 h), não há `GET` na visita.
 
 ### Privacidade
