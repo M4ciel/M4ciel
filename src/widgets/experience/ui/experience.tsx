@@ -1,162 +1,138 @@
 import { useTranslation } from "react-i18next";
-import { useExperience } from "@/entities/experience";
-import { Badge } from "@/shared/ui";
-import { Building2, CheckCircle2, MapPin } from "lucide-react";
+import { shortHash, useExperience } from "@/entities/experience";
+import { cn } from "@/shared/lib";
+import { Badge, Card, LineNumbers } from "@/shared/ui";
 
+/**
+ * Experiência como `git log`: linha vertical com nós, a posição atual como
+ * `HEAD → main` e as anteriores como commits. Coluna única (alinhada à
+ * esquerda) em qualquer largura: lê como um log e não disputa espaço com a
+ * margem de números de linha.
+ */
 const Experience = () => {
 	const { t } = useTranslation();
-	const { items: sortedTimeline, formatPeriod } = useExperience();
+	const { items, formatPeriod } = useExperience();
+
 	return (
-		<section
-			className="relative mx-auto w-full px-4 pb-16 text-white lg:max-w-4xl lg:px-0 xl:max-w-7xl"
-			id="experience"
-		>
-			<div className="pointer-events-none absolute inset-0">
-				<div className="absolute left-10 top-0 h-64 w-64 rounded-full bg-blue-500/15 blur-[140px]" />
-				<div className="absolute bottom-0 right-10 h-64 w-64 rounded-full bg-purple-500/10 blur-[140px]" />
-			</div>
-			<div className="relative space-y-4 text-center">
-				<p className="text-xs font-semibold uppercase tracking-[0.6rem] text-blue-300">
-					{t("experience.kicker")}
-				</p>
-				<h2 className="text-3xl font-bold md:text-4xl">
-					{t("experience.title")}
-				</h2>
-				<p className="text-base text-zinc-300 md:text-lg">
-					{t("experience.subtitle")}
-				</p>
-			</div>
-			<div className="relative mt-12">
-				<span
-					aria-hidden
-					className="absolute left-4 top-0 h-full w-px bg-white/10 lg:left-1/2 lg:-translate-x-1/2"
-				/>
-				<div className="flex flex-col gap-10 lg:gap-16">
-					{sortedTimeline.map((item, index) => {
-						const isRightAligned = index % 2 === 0;
-						const patternElement = (
-							<div
-								aria-hidden
-								className="pointer-events-none relative h-48 w-48 overflow-hidden rounded-[2rem] border border-white/10 bg-black/40"
-							>
-								<div className="absolute inset-0 bg-[radial-gradient(circle,_rgba(59,130,246,0.15)_1px,transparent_1px)] bg-[size:16px_16px] opacity-60" />
-								<div className="absolute inset-3 rounded-[1.5rem] border border-dashed border-blue-400/30" />
-								<div className="absolute left-6 top-6 flex flex-col gap-2">
-									<span className="h-1.5 w-12 rounded-full bg-sky-400/50" />
-									<span className="h-1.5 w-16 rounded-full bg-blue-300/40" />
-									<span className="h-1.5 w-10 rounded-full bg-emerald-300/40" />
-								</div>
-								<div className="absolute right-6 top-8 grid gap-2">
-									<span className="h-2 w-2 rounded-full bg-blue-400/70" />
-									<span className="h-2 w-2 rounded-full bg-emerald-400/70" />
-									<span className="h-2 w-2 rounded-full bg-blue-200/70" />
-								</div>
-								<div className="absolute bottom-6 left-6 grid grid-cols-3 gap-2">
-									<span className="h-3 w-4 rounded-md bg-sky-400/40" />
-									<span className="h-3 w-4 rounded-md bg-blue-500/40" />
-									<span className="h-3 w-4 rounded-md bg-indigo-400/40" />
-									<span className="h-3 w-4 rounded-md bg-emerald-400/40" />
-									<span className="h-3 w-4 rounded-md bg-cyan-500/40" />
-									<span className="h-3 w-4 rounded-md bg-teal-400/40" />
-								</div>
-								<div className="absolute bottom-6 right-6 h-10 w-10 rounded-2xl border border-white/20 bg-gradient-to-br from-cyan-400/30 to-blue-600/40 opacity-70 blur-[2px]" />
-							</div>
-						);
+		<section id="experience" className="relative w-full py-16 text-fg">
+			<LineNumbers count={160} data-testid="experience-line-numbers" />
+
+			<div className="mx-auto w-full max-w-6xl space-y-8 px-6 lg:pl-24">
+				<header className="reveal space-y-4">
+					<div className="flex items-center gap-3 font-mono text-xs">
+						<span aria-hidden="true" className="text-fg-muted">
+							03
+						</span>
+						<span aria-hidden="true" className="h-px w-12 bg-border-strong" />
+						<span className="text-brand-ink">
+							<span aria-hidden="true">{"// "}</span>
+							{t("experience.label")}
+						</span>
+					</div>
+					<h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
+						{t("experience.title")}
+					</h2>
+					<p className="max-w-3xl text-base text-fg-muted md:text-lg">
+						{t("experience.subtitle")}
+					</p>
+					<p aria-hidden="true" className="font-mono text-sm text-fg-muted">
+						<span className="text-brand-ink">$</span> git log --oneline --graph
+					</p>
+				</header>
+
+				<ol className="relative max-w-4xl space-y-4 before:absolute before:top-3 before:bottom-3 before:left-[5px] before:w-px before:bg-border-strong">
+					{items.map((item) => {
+						const isHead = item.period.end === null;
 						return (
-							<div
-								key={item.id}
-								className="relative flex flex-col gap-6 lg:flex-row lg:items-stretch"
-							>
-								<span className="absolute left-4 top-10 flex h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full border-2 border-blue-500 bg-zinc-900 lg:left-1/2 lg:-translate-x-1/2">
-									<span className="h-2 w-2 rounded-full bg-blue-400" />
-								</span>
-								{isRightAligned && (
-									<div className="hidden lg:flex lg:w-1/2 lg:justify-end">
-										{patternElement}
-									</div>
-								)}
-								<article
-									className={`relative w-full rounded-3xl border border-white/10 bg-white/5 p-6 pl-10 shadow-xl shadow-black/20 backdrop-blur lg:w-1/2 lg:p-8 ${isRightAligned ? "lg:ml-8 lg:pl-10 lg:pr-6" : "lg:mr-8 lg:pl-6 lg:pr-10"}`}
+							<li key={item.id} className="relative pl-8">
+								{/* nó do commit na linha vertical */}
+								<span
+									aria-hidden="true"
+									className={cn(
+										"absolute top-6 left-0 size-[11px] rounded-full border-2",
+										isHead ? "border-brand bg-brand" : "border-border-strong bg-bg",
+									)}
+								/>
+								<Card
+									className={cn(
+										"reveal gap-3 px-5 py-5 transition-colors hover:border-brand/40",
+										isHead && "border-brand/60",
+									)}
 								>
-									<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-										<div className="flex flex-wrap items-center gap-3">
-											<Badge className="border-blue-500/40 bg-blue-500/10 text-xs uppercase tracking-wider text-blue-200">
-												{item.badge}
-											</Badge>
-											<Badge variant="outline" className="border-white/30 text-white">
-												{item.company}
-											</Badge>
-											<span className="flex items-center gap-1 text-sm text-zinc-300">
-												<Building2 className="size-4" />
-												{item.role}
+									<div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-fg-muted">
+										<span aria-hidden="true" data-testid="exp-hash" className="text-brand-ink">
+											{shortHash(item.id)}
+										</span>
+										{isHead && (
+											<span
+												aria-hidden="true"
+												className="rounded border border-brand/50 px-1.5 py-0.5 text-brand-ink"
+											>
+												HEAD → main
 											</span>
-										</div>
-										<div className="flex flex-wrap items-center gap-3 text-sm text-zinc-400">
-											<span>{formatPeriod(item.period)}</span>
-											<span className="flex items-center gap-1 text-zinc-400">
-												<MapPin className="size-4" />
-												{item.location}
-											</span>
-										</div>
+										)}
+										<span>{formatPeriod(item.period)}</span>
+										<span>· {item.location}</span>
+										<Badge variant="secondary">{item.badge}</Badge>
 									</div>
 
-									<p className="mt-4 text-base text-zinc-200">
-										{item.context}
-									</p>
+									<h3 className="text-lg font-semibold tracking-tight md:text-xl">
+										<span aria-hidden="true" className="font-mono text-fg-muted">
+											feat:{" "}
+										</span>
+										{item.role} — {item.company}
+									</h3>
 
-									<ul className="mt-6 space-y-2 text-sm text-zinc-100">
+									<p className="text-sm text-fg-muted md:text-base">{item.context}</p>
+
+									<ul className="space-y-1.5 text-sm text-fg">
 										{item.achievements.map((achievement) => (
 											<li
 												key={`${item.id}-${achievement}`}
-												className="flex items-start gap-2"
+												className="flex items-start gap-2.5"
 											>
-												<CheckCircle2 className="mt-0.5 size-4 text-emerald-400" />
+												<span
+													aria-hidden="true"
+													className="mt-2 size-1 shrink-0 rounded-full bg-brand"
+												/>
 												<span>{achievement}</span>
 											</li>
 										))}
 									</ul>
 
 									{item.metrics.length > 0 && (
-										<div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+										<div
+											data-testid="exp-metrics"
+											className="grid grid-cols-3 gap-2 pt-1 sm:gap-3"
+										>
 											{item.metrics.map((metric) => (
 												<div
 													key={`${item.id}-${metric.label}`}
-													className="rounded-2xl border border-white/10 bg-black/30 p-4 text-center"
+													className="rounded-lg border border-border bg-glass px-2.5 py-2 sm:px-3"
 												>
-													<p className="text-3xl font-bold text-blue-300">
+													<p className="font-mono text-base font-semibold [overflow-wrap:anywhere] text-fg sm:text-lg">
 														{metric.value}
 													</p>
-													<p className="text-xs uppercase tracking-[0.3rem] text-zinc-400">
-														{metric.label}
-													</p>
+													<p className="font-mono text-[11px] leading-snug text-fg-muted sm:text-xs">{metric.label}</p>
 												</div>
 											))}
 										</div>
 									)}
 
 									{item.stack.length > 0 && (
-										<div className="mt-6 flex flex-wrap gap-2">
+										<ul data-testid="exp-stack" className="flex flex-wrap gap-2 pt-1">
 											{item.stack.map((tech) => (
-												<Badge
-													key={`${item.id}-${tech}`}
-													variant="outline"
-													className="border-white/20 bg-white/5 text-xs text-zinc-100"
-												>
-													{tech}
-												</Badge>
+												<li key={`${item.id}-${tech}`}>
+													<Badge variant="outline">{tech}</Badge>
+												</li>
 											))}
-										</div>
+										</ul>
 									)}
-								</article>
-								{!isRightAligned && (
-									<div className="hidden lg:flex lg:w-1/2 lg:justify-start">
-										{patternElement}
-									</div>
-								)}
-							</div>
+								</Card>
+							</li>
 						);
 					})}
-				</div>
+				</ol>
 			</div>
 		</section>
 	);

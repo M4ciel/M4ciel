@@ -88,7 +88,7 @@
 		}
 	},
 	"experience": {
-		"kicker": "Trajetória",
+		"label": "EXPERIÊNCIA · git log",
 		"title": "Experiências que constroem narrativa antes das stacks",
 		"subtitle": "Cada fase mistura liderança, entrega e confiabilidade em dados para que o mergulho técnico faça sentido.",
 		"present": "Atualmente",
