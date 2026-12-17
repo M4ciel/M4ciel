@@ -182,33 +182,37 @@ const Experience = () => {
 										))}
 									</ul>
 
-									<div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-										{item.metrics.map((metric) => (
-											<div
-												key={`${item.id}-${metric.label}`}
-												className="rounded-2xl border border-white/10 bg-black/30 p-4 text-center"
-											>
-												<p className="text-3xl font-bold text-blue-300">
-													{metric.value}
-												</p>
-												<p className="text-xs uppercase tracking-[0.3rem] text-zinc-400">
-													{metric.label}
-												</p>
-											</div>
-										))}
-									</div>
+									{item.metrics.length > 0 && (
+										<div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+											{item.metrics.map((metric) => (
+												<div
+													key={`${item.id}-${metric.label}`}
+													className="rounded-2xl border border-white/10 bg-black/30 p-4 text-center"
+												>
+													<p className="text-3xl font-bold text-blue-300">
+														{metric.value}
+													</p>
+													<p className="text-xs uppercase tracking-[0.3rem] text-zinc-400">
+														{metric.label}
+													</p>
+												</div>
+											))}
+										</div>
+									)}
 
-									<div className="mt-6 flex flex-wrap gap-2">
-										{item.stack.map((tech) => (
-											<Badge
-												key={`${item.id}-${tech}`}
-												variant="outline"
-												className="border-white/20 bg-white/5 text-xs text-zinc-100"
-											>
-												{tech}
-											</Badge>
-										))}
-									</div>
+									{item.stack.length > 0 && (
+										<div className="mt-6 flex flex-wrap gap-2">
+											{item.stack.map((tech) => (
+												<Badge
+													key={`${item.id}-${tech}`}
+													variant="outline"
+													className="border-white/20 bg-white/5 text-xs text-zinc-100"
+												>
+													{tech}
+												</Badge>
+											))}
+										</div>
+									)}
 								</article>
 								{!isRightAligned && (
 									<div className="hidden lg:flex lg:w-1/2 lg:justify-start">
