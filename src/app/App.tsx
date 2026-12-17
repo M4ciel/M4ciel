@@ -1,6 +1,6 @@
 import { About } from "@/widgets/about";
 import Contacts from "@/components/contacts";
-import Experience from "@/components/experience";
+import { Experience } from "@/widgets/experience";
 import DataJourney from "@/components/data-journey";
 import { Hero } from "@/widgets/hero";
 import { Navbar } from "@/widgets/navbar";
