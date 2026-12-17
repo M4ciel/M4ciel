@@ -33,7 +33,7 @@
 		"altImg": "Caio Maciel"
 	},
 	"about": {
-		"kicker": "Who I am",
+		"label": "ABOUT",
 		"title": "A brief introduction about me",
 		"paragraphs": {
 			"first": "I'm Caio Maciel, a Software Engineer at John Deere since June 2026. Over more than 5 years in my career I've worked with data and fullstack development, building robust, scalable and performance-driven solutions, from pipelines with Airflow, dbt and BigQuery to applications in TypeScript, Go and Python. I like well-crafted APIs and clean architecture.",
@@ -85,8 +85,7 @@
 		"modal": {
 			"title": "Detailed timeline",
 			"subtitle": "A walkthrough of the projects that show how I deliver value with software and data."
-		},
-		"imageAlt": "About section illustration"
+		}
 	},
 	"experience": {
 		"kicker": "Trajectory",

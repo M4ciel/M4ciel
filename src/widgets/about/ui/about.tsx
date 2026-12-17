@@ -1,8 +1,6 @@
-import { type JSX } from "react";
+import { Globe, Heart, Sparkles, UsersRound, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import AboutImage from "../assets/about-us.png";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/shared/ui";
-import { Globe, Heart, Sparkles, UsersRound } from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, LineNumbers } from "@/shared/ui";
 
 type AboutCard = {
 	id: string;
@@ -11,11 +9,11 @@ type AboutCard = {
 	items: string[];
 };
 
-const cardIcons: Record<string, JSX.Element> = {
-	values: <Sparkles className="size-5 text-blue-300" />,
-	softSkills: <UsersRound className="size-5 text-emerald-300" />,
-	hobbies: <Heart className="size-5 text-pink-300" />,
-	community: <Globe className="size-5 text-amber-300" />,
+const CARD_ICONS: Record<string, LucideIcon> = {
+	values: Sparkles,
+	softSkills: UsersRound,
+	hobbies: Heart,
+	community: Globe,
 };
 
 const About = () => {
@@ -26,63 +24,65 @@ const About = () => {
 	const cards = Object.values(cardsTranslation ?? {});
 
 	return (
-		<section
-			className="relative mx-auto grid w-full grid-cols-1 items-center gap-10 px-4 pt-4 pb-16 text-white md:grid-cols-2 lg:max-w-4xl lg:px-0 xl:max-w-7xl"
-			id="about"
-		>
-			<div className="pointer-events-none absolute inset-0">
-				<div className="absolute top-0 left-0 h-64 w-64 rounded-full bg-blue-500/15 blur-[120px]" />
-				<div className="absolute right-0 bottom-0 h-64 w-64 rounded-full bg-pink-400/15 blur-[120px]" />
-			</div>
-			<img
-				src={AboutImage}
-				alt={t("about.imageAlt")}
-				className="relative mx-auto hidden rounded-[2rem] md:flex"
-			/>
-			<div className="relative w-full space-y-6 text-start">
-				<div className="space-y-2">
-					<p className="text-xs font-semibold tracking-[0.6rem] text-blue-300 uppercase">
-						{t("about.kicker")}
-					</p>
-					<h3 className="text-3xl font-bold uppercase">
+		<section id="about" className="relative w-full py-16 text-fg">
+			<LineNumbers count={50} data-testid="about-line-numbers" />
+
+			<div className="mx-auto w-full max-w-6xl space-y-8 px-6 lg:pl-24">
+				<header className="reveal space-y-4">
+					{/* Rótulo de seção: o número e a linha são decoração */}
+					<div className="flex items-center gap-3 font-mono text-xs">
+						<span aria-hidden="true" className="text-fg-muted">
+							02
+						</span>
+						<span aria-hidden="true" className="h-px w-12 bg-border-strong" />
+						<span className="text-brand-ink">
+							<span aria-hidden="true">{"// "}</span>
+							{t("about.label")}
+						</span>
+					</div>
+					<h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
 						{t("about.title")}
-					</h3>
-					<p className="text-lg text-zinc-300">
+					</h2>
+					<p className="max-w-3xl text-base text-fg-muted md:text-lg">
 						{t("about.paragraphs.first")}
 					</p>
-				</div>
-				<div className="grid gap-4 sm:grid-cols-2">
-					{cards.map((card) => (
-						<Card
-							key={card.id}
-							className="group border-white/10 bg-white/5 text-white shadow-xl shadow-black/20 backdrop-blur"
-						>
-							<CardHeader className="flex flex-row items-center gap-3 border-b border-white/5 pb-4">
-								<div className="flex size-12 items-center justify-center rounded-2xl border border-white/10 bg-white/10 transition group-hover:border-blue-400/40 group-hover:bg-blue-500/10">
-									{cardIcons[card.id] ?? cardIcons.values}
-								</div>
-								<div>
-									<CardTitle className="text-base font-semibold tracking-wide uppercase">
-										{card.title}
-									</CardTitle>
-									<CardDescription className="text-xs text-zinc-400">
-										{card.description}
-									</CardDescription>
-								</div>
-							</CardHeader>
-							<CardContent className="space-y-2 pt-4 text-sm text-zinc-100">
-								{card.items.map((item) => (
-									<p
-										key={`${card.id}-${item}`}
-										className="flex items-start gap-2"
-									>
-										<span className="mt-1 size-1.5 rounded-full bg-blue-300" />
-										<span>{item}</span>
-									</p>
-								))}
-							</CardContent>
-						</Card>
-					))}
+				</header>
+
+				<div className="grid gap-4 md:grid-cols-2">
+					{cards.map((card) => {
+						const Icon = CARD_ICONS[card.id] ?? Sparkles;
+						return (
+							<Card
+								key={card.id}
+								className="reveal gap-4 py-5 transition-colors hover:border-brand/40"
+							>
+								<CardHeader className="flex-row items-center gap-3 px-5">
+									<span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-glass text-brand-ink">
+										<Icon className="size-4" aria-hidden="true" />
+									</span>
+									<div className="space-y-1">
+										<CardTitle className="text-sm font-semibold">{card.title}</CardTitle>
+										<CardDescription className="font-mono text-xs">
+											{card.description}
+										</CardDescription>
+									</div>
+								</CardHeader>
+								<CardContent className="px-5">
+									<ul className="space-y-2 text-sm text-fg">
+										{card.items.map((item) => (
+											<li key={`${card.id}-${item}`} className="flex items-start gap-2.5">
+												<span
+													aria-hidden="true"
+													className="mt-2 size-1 shrink-0 rounded-full bg-brand"
+												/>
+												<span>{item}</span>
+											</li>
+										))}
+									</ul>
+								</CardContent>
+							</Card>
+						);
+					})}
 				</div>
 			</div>
 		</section>

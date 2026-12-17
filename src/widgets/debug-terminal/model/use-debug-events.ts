@@ -54,6 +54,10 @@ export function useDebugEvents() {
 
 		// Seção entrando na tela: uma vez por seção. O tempo é desde que as
 		// seções foram montadas até aparecerem no viewport (não é tempo de build).
+		// O terminal fixo cobre o rodapé da viewport: só conta como "visível" o que
+		// aparece acima dele.
+		const terminalHeight =
+			parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--terminal-h")) || 0;
 		const observer = new IntersectionObserver(
 			(entries) => {
 				for (const entry of entries) {
@@ -65,7 +69,7 @@ export function useDebugEvents() {
 					logEvent("DEBUG", `section.enter  #${id}  visible after ${seconds}s`);
 				}
 			},
-			{ threshold: 0.15 },
+			{ threshold: 0.15, rootMargin: `0px 0px -${terminalHeight}px 0px` },
 		);
 		for (const id of SECTION_IDS) {
 			const element = document.getElementById(id);

@@ -181,6 +181,25 @@ section[id] {
 	text-transform: uppercase;
 }
 
+/* Entrada suave ao rolar (fade + 8px), só CSS e só onde há scroll-driven animations;
+   sem suporte ou com movimento reduzido o conteúdo simplesmente aparece. */
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.reveal {
+			animation: reveal-in linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 35%;
+		}
+	}
+}
+
+@keyframes reveal-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+
 /* Cursor de bloco lima (marca da navbar, nome do hero). Pisca só sem movimento reduzido. */
 .cursor-block {
 	display: inline-block;
