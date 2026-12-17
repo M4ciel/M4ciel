@@ -14,10 +14,35 @@ export const SECTIONS = [
 export const shotsDir = (project: string) =>
 	`.shots/${process.env.SHOTS_NAME ?? "current"}/${project}`;
 
-/** Esconde a navbar fixa (nav.fixed) para não aparecer no meio dos prints. */
-export async function hideNavbar(page: Page) {
-	await page.addStyleTag({
-		content: "nav.fixed { visibility: hidden !important; }",
+/**
+ * Esconde elementos flutuantes (navbar, botão scroll-to-top etc.) para não
+ * aparecerem no meio dos prints. Chame antes de cada captura: alguns surgem só
+ * depois do scroll. Elementos com position fixed/sticky ganham visibility:hidden.
+ */
+export async function hideFloating(page: Page) {
+	await page.evaluate(() => {
+		if (!document.getElementById("shots-hide-floating")) {
+			const style = document.createElement("style");
+			style.id = "shots-hide-floating";
+			style.textContent =
+				"nav.fixed, [data-shots-hidden] { visibility: hidden !important; }";
+			document.head.appendChild(style);
+		}
+		const mark = () => {
+			for (const el of document.querySelectorAll<HTMLElement>("body *")) {
+				const pos = getComputedStyle(el).position;
+				if (pos === "fixed" || pos === "sticky") {
+					el.setAttribute("data-shots-hidden", "");
+				}
+			}
+		};
+		mark();
+		// Elementos montados depois (ex.: botão que aparece após o scroll).
+		const w = window as unknown as { __shotsObs?: MutationObserver };
+		if (!w.__shotsObs) {
+			w.__shotsObs = new MutationObserver(mark);
+			w.__shotsObs.observe(document.body, { childList: true, subtree: true });
+		}
 	});
 }
 
