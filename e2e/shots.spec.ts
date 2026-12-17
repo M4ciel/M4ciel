@@ -3,6 +3,7 @@ import {
 	SECTIONS,
 	hideFloating,
 	makeDeterministic,
+	normalizeTerminalForShot,
 	scrollThrough,
 	shotsDir,
 } from "./helpers";
@@ -16,10 +17,11 @@ test("screenshots: página inteira e por seção", async ({ page }, testInfo) =>
 	await page.evaluate(() => window.scrollTo(0, 0));
 	await page.waitForTimeout(800);
 
-	// Viewport do topo, com a navbar visível.
+	// Viewport do topo, com a navbar e o terminal de debug visíveis.
+	await normalizeTerminalForShot(page);
 	await page.screenshot({ path: `${dir}/top.png` });
 
-	// Daqui em diante navbar, botão scroll-to-top e outros fixed/sticky ficam ocultos.
+	// Daqui em diante navbar, terminal, botão scroll-to-top e outros fixed/sticky ficam ocultos.
 	await hideFloating(page);
 	await page.screenshot({ path: `${dir}/full.png`, fullPage: true });
 

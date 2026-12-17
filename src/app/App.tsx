@@ -8,12 +8,14 @@ import Projects from "@/components/projects";
 import Techs from "@/components/techs";
 import ScrollToTopButton from "@/components/scroll-to-top-button";
 import Footer from "@/components/footer";
+import { DebugTerminal } from "@/widgets/debug-terminal";
 
 function App() {
 	return (
 		<>
 			<Navbar />
-			<div className="relative min-h-screen overflow-hidden bg-slate-950 text-white">
+			{/* pb: reserva o espaço do terminal fixo para o rodapé não ficar atrás dele */}
+			<div className="relative min-h-screen overflow-hidden bg-slate-950 pb-[var(--terminal-h)] text-white">
 				<div className="pointer-events-none absolute inset-0">
 					<div className="absolute -top-32 left-0 h-96 w-96 rounded-full bg-blue-500/20 blur-[140px]" />
 					<div className="absolute top-1/2 right-0 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-emerald-500/20 blur-[140px]" />
@@ -31,6 +33,7 @@ function App() {
 					<ScrollToTopButton />
 				</div>
 			</div>
+			<DebugTerminal />
 		</>
 	);
 }

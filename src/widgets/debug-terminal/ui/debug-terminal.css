@@ -1,0 +1,175 @@
+/*
+ * Terminal de debug (rodapé fixo). Usa só tokens de theme.css.
+ * Altura: var(--terminal-h) (112px mobile, 190px >= 768px).
+ */
+.debug-terminal {
+	position: fixed;
+	inset-inline: 0;
+	bottom: 0;
+	z-index: 40; /* abaixo da navbar e dos sheets (z-50) */
+	height: var(--terminal-h);
+	display: flex;
+	flex-direction: column;
+	font-family: var(--font-mono);
+	--line: 18px; /* altura de cada linha */
+	--lines: 4; /* linhas visíveis (mobile) */
+	font-size: 10px;
+	line-height: var(--line);
+	color: var(--text-muted);
+	/* Vidro leve, mas bem opaco (94%): o painel passa sobre áreas claras (ilustração
+	   do About) e o texto precisa manter contraste AA. */
+	background: color-mix(in oklab, var(--bg) 94%, transparent);
+	-webkit-backdrop-filter: blur(12px) saturate(1.1);
+	backdrop-filter: blur(12px) saturate(1.1);
+	border-top: 1px solid var(--border-strong);
+	user-select: none;
+}
+
+@media (min-width: 768px) {
+	.debug-terminal {
+		--line: 20px;
+		--lines: 7; /* linhas visíveis (desktop) */
+		font-size: 12px;
+	}
+}
+
+.debug-terminal__bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	height: 24px;
+	flex: none;
+	padding-inline: 1rem;
+	border-bottom: 1px solid var(--border);
+	font-size: 10px;
+	letter-spacing: 0.04em;
+}
+
+@media (min-width: 768px) {
+	.debug-terminal__bar {
+		height: 28px;
+		padding-inline: 1.5rem;
+		font-size: 11px;
+	}
+}
+
+.debug-terminal__status {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.debug-terminal__dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 999px;
+	background: var(--brand);
+	flex: none;
+}
+
+.debug-terminal__dot[data-state="error"] {
+	background: var(--destructive-ink);
+}
+
+.debug-terminal__tabs {
+	display: inline-flex;
+	gap: 1rem;
+	flex: none;
+}
+
+.debug-terminal__tab {
+	padding-block: 2px;
+	border-bottom: 1px solid transparent;
+	color: color-mix(in oklab, var(--text-muted) 80%, transparent);
+}
+
+.debug-terminal__tab[data-active="true"] {
+	color: var(--text);
+	border-bottom-color: var(--brand);
+}
+
+.debug-terminal__body {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	align-items: center; /* centra a janela de linhas na sobra de altura */
+	padding-inline: 1rem;
+}
+
+@media (min-width: 768px) {
+	.debug-terminal__body {
+		padding-inline: 1.5rem;
+	}
+}
+
+.debug-terminal__lines {
+	width: 100%;
+	height: calc(var(--lines) * var(--line));
+	overflow: hidden; /* sem barra e sem região rolável focável; auto-scroll por código */
+}
+
+.debug-terminal__line {
+	white-space: pre;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.debug-terminal__time,
+.debug-terminal__line[data-level="DEBUG"] {
+	/* 80% do text-muted: 60% não passa em AA (ver docs/design.md) */
+	color: color-mix(in oklab, var(--text-muted) 80%, transparent);
+}
+
+.debug-terminal__line[data-level="INFO"] {
+	color: var(--text-muted);
+}
+
+.debug-terminal__line[data-level="OK"] .debug-terminal__level,
+.debug-terminal__line[data-level="OK"] .debug-terminal__message {
+	color: var(--brand-ink);
+}
+
+.debug-terminal__line[data-level="WARN"],
+.debug-terminal__line[data-level="ERROR"] {
+	color: var(--destructive-ink);
+}
+
+.debug-terminal__line[data-level="ERROR"] .debug-terminal__level {
+	font-weight: 700;
+}
+
+.debug-terminal__cursor {
+	color: var(--text-muted);
+}
+
+/* Animações só para quem não pediu movimento reduzido. */
+@media (prefers-reduced-motion: no-preference) {
+	.debug-terminal__line {
+		animation: debug-terminal-in 120ms var(--ease-out-soft) both;
+	}
+
+	.debug-terminal__cursor {
+		animation: debug-terminal-blink 1.1s steps(1) infinite;
+	}
+}
+
+@keyframes debug-terminal-in {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes debug-terminal-blink {
+	50% {
+		opacity: 0;
+	}
+}

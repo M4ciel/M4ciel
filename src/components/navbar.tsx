@@ -1,5 +1,6 @@
 import { Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/shared/ui";
+import { logEvent } from "@/shared/lib";
 import { LanguageSwitcher } from "./language-switcher";
 import { useTranslation } from "react-i18next";
 import { useState, type MouseEvent } from "react";
@@ -15,7 +16,11 @@ const Navbar = () => {
 		{ id: "contact", label: t("navbar.contact") },
 	];
 
-	const smoothScrollTo = (targetPosition: number, duration = 700) => {
+	const smoothScrollTo = (
+		targetPosition: number,
+		duration = 700,
+		onDone?: () => void,
+	) => {
 		const start = window.scrollY;
 		const distance = targetPosition - start;
 		let startTime: number | null = null;
@@ -36,6 +41,8 @@ const Navbar = () => {
 			});
 			if (progress < 1) {
 				requestAnimationFrame(animationStep);
+			} else {
+				onDone?.();
 			}
 		};
 
@@ -52,7 +59,11 @@ const Navbar = () => {
 		const NAVBAR_OFFSET = 80;
 		const targetPosition =
 			target.getBoundingClientRect().top + window.scrollY - NAVBAR_OFFSET;
-		smoothScrollTo(targetPosition);
+		const startedAt = performance.now();
+		smoothScrollTo(targetPosition, 700, () => {
+			const ms = Math.round(performance.now() - startedAt);
+			logEvent("INFO", `nav.click → #${targetId} (smooth scroll ${ms}ms)`);
+		});
 		setIsMenuOpen(false);
 	};
 

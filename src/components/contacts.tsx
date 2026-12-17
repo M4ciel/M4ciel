@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/shared/ui";
+import { logEvent } from "@/shared/lib";
 import { CalendarDays, Loader2, SendHorizontal } from "lucide-react";
 
 type ContactFormFields = {
@@ -53,15 +54,21 @@ const Contacts = () => {
 		setErrors(validationErrors);
 
 		if (Object.keys(validationErrors).length > 0) {
+			// Só a contagem de campos inválidos: nunca o conteúdo digitado.
+			logEvent("WARN", `form.invalid  ${Object.keys(validationErrors).length} fields`);
 			return;
 		}
 
 		if (!formEndpoint) {
 			setStatus("missingEndpoint");
+			logEvent("WARN", "POST /contact  skipped (endpoint not configured)");
 			return;
 		}
 
 		setIsSubmitting(true);
+		const startedAt = performance.now();
+		const elapsed = () => Math.round(performance.now() - startedAt);
+		let logged = false;
 
 		try {
 			const response = await fetch(formEndpoint, {
@@ -74,13 +81,17 @@ const Contacts = () => {
 			});
 
 			if (!response.ok) {
+				logged = true;
+				logEvent("ERROR", `POST /contact  ${response.status}  ${elapsed()}ms`);
 				throw new Error("Failed to submit form");
 			}
 
+			logEvent("OK", `POST /contact  ${response.status}  ${elapsed()}ms`);
 			setStatus("success");
 			setFormData(initialFormState);
 		} catch (error) {
 			console.error(error);
+			if (!logged) logEvent("ERROR", `POST /contact  network error  ${elapsed()}ms`);
 			setStatus("error");
 		} finally {
 			setIsSubmitting(false);
