@@ -1,7 +1,7 @@
 import { Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/shared/ui";
 import { logEvent } from "@/shared/lib";
-import { LanguageSwitcher } from "./language-switcher";
+import { LanguageSwitcher } from "@/features/language-switcher";
 import { useTranslation } from "react-i18next";
 import { useState, type MouseEvent } from "react";
 
