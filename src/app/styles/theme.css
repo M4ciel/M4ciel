@@ -1,0 +1,175 @@
+/*
+ * Design tokens — ver docs/design.md.
+ *
+ * Direção: neutros + UM destaque. Para trocar a cor de destaque, edite só o
+ * bloco "Destaque" abaixo (`--brand`, `--brand-contrast`, `--brand-ink`).
+ * Tema escuro é o padrão; os tokens do tema claro já existem em
+ * `[data-theme="light"]` (ainda sem toggle).
+ */
+
+:root {
+	/* ── Destaque (único) ───────────────────────────── */
+	--brand: #a3e635; /* preenchimento: botões, foco, marcadores */
+	--brand-contrast: #0b0f05; /* texto/ícone sobre --brand */
+	--brand-ink: #a3e635; /* destaque usado como texto sobre o fundo */
+
+	/* ── Neutros (tema escuro) ──────────────────────── */
+	--bg: #09090b;
+	--surface: #111113;
+	--surface-hover: #1b1b1f;
+	--surface-glass: rgb(255 255 255 / 0.04);
+	--border: rgb(255 255 255 / 0.1);
+	--border-strong: rgb(255 255 255 / 0.2);
+	--text: #f4f4f5;
+	--text-muted: #a1a1aa;
+	--input: rgb(255 255 255 / 0.15);
+	--destructive: #dc2626; /* texto branco sobre ele: 4.8:1 */
+
+	/* ── Raio base (os demais derivam dele em @theme) ─ */
+	--radius: 0.625rem;
+
+	/* ── Motion ─────────────────────────────────────── */
+	--duration-fast: 120ms;
+	--duration-base: 180ms;
+	--duration-slow: 280ms;
+	--ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+	/* ── Ponte para os primitivos (shadcn) ──────────── */
+	--background: var(--bg);
+	--foreground: var(--text);
+	--card: var(--surface);
+	--card-foreground: var(--text);
+	--popover: var(--surface);
+	--popover-foreground: var(--text);
+	--primary: var(--brand);
+	--primary-foreground: var(--brand-contrast);
+	--secondary: var(--surface-hover);
+	--secondary-foreground: var(--text);
+	--muted: var(--surface-hover);
+	--muted-foreground: var(--text-muted);
+	--accent: var(--surface-hover);
+	--accent-foreground: var(--text);
+	--ring: var(--brand);
+
+	font-family: var(--font-sans);
+	line-height: 1.5;
+	font-weight: 400;
+	color-scheme: dark;
+	color: var(--text);
+	background-color: var(--bg);
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* Tema claro: tokens prontos, sem toggle ainda. */
+[data-theme="light"] {
+	--brand-contrast: #0b0f05;
+	--brand-ink: #4d7c0f; /* lime-700: o --brand puro não tem contraste como texto no claro */
+	--bg: #fafafa;
+	--surface: #ffffff;
+	--surface-hover: #f0f0f2;
+	--surface-glass: rgb(255 255 255 / 0.7);
+	--border: rgb(0 0 0 / 0.1);
+	--border-strong: rgb(0 0 0 / 0.2);
+	--text: #18181b;
+	--text-muted: #52525b;
+	--input: rgb(0 0 0 / 0.15);
+	--destructive: #b91c1c;
+	--ring: var(--brand-ink); /* o lima puro não tem 3:1 sobre fundo claro */
+	color-scheme: light;
+}
+
+@theme inline {
+	/* Cores semânticas → utilitários bg-bg, bg-surface, bg-glass, text-fg, text-fg-muted,
+	   text-brand-ink, bg-brand, border-border... */
+	--color-bg: var(--bg);
+	--color-surface: var(--surface);
+	--color-surface-hover: var(--surface-hover);
+	--color-glass: var(--surface-glass);
+	--color-border: var(--border);
+	--color-border-strong: var(--border-strong);
+	--color-fg: var(--text);
+	--color-fg-muted: var(--text-muted);
+	--color-brand: var(--brand);
+	--color-brand-contrast: var(--brand-contrast);
+	--color-brand-ink: var(--brand-ink);
+
+	/* Nomes usados pelos primitivos shadcn */
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+
+	/* Raios */
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+
+	/* Motion: `transition` do Tailwind passa a usar estes valores */
+	--default-transition-duration: var(--duration-base);
+	--default-transition-timing-function: var(--ease-out-soft);
+	--ease-soft: var(--ease-out-soft);
+}
+
+@theme {
+	/* Fontes: só stacks do sistema (sem pacote de fonte). */
+	--font-sans: system-ui, Avenir, Helvetica, Arial, sans-serif;
+	--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+		"Liberation Mono", "Courier New", monospace;
+
+	/* Sombras */
+	--shadow-soft: 0 1px 2px rgb(0 0 0 / 0.35);
+	--shadow-lift: 0 10px 30px -12px rgb(0 0 0 / 0.65);
+
+	/* Espaçamento: ritmo vertical entre seções (py-section) */
+	--spacing-section: 5rem;
+}
+
+/* Vidro leve: fundo translúcido + blur pequeno + borda fina. */
+@utility glass {
+	background-color: var(--surface-glass);
+	border: 1px solid var(--border);
+	-webkit-backdrop-filter: blur(8px) saturate(1.1);
+	backdrop-filter: blur(8px) saturate(1.1);
+}
+
+/* Rótulo "de editor": mono, pequeno, caixa-alta com respiro. */
+@utility label-mono {
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	line-height: 1rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+::selection {
+	background: color-mix(in oklab, var(--brand) 35%, transparent);
+}
+
+/* Respeita prefers-reduced-motion: sem transições/animações longas. */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

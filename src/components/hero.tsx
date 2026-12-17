@@ -84,7 +84,7 @@ const Hero = () => {
 					<div className="grid gap-3 sm:grid-cols-2">
 						<DropdownMenu>
 							<DropdownMenuTrigger asChild>
-								<Button className="h-auto cursor-pointer rounded-lg bg-linear-150 from-blue-400 from-0% to-blue-600 to-100% px-6 py-4 text-base font-semibold tracking-wide uppercase transition hover:-translate-y-0.5 hover:shadow-lg">
+								<Button className="h-auto cursor-pointer rounded-lg bg-linear-150 from-blue-400 from-0% to-blue-600 to-100% px-6 py-4 text-base text-white font-semibold tracking-wide uppercase transition hover:-translate-y-0.5 hover:shadow-lg">
 									<Download className="size-5" />
 									{t("hero.downloadButton.title")}
 									<ArrowUpRight className="size-4" />
