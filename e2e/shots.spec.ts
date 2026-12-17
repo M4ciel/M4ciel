@@ -1,4 +1,4 @@
-import { test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { SECTIONS, hideFloating, scrollThrough, shotsDir } from "./helpers";
 
 test("screenshots: página inteira e por seção", async ({ page }, testInfo) => {
@@ -17,8 +17,9 @@ test("screenshots: página inteira e por seção", async ({ page }, testInfo) =>
 	await page.screenshot({ path: `${dir}/full.png`, fullPage: true });
 
 	for (const id of SECTIONS) {
-		const el = page.locator(`#${id}`).first();
-		if ((await el.count()) === 0) continue;
+		const el = page.locator(`#${id}`);
+		// Seção ausente (id renomeado/removido) é erro, não print pulado em silêncio.
+		await expect(el, `seção #${id} deve existir uma única vez`).toHaveCount(1);
 		await el.scrollIntoViewIfNeeded();
 		await page.waitForTimeout(900);
 		await hideFloating(page); // o botão scroll-to-top pode surgir após o scroll
