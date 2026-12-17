@@ -1,8 +1,15 @@
 import { expect, test } from "@playwright/test";
-import { SECTIONS, hideFloating, scrollThrough, shotsDir } from "./helpers";
+import {
+	SECTIONS,
+	hideFloating,
+	makeDeterministic,
+	scrollThrough,
+	shotsDir,
+} from "./helpers";
 
 test("screenshots: página inteira e por seção", async ({ page }, testInfo) => {
 	const dir = shotsDir(testInfo.project.name);
+	await makeDeterministic(page);
 	await page.goto("./");
 	await page.waitForLoadState("networkidle");
 	await scrollThrough(page);
