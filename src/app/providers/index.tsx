@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { I18nextProvider } from "react-i18next";
 import { QueryClientProvider } from "@tanstack/react-query";
-import i18n from "./i18n";
+import i18n from "@/shared/i18n";
 import { queryClient } from "./query-client";
 
 export const AppProviders = ({ children }: { children: ReactNode }) => (

@@ -1,11 +1,5 @@
 import { useTranslation } from "react-i18next";
-import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuItem,
-	DropdownMenuTrigger,
-} from "./ui/dropdown-menu";
-import { Button } from "./ui/button";
+import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/shared/ui";
 
 const LANGUAGES = [
 	{ code: "pt", label: "Português (BR)", flag: "🇧🇷" },

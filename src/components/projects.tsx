@@ -1,16 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { ALL_FILTER, useProjectsHook } from "../hooks/useProjects.hook";
-import { Badge } from "./ui/badge";
-import { Button } from "./ui/button";
-import { Skeleton } from "./ui/skeleton";
-import {
-	Card,
-	CardContent,
-	CardDescription,
-	CardFooter,
-	CardHeader,
-	CardTitle,
-} from "./ui/card";
+import { Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Skeleton } from "@/shared/ui";
 import { motion, AnimatePresence } from "framer-motion";
 import { AlertCircle, ArrowUpRight } from "lucide-react";
 

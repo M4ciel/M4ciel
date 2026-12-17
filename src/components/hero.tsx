@@ -1,15 +1,8 @@
 import ProfileImage from "../assets/profile.webp";
 import ProfileImageSm from "../assets/profile-sm.webp";
-import { Button } from "./ui/button";
-import { Separator } from "./ui/separator";
+import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, Separator } from "@/shared/ui";
 import { useTranslation } from "react-i18next";
 import { ArrowUpRight, Code2, Download, Github, Linkedin } from "lucide-react";
-import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuItem,
-	DropdownMenuTrigger,
-} from "./ui/dropdown-menu";
 import PT_DATA_CV from "../assets/files/pt/cv_dados.pdf";
 import PT_DEV_CV from "../assets/files/pt/cv_dev.pdf";
 import EN_DATA_CV from "../assets/files/en/cv_data.pdf";
@@ -91,7 +84,7 @@ const Hero = () => {
 					<div className="grid gap-3 sm:grid-cols-2">
 						<DropdownMenu>
 							<DropdownMenuTrigger asChild>
-								<Button className="h-auto cursor-pointer rounded-lg bg-linear-150 from-blue-400 from-0% to-blue-600 to-100% px-6 py-4 text-base font-semibold tracking-wide uppercase transition hover:-translate-y-0.5 hover:shadow-lg">
+								<Button className="h-auto cursor-pointer rounded-lg bg-linear-150 from-blue-400 from-0% to-blue-600 to-100% px-6 py-4 text-base text-white font-semibold tracking-wide uppercase transition hover:-translate-y-0.5 hover:shadow-lg">
 									<Download className="size-5" />
 									{t("hero.downloadButton.title")}
 									<ArrowUpRight className="size-4" />

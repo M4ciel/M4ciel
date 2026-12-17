@@ -1,13 +1,7 @@
 import { type JSX } from "react";
 import { useTranslation } from "react-i18next";
 import AboutImage from "../assets/about-us.png";
-import {
-	Card,
-	CardContent,
-	CardDescription,
-	CardHeader,
-	CardTitle,
-} from "./ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/shared/ui";
 import { Globe, Heart, Sparkles, UsersRound } from "lucide-react";
 
 type AboutCard = {

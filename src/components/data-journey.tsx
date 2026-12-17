@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Badge } from "./ui/badge";
+import { Badge } from "@/shared/ui";
 import { CircuitBoard } from "lucide-react";
 
 type StageBlock = {

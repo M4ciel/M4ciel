@@ -58,7 +58,7 @@ export default tseslint.config(
         { type: 'shared', pattern: 'src/shared/*', partialMatch: false, capture: ['segment'] },
         {
           type: 'legacy',
-          pattern: ['src/components', 'src/hooks', 'src/interfaces', 'src/lib', 'src/locales', 'src/assets'],
+          pattern: ['src/components', 'src/hooks', 'src/interfaces', 'src/assets'],
           partialMatch: false,
         },
       ],
@@ -96,7 +96,12 @@ export default tseslint.config(
               from: { element: { type: 'entity' } },
               allow: { to: publicApi('shared') },
             },
-            // shared não depende de nenhuma outra camada.
+            // shared não depende de nenhuma outra camada; só os segmentos de
+            // shared (ui, lib, i18n...) podem se importar, pela API pública.
+            {
+              from: { element: { type: 'shared' } },
+              allow: { to: publicApi('shared') },
+            },
 
             // Transitório: o código legado pode importar de tudo (menos de app)
             // até ser migrado, mas a API pública continua obrigatória.

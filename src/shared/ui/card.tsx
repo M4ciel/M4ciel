@@ -1,12 +1,12 @@
 import * as React from "react";
-import { cn } from "../../lib/utils";
+import { cn } from "@/shared/lib";
 
 function Card({ className, ...props }: React.ComponentProps<"div">) {
 	return (
 		<div
 			data-slot="card"
 			className={cn(
-				"bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm",
+				"bg-glass text-card-foreground flex flex-col gap-6 rounded-xl border border-border py-6 shadow-soft backdrop-blur-sm",
 				className,
 			)}
 			{...props}
