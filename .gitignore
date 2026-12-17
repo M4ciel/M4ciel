@@ -30,3 +30,6 @@ playwright-report
 
 # Arquivos aguardando exclusão
 _para_apagar
+
+# Variáveis de ambiente locais (use .env.example como modelo)
+.env
