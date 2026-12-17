@@ -26,6 +26,8 @@
 	--destructive: #dc2626; /* texto branco sobre ele: 4.8:1 */
 	--destructive-ink: #f87171; /* vermelho usado como TEXTO sobre fundo escuro */
 
+	--nav-h: 2.75rem; /* altura da navbar fixa */
+
 	/* ── Terminal de debug (rodapé fixo, sempre visível) ── */
 	--terminal-h: 112px; /* mobile; 190px a partir de 768px (abaixo) */
 
@@ -177,6 +179,24 @@ section[id] {
 	line-height: 1rem;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
+}
+
+/* Cursor de bloco lima (marca da navbar, nome do hero). Pisca só sem movimento reduzido. */
+.cursor-block {
+	display: inline-block;
+	background: var(--brand);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.cursor-block--blink {
+		animation: cursor-blink 1.1s steps(1) infinite;
+	}
+}
+
+@keyframes cursor-blink {
+	50% {
+		opacity: 0;
+	}
 }
 
 ::selection {

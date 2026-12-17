@@ -21,7 +21,7 @@ function App() {
 					<div className="absolute top-1/2 right-0 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-emerald-500/20 blur-[140px]" />
 					<div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(15,23,42,0.4),_transparent_55%)]" />
 				</div>
-				<div className="relative space-y-12 pb-14 pt-8">
+				<div className="relative space-y-12 pb-14">
 					<Hero />
 					<About />
 					<Experience />

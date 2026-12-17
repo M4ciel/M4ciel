@@ -84,6 +84,26 @@ mono, 12 px, caixa-alta, tracking aberto). O `Badge` já é mono. Texto corrido 
 - Não há `Input`/`Textarea` em `shared/ui` ainda (o formulário de contato usa elementos nativos): entram quando o
   formulário for migrado.
 
+## Navbar e hero (`widgets/navbar`, `widgets/hero`, `features/language-switcher`)
+
+- **Navbar:** vidro leve (`bg-bg/80` + blur 12 px) com borda inferior; marca `m4ciel` mono com cursor de bloco
+  lima (`.cursor-block`, pisca só sem movimento reduzido); abas com nome de arquivo (`home.tsx`, `about.md`,
+  `experience.ts`, `techs.json`, `journey.sql`, `projects.tsx`, `contact.md`). O rótulo é só visual: o nome
+  acessível é `"<texto i18n> (<arquivo>)"` (ex. `Início (home.tsx)`), para o texto visível estar contido no
+  nome acessível (WCAG 2.5.3, comando por voz). Aba ativa por **scroll-spy** (`aria-current="location"`,
+  fundo `surface` + sublinhado lima); o spy usa IntersectionObserver numa faixa fina em 40% da viewport.
+  PT/EN são dois botões compactos (`aria-pressed`). No mobile as abas ficam no menu (sheet).
+- **Hero:** fundo liso (`bg-bg`, sem halos coloridos), altura útil `100svh − var(--terminal-h)` (o terminal fixo
+  nunca cobre o hero); números de linha na margem (decorativos, `aria-hidden`, somem no mobile);
+  `// olá, mundo` em mono lima; nome grande com cursor lima; `const role = "…";` em mono; resumo (texto do
+  About); CTA primário lima (Baixar CV, com o menu dos dois CVs) e secundário (Ver projetos); badges mono; linha
+  de status mono (`main* · UTF-8 · TypeScript · ● disponível para projetos`; só o trecho de disponibilidade é
+  lido por leitor de tela); foto em "janela de editor" (barra `profile.webp`, `grayscale` + `contrast-105`).
+- **Tokens novos:** `--nav-h` (2,75 rem) e a classe `.cursor-block`.
+- **Contraste (AA):** aba inativa `text-muted`/`bg` 7,8:1 · aba ativa `text`/`surface` 17,2:1 · `// olá, mundo`
+  `brand-ink`/`bg` 13,2:1 · pill de idioma ativa `brand-ink` sobre `brand/10` 11,2:1 · CTA `brand-contrast`/`brand`
+  12,8:1 · status `text-muted`/`bg` 7,8:1. Números de linha são decoração (isentos).
+
 ## Terminal de debug
 
 Um terminal **fixo no rodapé** que mostra "logs de debug" reais do que a pessoa faz no site. É a

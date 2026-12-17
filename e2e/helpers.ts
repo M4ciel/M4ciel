@@ -20,15 +20,8 @@ const reposFixture = readFileSync(
 	"utf-8",
 );
 
-/**
- * Deixa a página determinística para comparar prints entre branches:
- * - relógio fixo (a seção de projetos mostra "atualizado em <agora>");
- * - API do GitHub respondida por um fixture local;
- * - animações/transições CSS desligadas.
- * Chamar antes de `page.goto`.
- */
-export async function makeDeterministic(page: Page) {
-	await page.clock.setFixedTime(new Date("2026-01-15T12:00:00Z"));
+/** Responde a API do GitHub com um fixture local (após 150 ms; ver `makeDeterministic`). */
+export async function mockGithub(page: Page) {
 	// O atraso de 150 ms fixa a ordem das linhas do terminal de debug
 	// (`section.enter #hero` sempre antes do `GET`), senão ela varia entre execuções.
 	await page.route("https://api.github.com/users/*/repos*", async (route) => {
@@ -39,6 +32,18 @@ export async function makeDeterministic(page: Page) {
 			body: reposFixture,
 		});
 	});
+}
+
+/**
+ * Deixa a página determinística para comparar prints entre branches:
+ * - relógio fixo (a seção de projetos mostra "atualizado em <agora>");
+ * - API do GitHub respondida por um fixture local;
+ * - animações/transições CSS desligadas.
+ * Chamar antes de `page.goto`.
+ */
+export async function makeDeterministic(page: Page) {
+	await page.clock.setFixedTime(new Date("2026-01-15T12:00:00Z"));
+	await mockGithub(page);
 	await page.addInitScript(() => {
 		const css =
 			"*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}";

@@ -1,50 +1,40 @@
 import { useTranslation } from "react-i18next";
-import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/shared/ui";
+import { cn } from "@/shared/lib";
 
 const LANGUAGES = [
-	{ code: "pt", label: "Português (BR)", flag: "🇧🇷" },
-	{ code: "en", label: "English (US)", flag: "🇺🇸" },
-];
+	{ code: "pt", label: "Português (BR)" },
+	{ code: "en", label: "English (US)" },
+] as const;
 
-export const LanguageSwitcher = () => {
+/** Troca PT/EN: dois botões compactos (o ativo fica em destaque). */
+export const LanguageSwitcher = ({ className }: { className?: string }) => {
 	const { i18n, t } = useTranslation();
-	const currentLanguage =
-		LANGUAGES.find((language) => language.code === i18n.language) ??
-		LANGUAGES[0];
-
-	const handleLanguageChange = (code: string) => {
-		i18n.changeLanguage(code);
-	};
+	const current = (i18n.resolvedLanguage ?? i18n.language ?? "pt").split("-")[0];
 
 	return (
-		<DropdownMenu>
-			<DropdownMenuTrigger asChild>
-				<Button
-					variant="outline"
-					className="flex items-center gap-2 border-zinc-700 bg-transparent text-white hover:bg-zinc-800"
-				>
-					<span className="text-xl" aria-hidden>
-						{currentLanguage.flag}
-					</span>
-					<span className="text-xs uppercase">
-						{t("navbar.language")}
-					</span>
-				</Button>
-			</DropdownMenuTrigger>
-			<DropdownMenuContent className="border-zinc-700 bg-zinc-900 text-white">
-				{LANGUAGES.map((language) => (
-					<DropdownMenuItem
+		<div
+			role="group"
+			aria-label={t("navbar.language")}
+			className={cn("flex items-center gap-1.5 font-mono text-xs", className)}
+		>
+			{LANGUAGES.map((language) => {
+				const active = language.code === current;
+				return (
+					<button
 						key={language.code}
-						onSelect={() => handleLanguageChange(language.code)}
-						className="flex cursor-pointer items-center gap-2 focus:bg-zinc-800"
+						type="button"
+						aria-pressed={active}
+						aria-label={`${language.code.toUpperCase()}, ${language.label}`}
+						data-active={active}
+						onClick={() => {
+							if (!active) void i18n.changeLanguage(language.code);
+						}}
+						className="cursor-pointer rounded-full border border-border px-2.5 py-1 text-fg-muted transition-[color,background-color,border-color] outline-none hover:border-border-strong hover:text-fg focus-visible:ring-2 focus-visible:ring-ring data-[active=true]:border-brand/50 data-[active=true]:bg-brand/10 data-[active=true]:text-brand-ink"
 					>
-						<span className="text-xl" aria-hidden>
-							{language.flag}
-						</span>
-						<span>{language.label}</span>
-					</DropdownMenuItem>
-				))}
-			</DropdownMenuContent>
-		</DropdownMenu>
+						{language.code.toUpperCase()}
+					</button>
+				);
+			})}
+		</div>
 	);
 };
