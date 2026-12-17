@@ -6,4 +6,5 @@ export interface Repo {
 	html_url: string;
 	homepage?: string;
 	topics?: string[];
+	stargazers_count?: number;
 }

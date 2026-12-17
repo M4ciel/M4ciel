@@ -84,6 +84,86 @@ mono, 12 px, caixa-alta, tracking aberto). O `Badge` já é mono. Texto corrido 
 - Não há `Input`/`Textarea` em `shared/ui` ainda (o formulário de contato usa elementos nativos): entram quando o
   formulário for migrado.
 
+## Terminal de debug
+
+Um terminal **fixo no rodapé** que mostra "logs de debug" reais do que a pessoa faz no site. É a
+assinatura do site (evocação de editor/terminal), não uma ferramenta.
+
+**Sempre expandido.** Não há botão de recolher/ocultar nem preferência salva (nada em `localStorage`):
+a graça é ele estar sempre ali. Por isso o site **reserva o espaço dele**: `--terminal-h` (112 px no
+mobile, 190 px a partir de 768 px) vira `padding-bottom` do `App`, `scroll-padding-bottom` do `html`,
+`scroll-margin-bottom` das seções e a base do botão "voltar ao topo". O rodapé do site fica sempre
+visível acima do painel (há teste E2E para isso).
+
+**Onde fica (FSD).** Store em `shared/lib/debug-log` (`logEvent(level, message)`, `useDebugLog()`,
+`logEventDebounced`; array imutável + `useSyncExternalStore`, sem dependência; buffer de 100 linhas).
+UI em `widgets/debug-terminal` (`ui/` + `model/use-debug-events.ts`), montado em `app/App.tsx`.
+
+**Formato.** Barra fina `● ready · main · N logs · 0 erros` (N e erros são contagens reais desde o
+carregamento; `main` é decorativo), abas decorativas `LOGS | EVENTS` e linhas mono
+`[HH:MM:SS] LEVEL  chave → mensagem` (hora local). Cursor `▌` só na última linha. Linha nova entra com
+fade + `translateY(4px)` em 120 ms.
+
+| Nível | Cor | Uso |
+| --- | --- | --- |
+| `INFO` | `text-muted` | ação do usuário (`nav.click`, `i18n.switch`, `download`) |
+| `OK` | `brand` | sucesso (`boot`, `GET … 200`, `POST /contact 200`) |
+| `DEBUG` | `text-muted` a 80% | observação passiva (`section.enter`, `project.hover`) |
+| `WARN` / `ERROR` | só vermelho (`destructive-ink`) | `form.invalid`, falha de rede/HTTP |
+
+(DEBUG a 60% reprovava AA: 3,4:1. Por isso 80%.)
+
+### Mapa evento → log
+| Evento | Linha |
+| --- | --- |
+| carregamento | `boot  app mounted (react 19.x)` · `i18n.init  lang pt · N keys` |
+| clique na navbar | `nav.click → #about (smooth scroll 700ms)` (tempo medido do scroll; loga ao terminar) |
+| seção entra na tela (1× por seção) | `section.enter  #about  visible after 3.8s` |
+| troca de idioma | `i18n.switch  pt→en  N keys` (N = chaves do bundle do idioma) |
+| repositórios do GitHub | `GET api.github.com/users/M4ciel/repos  200  143ms` (ou `ERROR … 403` / `network error`) |
+| clique no CV | `download  cv.pdf (data\|dev)` |
+| formulário | `form.invalid  2 fields` · `POST /contact  200  310ms` (ou `ERROR`) |
+| hover em card de projeto | `project.hover  <repo>  stars:<n>` (debounce 300 ms, sem repetir o mesmo seguido) |
+
+Todas as durações e contagens são medidas de verdade. `section.enter` mede o tempo desde que as seções
+foram montadas até entrarem no viewport; **não** é tempo de build/render (por isso "visible after", e
+não "built in"). Se o GitHub já estiver em cache (TanStack Query, 1 h), não há `GET` na visita.
+
+### Privacidade
+Nunca logar conteúdo digitado (nome, e-mail, mensagem), IP ou user-agent. Os logs só têm nomes de
+evento, status HTTP, durações, contagens e dados públicos (nome e estrelas de repositório público). O
+formulário loga só **quantos** campos são inválidos. Há teste E2E que digita um texto único e confere que
+ele não aparece no terminal. Ao ligar um novo evento: `logEvent` recebe só o que já é público ou medido.
+
+### Acessibilidade
+- O painel é **100% decorativo** (repete eventos que já têm resposta na própria interface), então o
+  container usa `aria-hidden="true"`; fica fora da árvore de acessibilidade e não gera ruído para leitor
+  de tela. Mantém `role="log"`, `aria-live="off"` e um `aria-label` descritivo como semântica de
+  fallback (e para os testes).
+- **Nenhum elemento focável** dentro (sem links/botões/abas clicáveis) e a área de linhas é
+  `overflow: hidden` (um scroller com `overflow: auto` vira foco por teclado no Chrome). O auto-scroll é
+  por código.
+- `prefers-reduced-motion: reduce`: sem fade de entrada, sem cursor piscando (cursor fixo).
+- Contraste AA sobre o fundo do painel (`--bg` a 94% + blur 12 px; o painel passa sobre áreas claras como
+  a ilustração do About, então o pior caso é fundo branco atrás):
+
+| Nível / elemento | Normal | Pior caso |
+| --- | ---: | ---: |
+| INFO — `text-muted` | 7,8:1 | 6,9:1 |
+| OK — `brand-ink` (#a3e635) | 13,2:1 | 11,8:1 |
+| DEBUG / hora / aba inativa — `text-muted` a 80% | 5,3:1 | 4,9:1 |
+| WARN e ERROR — `destructive-ink` (#f87171) | 7,2:1 | 6,4:1 |
+| aba ativa — `text` | 18,1:1 | 16,2:1 |
+
+No tema claro (preparado), `--destructive-ink` vira `#b91c1c` (6,2:1 sobre `#fafafa`).
+
+### Testes
+`e2e/debug-terminal.spec.ts` (`npm run e2e`, desktop e mobile): boot, `nav.click`, `i18n.switch`, rodapé
+visível acima do painel, botão "voltar ao topo" acima do painel, `form.invalid` sem vazar conteúdo e
+`project.hover` com estrelas reais. Nos prints (`npm run shots`) o terminal só aparece no `top.png`; nas
+seções e no `full.png` ele é ocultado como os demais `fixed`. As durações no `top.png` são trocadas por
+`0ms` no DOM só durante o print, para ficarem comparáveis entre execuções.
+
 ## Próximas PRs (ideias, ainda não implementadas)
 O conceito "editor como evocação":
 - **Hero:** saudação como "linha de código"/comentário, cargo em mono, CTA principal em lima.

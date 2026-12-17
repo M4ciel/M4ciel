@@ -52,7 +52,7 @@ const ScrollToTopButton = () => {
 	const progressDegrees = progress * 360;
 
 	return (
-		<div className="fixed bottom-8 right-6 z-50">
+		<div className="fixed bottom-[calc(var(--terminal-h)+2rem)] right-6 z-50">
 			<div
 				className="relative flex h-16 w-16 items-center justify-center rounded-3xl border border-white/10 bg-slate-950/70 shadow-[0_10px_50px_rgba(23,37,84,0.6)] backdrop-blur transition hover:-translate-y-1"
 				style={{

@@ -24,6 +24,10 @@
 	--text-muted: #a1a1aa;
 	--input: rgb(255 255 255 / 0.15);
 	--destructive: #dc2626; /* texto branco sobre ele: 4.8:1 */
+	--destructive-ink: #f87171; /* vermelho usado como TEXTO sobre fundo escuro */
+
+	/* ── Terminal de debug (rodapé fixo, sempre visível) ── */
+	--terminal-h: 112px; /* mobile; 190px a partir de 768px (abaixo) */
 
 	/* ── Raio base (os demais derivam dele em @theme) ─ */
 	--radius: 0.625rem;
@@ -63,6 +67,21 @@
 	-moz-osx-font-smoothing: grayscale;
 }
 
+@media (min-width: 768px) {
+	:root {
+		--terminal-h: 190px;
+	}
+}
+
+/* O terminal fixo cobre o rodapé da viewport: âncoras e scrollIntoView param acima dele. */
+html {
+	scroll-padding-bottom: var(--terminal-h);
+}
+
+section[id] {
+	scroll-margin-bottom: var(--terminal-h);
+}
+
 /* Tema claro: tokens prontos, sem toggle ainda. */
 [data-theme="light"] {
 	--brand-contrast: #0b0f05;
@@ -77,6 +96,7 @@
 	--text-muted: #52525b;
 	--input: rgb(0 0 0 / 0.15);
 	--destructive: #b91c1c;
+	--destructive-ink: #b91c1c;
 	--ring: var(--brand-ink); /* o lima puro não tem 3:1 sobre fundo claro */
 	color-scheme: light;
 }
@@ -112,6 +132,7 @@
 	--color-accent: var(--accent);
 	--color-accent-foreground: var(--accent-foreground);
 	--color-destructive: var(--destructive);
+	--color-destructive-ink: var(--destructive-ink);
 	--color-input: var(--input);
 	--color-ring: var(--ring);
 

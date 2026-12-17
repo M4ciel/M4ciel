@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { ALL_FILTER, useProjectsHook } from "../hooks/useProjects.hook";
 import { Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Skeleton } from "@/shared/ui";
+import { cancelDebouncedLog, logEventDebounced } from "@/shared/lib";
 import { motion, AnimatePresence } from "framer-motion";
 import { AlertCircle, ArrowUpRight } from "lucide-react";
 
@@ -166,7 +167,17 @@ const Projects = () => {
 										exit={{ opacity: 0, y: 20 }}
 										transition={{ duration: 0.35 }}
 									>
-										<Card className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 via-slate-950/60 to-black/80 p-0 text-white shadow-2xl shadow-black/40 before:absolute before:-right-12 before:top-0 before:h-48 before:w-48 before:rounded-full before:bg-blue-500/30 before:blur-3xl before:transition before:duration-500 before:content-[''] after:absolute after:-bottom-12 after:-left-12 after:h-48 after:w-48 after:rounded-full after:bg-emerald-400/20 after:blur-3xl after:content-[''] hover:before:scale-110">
+										<Card
+											onMouseEnter={() =>
+												logEventDebounced(
+													"project.hover",
+													repo.name,
+													"DEBUG",
+													`project.hover  ${repo.name}${typeof repo.stargazers_count === "number" ? `  stars:${repo.stargazers_count}` : ""}`,
+												)
+											}
+											onMouseLeave={() => cancelDebouncedLog("project.hover")}
+											className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 via-slate-950/60 to-black/80 p-0 text-white shadow-2xl shadow-black/40 before:absolute before:-right-12 before:top-0 before:h-48 before:w-48 before:rounded-full before:bg-blue-500/30 before:blur-3xl before:transition before:duration-500 before:content-[''] after:absolute after:-bottom-12 after:-left-12 after:h-48 after:w-48 after:rounded-full after:bg-emerald-400/20 after:blur-3xl after:content-[''] hover:before:scale-110">
 											<CardHeader className="relative space-y-4 px-6 py-2">
 												<div className="flex flex-wrap items-center gap-3 text-xs uppercase">
 													<Badge className="border border-blue-500/40 bg-blue-500/10 px-3 py-1 text-[0.65rem] tracking-[0.25rem] text-blue-200">

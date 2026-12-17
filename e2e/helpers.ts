@@ -81,6 +81,23 @@ export async function hideFloating(page: Page) {
 	});
 }
 
+/**
+ * As durações do terminal de debug (`123ms`) são medidas de verdade e variam a
+ * cada execução. Só para o print `top.png`, troca os números por `0ms` no DOM,
+ * para os prints continuarem comparáveis entre execuções (`123ms` → `0ms`, `3.8s` → `0.0s`). Não afeta o app.
+ */
+export async function normalizeTerminalForShot(page: Page) {
+	await page.evaluate(() => {
+		document
+			.querySelectorAll('[data-testid="debug-terminal"] .debug-terminal__message')
+			.forEach((el) => {
+				el.textContent = (el.textContent ?? "")
+					.replace(/\d+ms/g, "0ms")
+					.replace(/\d+\.\ds/g, "0.0s");
+			});
+	});
+}
+
 /** Rola a página inteira aos poucos (dispara animações whileInView) e volta ao topo. */
 export async function scrollThrough(page: Page, stepDelayMs = 250) {
 	const height = await page.evaluate(() => document.documentElement.scrollHeight);

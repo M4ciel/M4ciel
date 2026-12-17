@@ -21,6 +21,7 @@
 		"lint": "eslint .",
 		"preview": "vite preview",
 		"shots": "playwright test e2e/shots.spec.ts",
+		"e2e": "playwright test e2e/debug-terminal.spec.ts",
 		"shots:diff": "node scripts/diff-shots.mjs",
 		"shots:video": "playwright test e2e/video.spec.ts",
 		"deploy": "gh-pages -d dist",
