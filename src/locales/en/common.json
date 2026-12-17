@@ -10,7 +10,7 @@
 	"hero": {
 		"greeting": "Hello!",
 		"title": "I'm Caio Maciel",
-		"role": "Data Engineer and FullStack Developer",
+		"role": "Software Engineer",
 		"downloadButton": {
 			"title": "Download my CV",
 			"data": {
@@ -37,7 +37,7 @@
 		"kicker": "Who I am",
 		"title": "A brief introduction about me",
 		"paragraphs": {
-			"first": "I'm Caio Maciel, a Data Engineer and FullStack Developer with over 5 years of experience building robust, scalable and performance-driven solutions. I love data, well-crafted APIs and clean architecture, and that shows up in every project I build, from pipelines with Airflow, dbt and BigQuery to modern applications in TypeScript, Go and Python.",
+			"first": "I'm Caio Maciel, a Software Engineer with over 5 years of experience building robust, scalable and performance-driven solutions. I love data, well-crafted APIs and clean architecture, and that shows up in every project I build, from pipelines with Airflow, dbt and BigQuery to modern applications in TypeScript, Go and Python.",
 			"second": "Away from the keyboard I'm passionate about sports (mainly volleyball 🏐), music (from sertanejo to Bruno Mars 🎵), playing guitar and good conversations. I believe technology is a bridge, and my goal is to build paths that connect data, people and real results."
 		},
 		"cards": {
@@ -95,6 +95,23 @@
 		"subtitle": "Each chapter mixes leadership, delivery and data reliability so the technical stack makes sense once you arrive there.",
 		"present": "Present",
 		"timeline": [
+			{
+				"id": "john-deere-2026",
+				"company": "John Deere",
+				"role": "Software Engineer",
+				"badge": "Software engineering",
+				"period": {
+					"start": "01/06/2026",
+					"end": null
+				},
+				"location": "Brazil",
+				"context": "Software development within an engineering team at John Deere.",
+				"achievements": [
+					"Developing and evolving software as part of an engineering team."
+				],
+				"metrics": [],
+				"stack": []
+			},
 			{
 				"id": "datahub-2025",
 				"company": "Datahub",
