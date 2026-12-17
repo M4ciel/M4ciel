@@ -20,6 +20,8 @@
 		"build": "tsc -b && vite build",
 		"lint": "eslint .",
 		"preview": "vite preview",
+		"shots": "playwright test e2e/shots.spec.ts",
+		"shots:video": "playwright test e2e/video.spec.ts",
 		"deploy": "gh-pages -d dist",
 		"commit": "npx git-cz"
 	},
@@ -48,6 +50,7 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^9.25.0",
+		"@playwright/test": "^1.66.0",
 		"@testing-library/jest-dom": "^6.6.3",
 		"@testing-library/react": "^16.3.0",
 		"@testing-library/user-event": "^14.6.1",

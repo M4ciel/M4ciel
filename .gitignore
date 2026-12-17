@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Playwright
+.shots
+test-results
+playwright-report
+
+# Arquivos aguardando exclusão
+_para_apagar
