@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
 
 export const SECTIONS = [
 	"hero",
@@ -13,6 +14,40 @@ export const SECTIONS = [
 /** Pasta de saída: .shots/<SHOTS_NAME ou "current">/<projeto> */
 export const shotsDir = (project: string) =>
 	`.shots/${process.env.SHOTS_NAME ?? "current"}/${project}`;
+
+const reposFixture = readFileSync(
+	new URL("./fixtures/github-repos.json", import.meta.url),
+	"utf-8",
+);
+
+/**
+ * Deixa a página determinística para comparar prints entre branches:
+ * - relógio fixo (a seção de projetos mostra "atualizado em <agora>");
+ * - API do GitHub respondida por um fixture local;
+ * - animações/transições CSS desligadas.
+ * Chamar antes de `page.goto`.
+ */
+export async function makeDeterministic(page: Page) {
+	await page.clock.setFixedTime(new Date("2026-01-15T12:00:00Z"));
+	await page.route("https://api.github.com/users/*/repos*", (route) =>
+		route.fulfill({
+			status: 200,
+			contentType: "application/json",
+			body: reposFixture,
+		}),
+	);
+	await page.addInitScript(() => {
+		const css =
+			"*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}";
+		const inject = () => {
+			const style = document.createElement("style");
+			style.textContent = css;
+			document.head.appendChild(style);
+		};
+		if (document.head) inject();
+		else document.addEventListener("DOMContentLoaded", inject);
+	});
+}
 
 /**
  * Esconde elementos flutuantes (navbar, botão scroll-to-top etc.) para não
