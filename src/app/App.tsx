@@ -1,4 +1,4 @@
-import About from "@/components/about";
+import { About } from "@/widgets/about";
 import Contacts from "@/components/contacts";
 import Experience from "@/components/experience";
 import DataJourney from "@/components/data-journey";
