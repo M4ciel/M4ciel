@@ -14,6 +14,13 @@ export const SECTIONS = [
 export const shotsDir = (project: string) =>
 	`.shots/${process.env.SHOTS_NAME ?? "current"}/${project}`;
 
+/** Esconde a navbar fixa (nav.fixed) para não aparecer no meio dos prints. */
+export async function hideNavbar(page: Page) {
+	await page.addStyleTag({
+		content: "nav.fixed { visibility: hidden !important; }",
+	});
+}
+
 /** Rola a página inteira aos poucos (dispara animações whileInView) e volta ao topo. */
 export async function scrollThrough(page: Page, stepDelayMs = 250) {
 	const height = await page.evaluate(() => document.documentElement.scrollHeight);

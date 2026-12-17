@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-import { SECTIONS, scrollThrough, shotsDir } from "./helpers";
+import { SECTIONS, hideNavbar, scrollThrough, shotsDir } from "./helpers";
 
 test("screenshots: página inteira e por seção", async ({ page }, testInfo) => {
 	const dir = shotsDir(testInfo.project.name);
@@ -9,6 +9,11 @@ test("screenshots: página inteira e por seção", async ({ page }, testInfo) =>
 	await page.evaluate(() => window.scrollTo(0, 0));
 	await page.waitForTimeout(800);
 
+	// Viewport do topo, com a navbar visível.
+	await page.screenshot({ path: `${dir}/top.png` });
+
+	// Daqui em diante a navbar fixa fica oculta.
+	await hideNavbar(page);
 	await page.screenshot({ path: `${dir}/full.png`, fullPage: true });
 
 	for (const id of SECTIONS) {
