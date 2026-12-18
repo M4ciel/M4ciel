@@ -9,7 +9,8 @@
 		"projects": "Projects",
 		"contact": "Contact",
 		"menu": "Menu",
-		"menuTitle": "Navigation"
+		"menuTitle": "Navigation",
+		"backToTop": "Back to top"
 	},
 	"hero": {
 		"comment": "// hello, world",

@@ -56,6 +56,8 @@ test("o botão de voltar ao topo fica acima do terminal", async ({ page }) => {
 	const buttonBox = (await button.boundingBox())!;
 	const terminalBox = (await terminal(page).boundingBox())!;
 	expect(buttonBox.y + buttonBox.height).toBeLessThanOrEqual(terminalBox.y);
+	await page.getByRole("button", { name: /^PT,/ }).click();
+	await expect(page.getByRole("button", { name: "Voltar ao topo" })).toBeVisible();
 });
 
 test("formulário inválido loga form.invalid sem vazar o que foi digitado", async ({ page }) => {

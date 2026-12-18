@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/shared/ui";
 import { ArrowUp } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const ScrollToTopButton = () => {
+	const { t } = useTranslation();
 	const [isVisible, setIsVisible] = useState(false);
 	const [progress, setProgress] = useState(0);
 
@@ -63,7 +65,7 @@ const ScrollToTopButton = () => {
 					onClick={smoothScrollToTop}
 					className="group flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-900 text-white transition hover:bg-blue-600 cursor-pointer"
 					size="icon"
-					aria-label="Back to top"
+					aria-label={t("navbar.backToTop")}
 				>
 					<ArrowUp className="size-5 transition group-hover:-translate-y-1" />
 				</Button>
