@@ -81,11 +81,6 @@
 					"Projetos sociais pontuais com análise de dados e automação."
 				]
 			}
-		},
-		"cta": "Ver trajetória completa",
-		"modal": {
-			"title": "Timeline detalhada",
-			"subtitle": "Projetos e contextos que explicam como entrego valor em software e dados."
 		}
 	},
 	"experience": {
@@ -141,7 +136,12 @@
 						"label": "governança reforçada"
 					}
 				],
-				"stack": ["Apache Airflow", "Python", "PostgreSQL", "GCP"]
+				"stack": [
+					"Apache Airflow",
+					"Python",
+					"PostgreSQL",
+					"GCP"
+				]
 			},
 			{
 				"id": "avod-2024",
@@ -173,7 +173,13 @@
 						"label": "cobertura de governança"
 					}
 				],
-				"stack": ["Airflow", "Airbyte", "dbt", "BigQuery", "PostgreSQL"]
+				"stack": [
+					"Airflow",
+					"Airbyte",
+					"dbt",
+					"BigQuery",
+					"PostgreSQL"
+				]
 			},
 			{
 				"id": "ioasys-2023",
@@ -205,7 +211,13 @@
 						"label": "plataformas sustentadas"
 					}
 				],
-				"stack": ["Node.js", "AWS Lambda", "PostgreSQL", "Next.js", "Scrum"]
+				"stack": [
+					"Node.js",
+					"AWS Lambda",
+					"PostgreSQL",
+					"Next.js",
+					"Scrum"
+				]
 			},
 			{
 				"id": "goflux-2021",
@@ -237,7 +249,13 @@
 						"label": "domínios logísticos"
 					}
 				],
-				"stack": ["NestJS", "Node.js", "Golang", "Fiber", "AWS"]
+				"stack": [
+					"NestJS",
+					"Node.js",
+					"Golang",
+					"Fiber",
+					"AWS"
+				]
 			},
 			{
 				"id": "w7m-2020",
@@ -269,7 +287,12 @@
 						"label": "modelo de entrega"
 					}
 				],
-				"stack": ["Laravel", "Node.js", "Vue.js", "MySQL"]
+				"stack": [
+					"Laravel",
+					"Node.js",
+					"Vue.js",
+					"MySQL"
+				]
 			},
 			{
 				"id": "seiren-2019",
@@ -301,7 +324,11 @@
 						"label": "novos devs apoiados"
 					}
 				],
-				"stack": [".NET", "SOAP", "SQL Server"]
+				"stack": [
+					".NET",
+					"SOAP",
+					"SQL Server"
+				]
 			}
 		]
 	},
@@ -345,7 +372,11 @@
 				"pillar": "Fábrica de DAGs com governança",
 				"description": "Desenhei patterns reaproveitáveis, versionamento e monitores de SLA para squads plugarem novos conectores sem boilerplate.",
 				"outcome": "Reduzi o lead time de ingestão e o desgaste de plantão centralizando alertas e retries inteligentes.",
-				"tags": ["DAGs dinâmicas", "Data contracts", "Observabilidade"]
+				"tags": [
+					"DAGs dinâmicas",
+					"Data contracts",
+					"Observabilidade"
+				]
 			},
 			{
 				"id": "airbyte",
@@ -354,7 +385,11 @@
 				"pillar": "Catálogo de fontes & CDC",
 				"description": "Cuidei de conectores para CRMs SaaS, meios de pagamento e réplicas PostgreSQL com merges incrementais e pistas de rejeição.",
 				"outcome": "Novas fontes entram em produção em poucos dias e seguem o mesmo trilho governado.",
-				"tags": ["CDC", "Ingest SaaS", "Quality gates"]
+				"tags": [
+					"CDC",
+					"Ingest SaaS",
+					"Quality gates"
+				]
 			},
 			{
 				"id": "dbt",
@@ -363,7 +398,11 @@
 				"pillar": "Rituais de analytics engineering",
 				"description": "Apliquei contratos, exposures, testes e lineage para que analistas confiem nos mesmos marts curados entre squads.",
 				"outcome": "Descoberta mais rápida e custos menores ao limpar tabelas e snapshots sem uso.",
-				"tags": ["Contratos", "Testes", "Slim CI"]
+				"tags": [
+					"Contratos",
+					"Testes",
+					"Slim CI"
+				]
 			},
 			{
 				"id": "bigquery",
@@ -372,26 +411,29 @@
 				"pillar": "Servir e governar",
 				"description": "Particionamento, clustering e políticas linha-a-linha deixam o warehouse eficiente e em conformidade com workloads fintech.",
 				"outcome": "Analytics, notebooks de ML e reverse ETL compartilham o mesmo repositório sem conflitos.",
-				"tags": ["Servir", "Segurança", "Controle de custos"]
+				"tags": [
+					"Servir",
+					"Segurança",
+					"Controle de custos"
+				]
 			}
 		]
 	},
 	"techs": {
 		"label": "TECNOLOGIAS · dependencies",
-		"groups": {"language": "linguagens", "framework": "frameworks", "tool": "ferramentas", "cloud": "cloud"},
+		"groups": {
+			"language": "linguagens",
+			"framework": "frameworks",
+			"tool": "ferramentas",
+			"cloud": "cloud"
+		},
 		"title": "Techs & estudos de caso",
 		"subtitle": "Ferramentas, automações e o contexto que sustenta cada escolha.",
 		"stats": {
 			"years": "+8",
 			"label": "Anos de experiência profissional"
 		},
-		"highlights": {
-			"performance": "🚀 Foco em performance e escalabilidade",
-			"collaboration": "🤝 Colaboração e comunicação",
-			"quality": "🔍 Atenção a detalhes e qualidade"
-		},
 		"ticker": {
-			"label": "Stack em destaque",
 			"hint": "Abra uma dependência para ver o estudo de caso."
 		},
 		"kpis": {

@@ -1,33 +1,41 @@
+# Caio Maciel · portfólio
 
-<img src="https://raw.githubusercontent.com/MicaelliMedeiros/micaellimedeiros/master/image/computer-illustration.png" min-width="400px" max-width="400px" width="400px" align="right">
+Site pessoal de **Caio Maciel, Engenheiro de Software na John Deere** (desde junho de 2026), com mais de
+8 anos de experiência entre dados e desenvolvimento fullstack.
 
-<p align="left"> 
-<b>Engenheiro de Dados</b> com mais de 8 anos de experiência no desenvolvimento de sistemas, com forte 
-atuação em arquitetura de dados, pipelines ETL/ELT e modelagem analítica. Especializado em <b>Airflow</b> 
-(Astro Python SDK), <b>Airbyte</b>, <b>dbt</b> e <b>BigQuery</b>, com expertise em migração de dados, escalabilidade e 
-otimização de performance.</br></br>
-Possuo experiência em construção de arquiteturas <b>Modern Data Stack</b>, garantindo governança e 
-eficiência no processamento e análise de dados. Tenho um perfil proativo e analítico, sempre buscando 
-as melhores soluções para problemas complexos. Além disso, atuei na liderança técnica de times e 
-projetos, promovendo boas práticas de engenharia de dados, CI/CD, versionamento e automação. 
-</p>
+**No ar:** https://m4ciel.github.io/M4ciel/
 
-<p align="left">
-  🦄 Linguagens: NodeJs | ReactJs | PostgreSql | Golang | Python
-</p>
+O visual evoca um editor de código (abas como nomes de arquivo, `git log` na experiência, um terminal de
+debug fixo com logs reais), em português e inglês. Detalhes em [`docs/design.md`](docs/design.md).
 
-<p align="left">
-  💼 Ferramentas: Git | Docker | Kafka | Airflow | DBT | GCP
-</p>
+## Stack
+React 19, TypeScript, Vite 6, Tailwind CSS 4, TanStack Query, i18next, Radix UI e Playwright.
+Publicação no GitHub Pages via GitHub Actions.
 
-<p align="left">
-  Entre em contato com os seguintes links: ⤵️
-</p>
+## Arquitetura
+[Feature-Sliced Design](https://feature-sliced.design/): `app → pages → widgets → features → entities → shared`,
+com fronteiras verificadas no lint. Ver [`docs/architecture.md`](docs/architecture.md).
 
-<p align="left">
-  <a href="mailto:caiolmaciell@gmail.com" alt="Gmail">
-  <img src="https://img.shields.io/badge/-Gmail-FF0000?style=flat-square&labelColor=FF0000&logo=gmail&logoColor=white&link=caiolmaciell@gmail.com" /></a>
+## Como rodar
+Requer Node 22.
 
-  <a href="https://www.linkedin.com/in/caio-maciel/" alt="LinkedIn">
-  <img src="https://img.shields.io/badge/-Linkedin-0e76a8?style=flat-square&logo=Linkedin&logoColor=white&link=https://www.linkedin.com/in/caio-maciel/" /></a>
-</p>
+```bash
+npm ci
+npm run dev        # servidor local
+npm run lint       # ESLint + fronteiras entre camadas
+npm run build      # tsc + build de produção
+npm run e2e        # testes Playwright (antes: npx playwright install chromium)
+npm run shots      # screenshots em .shots/<SHOTS_NAME>/
+npm run shots:diff -- <base> <novo>   # compara dois conjuntos de prints
+```
+
+O formulário de contato usa `VITE_CONTACT_FORM_ENDPOINT` (ver `.env.example`). Sem ela, o site avisa que o
+envio está indisponível e indica os atalhos.
+
+## Fluxo de trabalho
+Trunk-based: branches curtas a partir da `main`, pull request com CI (lint e build) e merge commit.
+Cada merge na `main` publica o site.
+
+## Contato
+[E-mail](mailto:caiolmaciell@gmail.com) · [LinkedIn](https://www.linkedin.com/in/caio-maciel/) ·
+[GitHub](https://github.com/M4ciel)

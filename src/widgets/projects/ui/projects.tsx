@@ -5,9 +5,9 @@ import { Button, Card, LineNumbers, SectionHeading, Skeleton } from "@/shared/ui
 import { ProjectCard } from "./project-card";
 
 const Projects = () => {
-	const { repos, categories, setFilter, filter, lastUpdatedAt, isLoading, isError, error, refetch } =
+	const { repos, categories, setFilter, filter, lastUpdatedAt, isLoading, isError, refetch } =
 		useProjects();
-	const { t } = useTranslation();
+	const { t, i18n } = useTranslation();
 	const filters = [ALL_FILTER, ...categories];
 
 	return (
@@ -21,13 +21,16 @@ const Projects = () => {
 					title={t("projects.title")}
 					description={t("projects.subtitle")}
 				>
-					<p className="font-mono text-xs text-fg-muted">
-						{lastUpdatedAt
-							? t("projects.state.lastUpdated", {
-									date: new Date(lastUpdatedAt).toLocaleString(),
-								})
-							: t("projects.state.loading")}
-					</p>
+					{/* em erro não há data nem carregamento para anunciar */}
+					{!isError && (
+						<p className="font-mono text-xs text-fg-muted">
+							{lastUpdatedAt
+								? t("projects.state.lastUpdated", {
+										date: new Date(lastUpdatedAt).toLocaleString(i18n.language),
+									})
+								: t("projects.state.loading")}
+						</p>
+					)}
 				</SectionHeading>
 
 				<div className="flex flex-wrap gap-2">
@@ -66,10 +69,7 @@ const Projects = () => {
 								<AlertCircle className="size-5" aria-hidden />
 								{t("projects.state.error.title")}
 							</p>
-							<p className="text-sm text-fg-muted">
-								{t("projects.state.error.description")}
-								{error?.message && <span className="font-semibold"> {error.message}</span>}
-							</p>
+							<p className="text-sm text-fg-muted">{t("projects.state.error.description")}</p>
 							<Button className="w-fit" onClick={() => refetch()}>
 								{t("projects.state.error.retry")}
 							</Button>

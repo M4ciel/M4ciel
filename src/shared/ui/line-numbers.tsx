@@ -3,7 +3,7 @@ import { cn } from "@/shared/lib";
 
 /**
  * Coluna de números de linha na margem (evocação de editor). Decorativa:
- * `aria-hidden`, sem interação e escondida no mobile. Posicione dentro de um
+ * `aria-hidden`, sem interação e escondida abaixo de 1024px (o conteúdo só abre espaço para ela a partir daí). Posicione dentro de um
  * container `relative`; o `overflow-hidden` corta o excesso de linhas.
  */
 function LineNumbers({
@@ -15,7 +15,7 @@ function LineNumbers({
 		<div
 			aria-hidden="true"
 			className={cn(
-				"pointer-events-none absolute inset-y-0 left-6 hidden w-8 overflow-hidden font-mono text-[11px] leading-5 text-fg-muted/60 select-none md:block",
+				"pointer-events-none absolute inset-y-0 left-6 hidden w-8 overflow-hidden font-mono text-[11px] leading-5 text-fg-muted/60 select-none lg:block",
 				className,
 			)}
 			{...props}

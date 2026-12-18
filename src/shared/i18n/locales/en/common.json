@@ -81,11 +81,6 @@
 					"Supporting social projects with analytics and automation."
 				]
 			}
-		},
-		"cta": "View full journey",
-		"modal": {
-			"title": "Detailed timeline",
-			"subtitle": "A walkthrough of the projects that show how I deliver value with software and data."
 		}
 	},
 	"experience": {
@@ -141,7 +136,12 @@
 						"label": "governance guardrails"
 					}
 				],
-				"stack": ["Apache Airflow", "Python", "PostgreSQL", "GCP"]
+				"stack": [
+					"Apache Airflow",
+					"Python",
+					"PostgreSQL",
+					"GCP"
+				]
 			},
 			{
 				"id": "avod-2024",
@@ -173,7 +173,13 @@
 						"label": "governance coverage"
 					}
 				],
-				"stack": ["Airflow", "Airbyte", "dbt", "BigQuery", "PostgreSQL"]
+				"stack": [
+					"Airflow",
+					"Airbyte",
+					"dbt",
+					"BigQuery",
+					"PostgreSQL"
+				]
 			},
 			{
 				"id": "ioasys-2023",
@@ -205,7 +211,13 @@
 						"label": "platforms shipped"
 					}
 				],
-				"stack": ["Node.js", "AWS Lambda", "PostgreSQL", "Next.js", "Scrum"]
+				"stack": [
+					"Node.js",
+					"AWS Lambda",
+					"PostgreSQL",
+					"Next.js",
+					"Scrum"
+				]
 			},
 			{
 				"id": "goflux-2021",
@@ -237,7 +249,13 @@
 						"label": "logistics domains"
 					}
 				],
-				"stack": ["NestJS", "Node.js", "Golang", "Fiber", "AWS"]
+				"stack": [
+					"NestJS",
+					"Node.js",
+					"Golang",
+					"Fiber",
+					"AWS"
+				]
 			},
 			{
 				"id": "w7m-2020",
@@ -269,7 +287,12 @@
 						"label": "delivery model"
 					}
 				],
-				"stack": ["Laravel", "Node.js", "Vue.js", "MySQL"]
+				"stack": [
+					"Laravel",
+					"Node.js",
+					"Vue.js",
+					"MySQL"
+				]
 			},
 			{
 				"id": "seiren-2019",
@@ -301,7 +324,11 @@
 						"label": "new devs mentored"
 					}
 				],
-				"stack": [".NET", "SOAP", "SQL Server"]
+				"stack": [
+					".NET",
+					"SOAP",
+					"SQL Server"
+				]
 			}
 		]
 	},
@@ -345,7 +372,11 @@
 				"pillar": "Governance-first DAG factory",
 				"description": "Designed factory patterns, versioned DAGs and SLA monitors so squads plug-in new connectors without rewriting boilerplate.",
 				"outcome": "Reduced ingestion lead time and removed pager fatigue by centralizing alerting plus retries.",
-				"tags": ["Dynamic DAGs", "Data contracts", "Observability"]
+				"tags": [
+					"Dynamic DAGs",
+					"Data contracts",
+					"Observability"
+				]
 			},
 			{
 				"id": "airbyte",
@@ -354,7 +385,11 @@
 				"pillar": "Source catalog & CDC",
 				"description": "Curated connectors spanning SaaS CRMs, payment providers and PostgreSQL replicas with incremental merges and dead-letter lanes.",
 				"outcome": "New sources go live within days, keeping business units tied to a governed ingestion path.",
-				"tags": ["CDC", "SaaS ingest", "Quality gates"]
+				"tags": [
+					"CDC",
+					"SaaS ingest",
+					"Quality gates"
+				]
 			},
 			{
 				"id": "dbt",
@@ -363,7 +398,11 @@
 				"pillar": "Analytics engineering rituals",
 				"description": "Applied contracts, exposures, data tests and lineage docs so analysts trust the same curated marts across squads.",
 				"outcome": "Accelerated discovery while cutting storage costs by pruning unused tables and snapshots.",
-				"tags": ["Contracts", "Testing", "Slim CI"]
+				"tags": [
+					"Contracts",
+					"Testing",
+					"Slim CI"
+				]
 			},
 			{
 				"id": "bigquery",
@@ -372,26 +411,29 @@
 				"pillar": "Serving and governance",
 				"description": "Partitioning, clustering and row-level security keep the warehouse cost-efficient and compliant for fintech workloads.",
 				"outcome": "Analytics, ML notebooks and reverse ETL jobs share the same trusted warehouse without conflicts.",
-				"tags": ["Serving", "Security", "Cost control"]
+				"tags": [
+					"Serving",
+					"Security",
+					"Cost control"
+				]
 			}
 		]
 	},
 	"techs": {
 		"label": "TECHS · dependencies",
-		"groups": {"language": "languages", "framework": "frameworks", "tool": "tools", "cloud": "cloud"},
+		"groups": {
+			"language": "languages",
+			"framework": "frameworks",
+			"tool": "tools",
+			"cloud": "cloud"
+		},
 		"title": "Techs & case studies",
 		"subtitle": "Tools, workflows and the context that proves each stack choice.",
 		"stats": {
 			"years": "+8",
 			"label": "Years of professional experience"
 		},
-		"highlights": {
-			"performance": "🚀 Focus on performance and scalability",
-			"collaboration": "🤝 Collaboration and communication",
-			"quality": "🔍 Attention to detail and quality"
-		},
 		"ticker": {
-			"label": "Core stack",
 			"hint": "Open a dependency to read its case study."
 		},
 		"kpis": {
