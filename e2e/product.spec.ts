@@ -88,3 +88,37 @@ test("shell: contadores reais, barra de monitoramento, PT e sem rolagem lateral"
 		expect(box.x + box.width).toBeLessThanOrEqual(width);
 	}
 });
+
+test("recursos, benchmarks com a empresa certa e integrações", async ({ page }) => {
+	await page.goto("./#/run");
+	await expect(page.locator(".p-card")).toHaveCount(6);
+	const benchmarks = page.locator("#p-benchmarks li");
+	await expect(benchmarks).toHaveCount(4);
+	for (const [value, company] of [["-10h", "Datahub"], ["-50%", "Avod Tech"], ["+10%", "ioasys · Suvinil"], ["-30%", "ioasys · Suvinil"]]) {
+		await expect(benchmarks.filter({ hasText: value })).toContainText(company);
+	}
+	await expect(page.locator(".p-ring li")).toHaveCount(16);
+});
+
+test("pipeline: o scroll troca a demonstração (desktop) e vira lista no celular", async ({ page }, testInfo) => {
+	await page.goto("./#/run");
+	const section = page.locator("#p-pipeline");
+	if (testInfo.project.name === "mobile") {
+		await expect(section).toHaveAttribute("data-pinned", "false");
+		await expect(section.locator(".p-demo")).toHaveCount(3);
+		return;
+	}
+	await expect(section).toHaveAttribute("data-pinned", "true");
+	const signal = section.locator(".p-demo__signal");
+	const at = (fraction: number) =>
+		section.evaluate((el, f) => {
+			const top = el.getBoundingClientRect().top + window.scrollY;
+			window.scrollTo({ top: top + (el.clientHeight - window.innerHeight) * f, behavior: "instant" });
+		}, fraction);
+	await at(0.05);
+	await expect(signal).toContainText("1M+");
+	await at(0.5);
+	await expect(signal).toContainText("180+");
+	await at(0.95);
+	await expect(signal).toContainText("90s");
+});

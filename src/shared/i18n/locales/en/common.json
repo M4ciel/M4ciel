@@ -688,7 +688,11 @@
 		},
 		"sections": {
 			"home": "Home",
-			"contact": "Contact"
+			"contact": "Contact",
+			"features": "Features",
+			"pipeline": "Pipeline",
+			"benchmarks": "Benchmarks",
+			"integrations": "Integrations"
 		},
 		"monitor": {
 			"onPage": "on page",
@@ -705,6 +709,82 @@
 			"companies": "companies",
 			"techs": "technologies",
 			"projects": "projects on GitHub"
+		},
+		"features": {
+			"kicker": "Features",
+			"title": "Everything included in this release.",
+			"items": [
+				{
+					"id": "data",
+					"title": "Data pipelines",
+					"description": "Apache Airflow DAGs with modularization and versioning, transformations with dbt and BigQuery.",
+					"tags": [
+						"Airflow",
+						"Airbyte",
+						"dbt",
+						"BigQuery"
+					]
+				},
+				{
+					"id": "api",
+					"title": "APIs",
+					"description": "APIs in NestJS and services in Golang. I like well-made APIs.",
+					"tags": [
+						"NestJS",
+						"Golang"
+					]
+				},
+				{
+					"id": "front",
+					"title": "Frontend",
+					"description": "Interfaces in Next.js, React and Vue.js.",
+					"tags": [
+						"Next.js",
+						"React",
+						"Vue.js"
+					]
+				},
+				{
+					"id": "cloud",
+					"title": "Cloud",
+					"description": "Node.js services on AWS Lambda and workloads on GCP.",
+					"tags": [
+						"AWS Lambda",
+						"GCP"
+					]
+				},
+				{
+					"id": "leadership",
+					"title": "Tech leadership",
+					"description": "At GoFlux, a squad of seven devs plus UX and QA: architecture, code review and clean code.",
+					"tags": [
+						"Code review",
+						"Clean code",
+						"SOLID"
+					]
+				},
+				{
+					"id": "clean",
+					"title": "Clean architecture",
+					"description": "Robust, scalable and performance-driven solutions.",
+					"tags": [
+						"TypeScript",
+						"Python"
+					]
+				}
+			]
+		},
+		"pipeline": {
+			"title": "From raw data to decisions."
+		},
+		"benchmarks": {
+			"kicker": "Benchmarks",
+			"title": "Measured in production.",
+			"lead": "Results from my experience, each with the company where it happened."
+		},
+		"integrations": {
+			"kicker": "Integrations",
+			"title": "Plugs into your stack."
 		}
 	}
 }

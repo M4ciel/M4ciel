@@ -688,7 +688,11 @@
 		},
 		"sections": {
 			"home": "Início",
-			"contact": "Contato"
+			"contact": "Contato",
+			"features": "Recursos",
+			"pipeline": "Pipeline",
+			"benchmarks": "Benchmarks",
+			"integrations": "Integrações"
 		},
 		"monitor": {
 			"onPage": "na página",
@@ -705,6 +709,82 @@
 			"companies": "empresas",
 			"techs": "tecnologias",
 			"projects": "projetos no GitHub"
+		},
+		"features": {
+			"kicker": "Recursos",
+			"title": "Tudo incluído nesta versão.",
+			"items": [
+				{
+					"id": "data",
+					"title": "Pipelines de dados",
+					"description": "DAGs no Apache Airflow com modularização e versionamento, transformação com dbt e BigQuery.",
+					"tags": [
+						"Airflow",
+						"Airbyte",
+						"dbt",
+						"BigQuery"
+					]
+				},
+				{
+					"id": "api",
+					"title": "APIs",
+					"description": "APIs em NestJS e serviços em Golang. Gosto de APIs bem feitas.",
+					"tags": [
+						"NestJS",
+						"Golang"
+					]
+				},
+				{
+					"id": "front",
+					"title": "Frontend",
+					"description": "Interfaces em Next.js, React e Vue.js.",
+					"tags": [
+						"Next.js",
+						"React",
+						"Vue.js"
+					]
+				},
+				{
+					"id": "cloud",
+					"title": "Cloud",
+					"description": "Serviços em Node.js com AWS Lambda e cargas em GCP.",
+					"tags": [
+						"AWS Lambda",
+						"GCP"
+					]
+				},
+				{
+					"id": "leadership",
+					"title": "Liderança técnica",
+					"description": "Na GoFlux, squad com sete devs, além de UX e QA: arquitetura, code review e clean code.",
+					"tags": [
+						"Code review",
+						"Clean code",
+						"SOLID"
+					]
+				},
+				{
+					"id": "clean",
+					"title": "Arquitetura limpa",
+					"description": "Soluções robustas, escaláveis e voltadas para performance.",
+					"tags": [
+						"TypeScript",
+						"Python"
+					]
+				}
+			]
+		},
+		"pipeline": {
+			"title": "Do dado cru à decisão."
+		},
+		"benchmarks": {
+			"kicker": "Benchmarks",
+			"title": "Medido em produção.",
+			"lead": "Resultados das experiências, cada um com a empresa onde aconteceu."
+		},
+		"integrations": {
+			"kicker": "Integrações",
+			"title": "Conecta com o seu stack."
 		}
 	}
 }
