@@ -24,7 +24,7 @@ test("sobe com os logs de boot e com o terminal sempre expandido", async ({ page
 
 test("clicar numa aba da navbar adiciona uma linha nav.click", async ({ page }, testInfo) => {
 	if (testInfo.project.name === "mobile") {
-		await page.getByRole("button", { name: "Abrir Menu" }).click();
+		await page.getByRole("button", { name: "Menu" }).click();
 		await page.getByRole("dialog").locator('a[href="#about"]').click();
 	} else {
 		await page.locator('nav a[href="#about"]:visible').click();
@@ -35,8 +35,7 @@ test("clicar numa aba da navbar adiciona uma linha nav.click", async ({ page }, 
 });
 
 test("trocar o idioma loga i18n.switch com a contagem real de chaves", async ({ page }) => {
-	await page.getByRole("button", { name: /language/i }).locator("visible=true").first().click();
-	await page.getByRole("menuitem", { name: /Português/ }).click();
+	await page.getByRole("button", { name: /^PT,/ }).click();
 	await expect(log(page)).toContainText(/i18n\.switch\s+en→pt\s+\d+ keys/);
 });
 

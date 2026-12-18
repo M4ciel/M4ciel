@@ -56,8 +56,9 @@ O alias `@` (= `src`) continua válido enquanto o código legado existir.
 ## Estado atual da migração
 
 Já migrados: o bootstrap (`app/`) e a camada `shared` (UI kit, utilitários e i18n).
-O primeiro widget é o `debug-terminal` (ver `docs/design.md`). `pages`, `features` e `entities`
-ainda estão vazias (`.gitkeep`).
+Widgets: `navbar`, `hero` e `debug-terminal` (ver `docs/design.md`). Feature: `language-switcher`.
+`pages` e `entities` ainda estão vazias (`.gitkeep`). Assets usados por um só slice moram dentro
+dele (`widgets/hero/assets`).
 `index.html` aponta para `src/app/main.tsx`.
 
 ```
@@ -67,9 +68,13 @@ src/
 │  ├─ App.tsx           # composição da página
 │  ├─ providers/        # QueryClient, I18nextProvider
 │  └─ styles/index.css  # estilos globais (Tailwind)
-├─ pages/  features/  entities/
+├─ pages/  entities/
 ├─ widgets/
+│  ├─ navbar/           # ui/ — API: index.ts
+│  ├─ hero/             # ui/ + assets/ (foto e CVs) — API: index.ts
 │  └─ debug-terminal/   # terminal fixo do rodapé: ui/ + model/ — API: index.ts
+├─ features/
+│  └─ language-switcher/   # ui/ — API: index.ts
 ├─ shared/
 │  ├─ ui/               # primitivos (button, badge, card, sheet...) — API: index.ts
 │  ├─ lib/              # utilitários (cn) e debug-log (store dos logs) — API: index.ts

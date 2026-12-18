@@ -4,15 +4,22 @@
 		"language": "Language",
 		"about": "About",
 		"experience": "Experience",
+		"techs": "Technologies",
+		"journey": "Data journey",
 		"projects": "Projects",
-		"contact": "Contact"
+		"contact": "Contact",
+		"menu": "Menu",
+		"menuTitle": "Navigation"
 	},
 	"hero": {
-		"greeting": "Hello!",
-		"title": "I'm Caio Maciel",
+		"comment": "// hello, world",
 		"role": "Software Engineer",
+		"summary": "Now at John Deere. Over 5 years across data and fullstack development, building robust, scalable and performance-driven solutions.",
+		"cta": {
+			"cv": "Download CV",
+			"projects": "See projects"
+		},
 		"downloadButton": {
-			"title": "Download my CV",
 			"data": {
 				"title": "Data Engineer CV",
 				"file": "cv-data_caio-maciel"
@@ -22,15 +29,7 @@
 				"file": "cv-dev_caio-maciel"
 			}
 		},
-		"actions": {
-			"dataCall": "Book a Data call",
-			"devProjects": "See FullStack projects"
-		},
-		"social": {
-			"label": "Connect with me",
-			"linkedin": "LinkedIn profile",
-			"github": "GitHub profile"
-		},
+		"status": "available for projects",
 		"altImg": "Caio Maciel"
 	},
 	"about": {

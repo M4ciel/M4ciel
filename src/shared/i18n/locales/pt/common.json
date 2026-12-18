@@ -4,15 +4,22 @@
 		"language": "Idioma",
 		"about": "Sobre",
 		"experience": "Experiências",
+		"techs": "Tecnologias",
+		"journey": "Jornada de dados",
 		"projects": "Projetos",
-		"contact": "Contato"
+		"contact": "Contato",
+		"menu": "Menu",
+		"menuTitle": "Navegação"
 	},
 	"hero": {
-		"greeting": "Olá!",
-		"title": "Eu sou Caio Maciel",
+		"comment": "// olá, mundo",
 		"role": "Engenheiro de Software",
+		"summary": "Hoje na John Deere. Mais de 5 anos entre dados e desenvolvimento fullstack, construindo soluções robustas, escaláveis e voltadas para performance.",
+		"cta": {
+			"cv": "Baixar CV",
+			"projects": "Ver projetos"
+		},
 		"downloadButton": {
-			"title": "Baixar meu CV",
 			"data": {
 				"title": "CV Engenheiro de Dados",
 				"file": "cv-dados_caio-maciel"
@@ -22,15 +29,7 @@
 				"file": "cv-dev_caio-maciel"
 			}
 		},
-		"actions": {
-			"dataCall": "Agende uma call de Dados",
-			"devProjects": "Veja projetos de FullStack"
-		},
-		"social": {
-			"label": "Conecte comigo",
-			"linkedin": "Perfil no LinkedIn",
-			"github": "Perfil no GitHub"
-		},
+		"status": "disponível para projetos",
 		"altImg": "Caio Maciel"
 	},
 	"about": {
