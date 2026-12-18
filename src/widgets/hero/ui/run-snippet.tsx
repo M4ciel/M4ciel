@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Play } from "lucide-react";
 import { getDebugLogSnapshot, logEvent } from "@/shared/lib";
@@ -9,6 +9,8 @@ import { PROFILE } from "../model/profile";
 export function RunSnippet() {
 	const { t } = useTranslation();
 	const [ran, setRan] = useState(false);
+	const announceTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+	useEffect(() => () => clearTimeout(announceTimer.current), []);
 	const values = {
 		name: PROFILE.name,
 		role: t("hero.role"),
@@ -17,7 +19,10 @@ export function RunSnippet() {
 	};
 
 	const run = () => {
-		setRan(true);
+		// esvazia e preenche de novo para o leitor de tela reanunciar; cliques em rajada geram um só anúncio
+		setRan(false);
+		clearTimeout(announceTimer.current);
+		announceTimer.current = setTimeout(() => setRan(true), 150);
 		const lines = [
 			values.name,
 			`${values.role} @ ${values.company}`,

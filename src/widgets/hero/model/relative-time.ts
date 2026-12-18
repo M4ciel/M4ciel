@@ -7,8 +7,10 @@ const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
 	["minute", 60],
 ];
 
-/** "há 3 dias" / "3 days ago", na maior unidade que couber. */
+/** "há 3 dias" / "3 days ago", na maior unidade que couber. `null` para data inválida. */
 export function relativeTime(date: Date, language: string, now = Date.now()) {
+	// NaN faria o Intl.RelativeTimeFormat lançar RangeError
+	if (Number.isNaN(date.getTime())) return null;
 	const seconds = Math.max(0, (now - date.getTime()) / 1000);
 	const [unit, size] = UNITS.find(([, length]) => seconds >= length) ?? ["second", Infinity];
 	return new Intl.RelativeTimeFormat(language, { numeric: "auto" }).format(

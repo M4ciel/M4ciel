@@ -9,15 +9,18 @@ import { relativeTime } from "../model/relative-time";
 export function LastPush() {
 	const { t, i18n } = useTranslation();
 	const { repos } = useProjects();
+	// datas ausentes ou malformadas ficam de fora
 	const [latest] = repos
-		.filter((repo) => repo.pushed_at)
-		.sort((a, b) => Date.parse(b.pushed_at!) - Date.parse(a.pushed_at!));
-	if (!latest) return null;
+		.map((repo) => ({ name: repo.name, time: Date.parse(repo.pushed_at ?? "") }))
+		.filter(({ time }) => !Number.isNaN(time))
+		.sort((a, b) => b.time - a.time);
+	const when = latest && relativeTime(new Date(latest.time), i18n.language);
+	if (!when) return null;
 
 	return (
 		<span data-testid="last-push">
 			{" · "}
-			{t("hero.lastPush", { when: relativeTime(new Date(latest.pushed_at!), i18n.language) })}
+			{t("hero.lastPush", { when })}
 			{" · "}
 			{latest.name}
 		</span>

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { relativeTime } from "../src/widgets/hero/model/relative-time";
 import { mockGithub } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
@@ -134,3 +135,58 @@ test("sem dados de repositórios, o último push não aparece", async ({ page })
 	await expect(page.locator("#hero")).toContainText("available for projects");
 	await expect(page.getByTestId("last-push")).toHaveCount(0);
 });
+
+test("Run reanuncia nos cliques seguintes, uma vez por rajada", async ({ page }) => {
+	const run = page.locator("#hero").getByRole("button", { name: "Run" });
+	const status = page.locator("#hero [role='status']");
+	await run.click();
+	await expect(status).toContainText("Summary written");
+	await status.evaluate((el) => {
+		const seen: string[] = [];
+		(window as unknown as { seen: string[] }).seen = seen;
+		new MutationObserver(() => seen.push(el.textContent ? "texto" : "vazio")).observe(el, {
+			childList: true,
+			characterData: true,
+			subtree: true,
+		});
+	});
+	await run.click();
+	await run.click();
+	await expect(status).toContainText("Summary written");
+	const seen = await page.evaluate(() => (window as unknown as { seen: string[] }).seen);
+	expect(seen.filter((entry) => entry === "texto")).toHaveLength(seen.filter((entry) => entry === "vazio").length);
+	expect(seen.at(-1)).toBe("texto");
+});
+
+test("relativeTime devolve null para data inválida", () => {
+	expect(relativeTime(new Date("ontem"), "pt")).toBeNull();
+	expect(relativeTime(new Date("2026-01-12T00:00:00Z"), "en", Date.parse("2026-01-15T00:00:00Z"))).toBe("3 days ago");
+});
+
+for (const [name, dates, shown] of [
+	["todas inválidas", ["não é data", ""], false],
+	["inválida e válida", ["não é data", "2026-01-10T09:00:00Z"], true],
+] as const) {
+	test(`pushed_at malformado (${name}) não derruba o hero`, async ({ page }) => {
+		const errors: string[] = [];
+		page.on("pageerror", (error) => errors.push(error.message));
+		const repos = dates.map((pushed_at, id) => ({
+			id,
+			name: `repo-${id}`,
+			description: "",
+			language: "TypeScript",
+			html_url: "https://github.com/M4ciel",
+			topics: ["public"],
+			pushed_at,
+		}));
+		await page.route("https://api.github.com/users/*/repos*", (route) => route.fulfill({ json: repos }));
+		await page.evaluate(() => localStorage.clear());
+		await page.reload({ waitUntil: "networkidle" });
+		await expect(page.locator("#projects h3").first()).toContainText("repo-");
+		await expect(page.locator("#hero h1")).toBeVisible();
+		const lastPush = page.getByTestId("last-push");
+		if (shown) await expect(lastPush).toContainText("repo-1");
+		else await expect(lastPush).toHaveCount(0);
+		expect(errors).toEqual([]);
+	});
+}
