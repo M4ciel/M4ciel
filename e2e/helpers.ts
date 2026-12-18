@@ -44,6 +44,8 @@ export async function mockGithub(page: Page) {
 export async function makeDeterministic(page: Page) {
 	await page.clock.setFixedTime(new Date("2026-01-15T12:00:00Z"));
 	await mockGithub(page);
+	// Sem movimento: os prints não podem pegar elementos no meio da entrada.
+	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.addInitScript(() => {
 		const css =
 			"*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}";

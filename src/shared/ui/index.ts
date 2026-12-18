@@ -4,6 +4,7 @@ export * from "./card";
 export * from "./dropdown-menu";
 export * from "./input";
 export * from "./line-numbers";
+export * from "./reveal";
 export * from "./section-heading";
 export * from "./sheet";
 export * from "./skeleton";

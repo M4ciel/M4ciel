@@ -162,6 +162,15 @@ mono, 12 px, caixa-alta, tracking aberto). O `Badge` já é mono. Texto corrido 
 - **Footer:** linha com copyright em mono e links discretos.
 - **Fundo:** liso (`bg-bg`); os blobs azul/esmeralda do `App` e os glows das seções saíram.
 
+## Animações de scroll
+- **`Reveal`** (`shared/ui`): fade + 12 px quando o elemento entra na área visível acima do terminal
+  (IntersectionObserver + CSS, sem biblioteca). O que já está na tela ao montar não é escondido. Itens vizinhos
+  escalonados (About, Techs, Projects).
+- **Linha do `git log`** cresce conforme a leitura avança (`--draw`).
+- **Barra de "build"**: 2 px lima no topo da navbar, proporcional ao scroll (decorativa).
+- `prefers-reduced-motion`: sem `Reveal` e com a linha inteira; a barra só reflete a posição. Na impressão nada
+  fica escondido. Os prints (`npm run shots`) rodam com movimento reduzido.
+
 ## Terminal de debug
 
 Um terminal **fixo no rodapé** que mostra "logs de debug" reais do que a pessoa faz no site. É a
