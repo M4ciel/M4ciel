@@ -97,3 +97,40 @@ test("grade de pontos: estática com movimento reduzido", async ({ page }) => {
 	await page.waitForTimeout(300);
 	expect(await draws()).toBe(idle);
 });
+
+test("Run escreve no terminal uma vez e anuncia o resultado", async ({ page }) => {
+	const terminal = page.getByTestId("debug-terminal");
+	const run = page.locator("#hero").getByRole("button", { name: "Run" });
+	await run.click();
+	await run.click();
+	await run.click();
+	const summary = terminal.getByText("Software Engineer @ John Deere");
+	await expect(summary).toHaveCount(1);
+	await expect(terminal).toContainText("Node, NestJS, React, Python");
+	await expect(page.locator("#hero [role='status']")).toContainText("Software Engineer at John Deere");
+});
+
+test("GitHub e LinkedIn no hero com as URLs do footer", async ({ page }) => {
+	for (const name of ["GitHub", "LinkedIn"]) {
+		const href = await page.locator("footer").getByRole("link", { name }).getAttribute("href");
+		await expect(page.locator("#hero").getByRole("link", { name })).toHaveAttribute("href", href!);
+	}
+});
+
+test("último push vem dos repositórios já buscados, sem request extra", async ({ page }) => {
+	// sai da página do beforeEach para contar só as requisições de um carregamento
+	await page.goto("about:blank");
+	let requests = 0;
+	page.on("request", (request) => request.url().includes("api.github.com") && requests++);
+	await page.goto("./", { waitUntil: "networkidle" });
+	await expect(page.getByTestId("last-push")).toContainText(/last push .+ · .+/);
+	expect(requests).toBeLessThanOrEqual(1);
+});
+
+test("sem dados de repositórios, o último push não aparece", async ({ page }) => {
+	await page.route("https://api.github.com/users/*/repos*", (route) => route.fulfill({ status: 500, body: "x" }));
+	await page.evaluate(() => localStorage.clear());
+	await page.reload({ waitUntil: "networkidle" });
+	await expect(page.locator("#hero")).toContainText("available for projects");
+	await expect(page.getByTestId("last-push")).toHaveCount(0);
+});

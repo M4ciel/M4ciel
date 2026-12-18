@@ -32,7 +32,12 @@
 		},
 		"status": "disponível para projetos",
 		"altImg": "Caio Maciel",
-		"photoSource": "Formato do perfil"
+		"photoSource": "Formato do perfil",
+		"lastPush": "último push {{when}}",
+		"run": {
+			"cv": "CV: botão \"Baixar CV\"",
+			"announce": "Resumo escrito no terminal: {{name}}, {{role}} na {{company}}. Stack: {{stack}}. Para o CV, use o botão Baixar CV."
+		}
 	},
 	"about": {
 		"label": "SOBRE",

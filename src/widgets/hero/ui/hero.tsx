@@ -12,6 +12,10 @@ import {
 } from "@/shared/ui";
 import { CodeTag } from "./code-tag";
 import { DotGrid } from "./dot-grid";
+import { LastPush } from "./last-push";
+import { RunSnippet } from "./run-snippet";
+import { SocialLinks } from "./social-links";
+import { PROFILE } from "../model/profile";
 import { NameGuides } from "./name-guides";
 import { PhotoWindow } from "./photo-window";
 import PT_DATA_CV from "../assets/files/pt/cv_dados.pdf";
@@ -19,7 +23,6 @@ import PT_DEV_CV from "../assets/files/pt/cv_dev.pdf";
 import EN_DATA_CV from "../assets/files/en/cv_data.pdf";
 import EN_DEV_CV from "../assets/files/en/cv_dev.pdf";
 
-const STACK = ["Node", "NestJS", "React", "Python"] as const;
 const LINE_COUNT = 60; // números de linha decorativos (cortados pela altura do hero)
 
 const Hero = () => {
@@ -66,7 +69,7 @@ const Hero = () => {
 				className="pt-[calc(var(--nav-h)+2rem)]"
 			/>
 
-			<div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center gap-3 px-6 py-4 md:gap-6 md:py-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:pl-24">
+			<div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center gap-2.5 px-6 py-2 md:gap-6 md:py-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:pl-24">
 				<div className="space-y-2.5 sm:space-y-3 lg:max-w-xl lg:flex-1">
 					<p className="font-mono text-sm text-brand-ink">{t("hero.comment")}</p>
 
@@ -138,8 +141,14 @@ const Hero = () => {
 						</Button>
 					</div>
 
-					<ul className="flex flex-wrap gap-2 pt-1">
-						{STACK.map((tech) => (
+					<div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+						<RunSnippet />
+						<span aria-hidden="true" className="h-4 w-px bg-border-strong" />
+						<SocialLinks />
+					</div>
+
+					<ul className="flex flex-wrap gap-2">
+						{PROFILE.stack.map((tech) => (
 							<li key={tech}>
 								<Badge variant="outline" className="rounded-full px-3 py-1">
 									{tech}
@@ -158,6 +167,7 @@ const Hero = () => {
 				</span>
 				<span aria-hidden="true" className="mr-1.5 inline-block size-1.5 rounded-full bg-brand" />
 				{t("hero.status")}
+				<LastPush />
 			</p>
 		</section>
 	);
