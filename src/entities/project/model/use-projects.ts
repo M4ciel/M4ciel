@@ -36,6 +36,12 @@ const fetchProjects = async (): Promise<Repo[]> => {
 	);
 };
 
+/** Query única dos projetos: a tela e o build da versão produto usam o mesmo cache. */
+export const projectsQuery = {
+	queryKey: ["github", "repos"],
+	queryFn: fetchProjects,
+};
+
 export const useProjects = () => {
 	const [filter, setFilter] = useState<string>(ALL_FILTER);
 
@@ -46,10 +52,7 @@ export const useProjects = () => {
 		isError,
 		error,
 		refetch,
-	} = useQuery<Repo[], Error>({
-		queryKey: ["github", "repos"],
-		queryFn: fetchProjects,
-	});
+	} = useQuery<Repo[], Error>(projectsQuery);
 
 	const categories = useMemo(() => {
 		const tags = new Set<string>();

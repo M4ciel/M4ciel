@@ -35,8 +35,7 @@
 		"photoSource": "Profile format",
 		"lastPush": "last push {{when}}",
 		"run": {
-			"cv": "CV: \"Download CV\" button",
-			"announce": "Summary written to the terminal: {{name}}, {{role}} at {{company}}. Stack: {{stack}}. For the CV, use the Download CV button."
+			"announce": "Building the product version. Use the Stop button to come back."
 		}
 	},
 	"about": {
@@ -681,5 +680,31 @@
 	"meta": {
 		"title": "Caio Maciel · Software Engineer",
 		"description": "Caio Maciel, Software Engineer at John Deere. Over 8 years across data and fullstack development."
+	},
+	"product": {
+		"nav": {
+			"label": "Product version",
+			"talk": "Let's talk"
+		},
+		"sections": {
+			"home": "Home",
+			"contact": "Contact"
+		},
+		"monitor": {
+			"onPage": "on page",
+			"motionOff": "no animations",
+			"motionOn": "enable animations"
+		},
+		"hero": {
+			"badge": "now at John Deere",
+			"title": "Software that gets shipped.",
+			"subtitle": "From the database to the button."
+		},
+		"counters": {
+			"years": "years of experience",
+			"companies": "companies",
+			"techs": "technologies",
+			"projects": "projects on GitHub"
+		}
 	}
 }

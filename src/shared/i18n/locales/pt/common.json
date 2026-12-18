@@ -35,8 +35,7 @@
 		"photoSource": "Formato do perfil",
 		"lastPush": "último push {{when}}",
 		"run": {
-			"cv": "CV: botão \"Baixar CV\"",
-			"announce": "Resumo escrito no terminal: {{name}}, {{role}} na {{company}}. Stack: {{stack}}. Para o CV, use o botão Baixar CV."
+			"announce": "Compilando a versão produto. Para voltar, use o botão Stop."
 		}
 	},
 	"about": {
@@ -681,5 +680,31 @@
 	"meta": {
 		"title": "Caio Maciel · Engenheiro de Software",
 		"description": "Caio Maciel, Engenheiro de Software na John Deere. Mais de 8 anos entre dados e desenvolvimento fullstack."
+	},
+	"product": {
+		"nav": {
+			"label": "Versão produto",
+			"talk": "Vamos conversar"
+		},
+		"sections": {
+			"home": "Início",
+			"contact": "Contato"
+		},
+		"monitor": {
+			"onPage": "na página",
+			"motionOff": "sem animações",
+			"motionOn": "ativar animações"
+		},
+		"hero": {
+			"badge": "agora na John Deere",
+			"title": "Software que sai do papel.",
+			"subtitle": "Do banco de dados até o botão."
+		},
+		"counters": {
+			"years": "anos de carreira",
+			"companies": "empresas",
+			"techs": "tecnologias",
+			"projects": "projetos no GitHub"
+		}
 	}
 }

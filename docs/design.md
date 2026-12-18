@@ -196,6 +196,15 @@ de arquivo não cabem em tablet e os números ficariam sobre o conteúdo).
 - **Com `prefers-reduced-motion` o realce continua**, sem transição: é resposta direta ao ponteiro, sem
   deslocamento (no Windows, desligar "efeitos de animação" ativa essa preferência). Estática no toque.
 
+## Versão produto (`#/run`, "Caio v8.0")
+- Segundo site, em chunk lazy (`pages/product` + widgets `product-*`), com paleta própria escopada em `.product`
+  (preto, cinza, branco e ciano `#22d3ee`). Nada dela vaza para o editor.
+- **Run** faz o "build": carrega o chunk e os projetos de verdade, com tempos medidos; depois uma linha ciano
+  revela o produto. **Stop** ou o voltar do navegador devolvem o editor.
+- **Movimento:** quem chega pelo Run vê as animações mesmo com `prefers-reduced-motion` (pedido explícito) e tem
+  o botão "sem animações"; quem entra direto por `#/run` segue o sistema e pode "ativar animações".
+- Só `transform`/`opacity` em loop; fora da tela as animações pausam. Só fatos que o site já traz.
+
 ## Terminal de debug
 
 Um terminal **fixo no rodapé** que mostra "logs de debug" reais do que a pessoa faz no site. É a
