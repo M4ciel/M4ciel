@@ -379,3 +379,9 @@
 .product[data-motion="off"] .p-marquee {
 	overflow-x: auto;
 }
+
+.p-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useMotion } from "@/shared/lib";
+import { Benchmarks, Bento, Integrations, Pipeline } from "@/widgets/product-features";
 import { ProductHero } from "@/widgets/product-hero";
 import { MonitorBar, ProductFooter, ProductNav } from "@/widgets/product-shell";
 import "./product.css";
@@ -32,6 +33,10 @@ export function ProductPage() {
 			<ProductNav />
 			<main>
 				<ProductHero />
+				<Bento />
+				<Pipeline />
+				<Benchmarks />
+				<Integrations />
 			</main>
 			<ProductFooter />
 			<MonitorBar />
