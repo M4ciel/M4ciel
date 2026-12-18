@@ -43,7 +43,7 @@ Um por camada, definidos em `vite.config.ts`, `tsconfig.app.json` e `tsconfig.js
 
 `@/app`, `@/pages`, `@/widgets`, `@/features`, `@/entities`, `@/shared`.
 
-O alias `@` (= `src`) continua válido enquanto o código legado existir.
+O alias `@` (= `src`) continua válido.
 
 ## Convenções de nomes
 
@@ -53,54 +53,29 @@ O alias `@` (= `src`) continua válido enquanto o código legado existir.
 - Cada slice/segmento expõe sua API pública em `index.ts`; o que não é exportado ali é privado.
 - Estilos globais ficam em `app/styles`; estilos de um componente ficam junto dele (Tailwind).
 
-## Estado atual da migração
+## Estrutura atual
 
-Já migrados: o bootstrap (`app/`) e a camada `shared` (UI kit, utilitários e i18n).
-Widgets: `navbar`, `hero`, `about`, `experience` e `debug-terminal` (ver `docs/design.md`). Feature: `language-switcher`. Entity: `experience`.
-`pages` ainda está vazia (`.gitkeep`). Assets usados por um só slice moram dentro
-dele (`widgets/hero/assets`).
+Migração concluída: todo o código de `src/` está em uma camada (não há mais código `legacy`).
 `index.html` aponta para `src/app/main.tsx`.
 
 ```
 src/
-├─ app/
-│  ├─ main.tsx          # entrada (index.html)
-│  ├─ App.tsx           # composição da página
-│  ├─ providers/        # QueryClient, I18nextProvider
-│  └─ styles/index.css  # estilos globais (Tailwind)
+├─ app/         # main.tsx, App.tsx, providers/, styles/, assets/
 ├─ pages/
-├─ entities/
-│  ├─ experience/       # model/ (tipos, ordenação, leitura do i18n) — API: index.ts
-│  └─ tech/             # model/ (lista e tipos) + assets/ (ícones) — API: index.ts
-├─ widgets/
-│  ├─ navbar/           # ui/ — API: index.ts
-│  ├─ hero/             # ui/ + assets/ (foto e CVs) — API: index.ts
-│  ├─ about/            # ui/ — API: index.ts
-│  ├─ experience/       # ui/ — API: index.ts
-│  ├─ data-journey/     # ui/ — API: index.ts
-│  ├─ techs/            # ui/ — API: index.ts
-│  └─ debug-terminal/   # terminal fixo do rodapé: ui/ + model/ — API: index.ts
-├─ features/
-│  └─ language-switcher/   # ui/ — API: index.ts
-├─ shared/
-│  ├─ ui/               # primitivos (button, badge, card, sheet...) — API: index.ts
-│  ├─ lib/              # utilitários (cn) e debug-log (store dos logs) — API: index.ts
-│  ├─ i18n/             # init do i18next + locales/{pt,en}/common.json — API: index.ts
-│  └─ api/  config/     # vazios (.gitkeep)
-└─ components/ hooks/ interfaces/ assets/   # legacy
+│  └─ home/     # composição das seções — API: index.ts
+├─ widgets/     # navbar, hero, about, experience, data-journey, techs, projects, contact, footer, debug-terminal
+├─ features/    # language-switcher, scroll-to-top
+├─ entities/    # experience, tech, project
+└─ shared/
+   ├─ ui/       # primitivos (button, badge, card, sheet, line-numbers, section-heading...)
+   ├─ lib/      # utilitários (cn) e debug-log
+   ├─ i18n/     # init do i18next + locales/{pt,en}/common.json
+   └─ api/  config/   # vazios (.gitkeep)
 ```
 
-`shared` aceita segmentos próprios além de `ui/model/api/lib/config` (aqui, `i18n`), e
-seus segmentos podem se importar entre si, sempre pela API pública (`index.ts`).
-Importe sempre do segmento: `import { Button } from "@/shared/ui"`.
-
-### Código `legacy`
-
-`components/`, `hooks/`, `interfaces/` e `assets/` ainda não foram migrados e formam, no
-lint, o elemento temporário **`legacy`**. Ele pode importar de qualquer camada (exceto
-`app`) e de si mesmo, mas `shared` não pode importar dele. Cada PR seguinte migra uma
-seção (1º commit `refactor:` move para FSD sem mudança visual; 2º commit `style:`
-redesign) e o `legacy` encolhe até ser removido da configuração do lint.
+`shared` aceita segmentos próprios além de `ui/model/api/lib/config` (aqui, `i18n`), e seus segmentos
+podem se importar entre si, sempre pela API pública (`index.ts`). Assets usados por um só slice moram
+dentro dele.
 
 ## Verificação visual
 

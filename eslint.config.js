@@ -7,9 +7,7 @@ import tseslint from 'typescript-eslint'
 
 // Fronteiras da arquitetura (Feature-Sliced Design). Ver docs/architecture.md.
 //
-// Elementos = pastas. `legacy` agrupa o código ainda não migrado para FSD e
-// existe só durante a migração: ele sai da lista conforme as pastas forem
-// movidas para as camadas.
+// Elementos = pastas. Todo o código de `src/` pertence a uma camada.
 const FSD_LAYERS = ['page', 'widget', 'feature', 'entity', 'shared']
 const PUBLIC_API = 'index.{ts,tsx}' // só o index de cada slice/segmento é API pública
 
@@ -56,11 +54,6 @@ export default tseslint.config(
         { type: 'feature', pattern: 'src/features/*', partialMatch: false, capture: ['slice'] },
         { type: 'entity', pattern: 'src/entities/*', partialMatch: false, capture: ['slice'] },
         { type: 'shared', pattern: 'src/shared/*', partialMatch: false, capture: ['segment'] },
-        {
-          type: 'legacy',
-          pattern: ['src/components', 'src/hooks', 'src/interfaces', 'src/assets'],
-          partialMatch: false,
-        },
       ],
     },
     rules: {
@@ -78,7 +71,7 @@ export default tseslint.config(
             // entre slices da mesma camada, então eles são proibidos.
             {
               from: { element: { type: 'app' } },
-              allow: { to: [publicApi(...FSD_LAYERS), { element: { type: 'legacy' } }] },
+              allow: { to: publicApi(...FSD_LAYERS) },
             },
             {
               from: { element: { type: 'page' } },
@@ -101,13 +94,6 @@ export default tseslint.config(
             {
               from: { element: { type: 'shared' } },
               allow: { to: publicApi('shared') },
-            },
-
-            // Transitório: o código legado pode importar de tudo (menos de app)
-            // até ser migrado, mas a API pública continua obrigatória.
-            {
-              from: { element: { type: 'legacy' } },
-              allow: { to: [publicApi(...FSD_LAYERS), { element: { type: 'legacy' } }] },
             },
           ],
         },

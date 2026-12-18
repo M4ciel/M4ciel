@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ALL_FILTER, useProjectsHook } from "../hooks/useProjects.hook";
+import { ALL_FILTER, useProjects } from "@/entities/project";
 import { Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Skeleton } from "@/shared/ui";
 import { cancelDebouncedLog, logEventDebounced } from "@/shared/lib";
 import { motion, AnimatePresence } from "framer-motion";
@@ -16,7 +16,7 @@ const Projects = () => {
 		isError,
 		error,
 		refetch,
-	} = useProjectsHook();
+	} = useProjects();
 	const { t } = useTranslation();
 	const filters = [ALL_FILTER, ...categories];
 	const skeletonItems = Array.from({ length: 6 });
