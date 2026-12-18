@@ -37,7 +37,7 @@ const tabClass =
 const Navbar = () => {
 	const { t } = useTranslation();
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
-	const [active, setActive] = useScrollSpy(NAV_IDS);
+	const { active, lock, unlock } = useScrollSpy(NAV_IDS);
 
 	const handleNavClick = (event: MouseEvent<HTMLAnchorElement>, targetId: string) => {
 		event.preventDefault();
@@ -46,8 +46,9 @@ const Navbar = () => {
 		const targetPosition =
 			target.getBoundingClientRect().top + window.scrollY - NAVBAR_OFFSET;
 		const startedAt = performance.now();
-		setActive(targetId);
+		lock(targetId);
 		smoothScrollTo(targetPosition, 700, () => {
+			unlock();
 			const ms = Math.round(performance.now() - startedAt);
 			logEvent("INFO", `nav.click → #${targetId} (smooth scroll ${ms}ms)`);
 		});
