@@ -1,8 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { useTechsHook } from "../hooks/useTechs.hook";
+import { useTechs, type Tech } from "@/entities/tech";
 import { Sheet, SheetContent, SheetTrigger, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/shared/ui";
 import type { ReactNode } from "react";
-import type { Tech } from "../interfaces/tech";
 
 type CaseLabels = {
 	project: string;
@@ -29,7 +28,7 @@ type TechKpi = {
 };
 
 const Techs = () => {
-	const { techs } = useTechsHook();
+	const { techs } = useTechs();
 	const { t } = useTranslation();
 	const highlightedTechs = techs
 		.filter((tech) => tech.important)

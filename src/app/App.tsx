@@ -1,11 +1,11 @@
 import { About } from "@/widgets/about";
 import Contacts from "@/components/contacts";
 import { Experience } from "@/widgets/experience";
-import DataJourney from "@/components/data-journey";
+import { DataJourney } from "@/widgets/data-journey";
 import { Hero } from "@/widgets/hero";
 import { Navbar } from "@/widgets/navbar";
 import Projects from "@/components/projects";
-import Techs from "@/components/techs";
+import { Techs } from "@/widgets/techs";
 import ScrollToTopButton from "@/components/scroll-to-top-button";
 import Footer from "@/components/footer";
 import { DebugTerminal } from "@/widgets/debug-terminal";
