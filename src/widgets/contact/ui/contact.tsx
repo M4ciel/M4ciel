@@ -33,7 +33,7 @@ const Contact = () => {
 					<ContactForm />
 
 					<Card className="reveal h-fit gap-3 px-5 py-5">
-						<p className="label-mono text-fg-muted">{t("contacts.buttons.email")}</p>
+						<p className="label-mono text-fg-muted">{t("contacts.shortcuts")}</p>
 						<Button asChild variant="secondary" size="lg">
 							<a href="mailto:caiolmaciell@gmail.com" target="_blank" rel="noreferrer">
 								<Mail aria-hidden />

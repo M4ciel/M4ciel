@@ -29,6 +29,7 @@ test.describe("Projects, Contact e Footer", () => {
 
 	test("atalhos de contato e rodapé com os links", async ({ page }) => {
 		const contact = page.locator("#contact");
+		await expect(contact.getByText("Shortcuts", { exact: true })).toBeVisible();
 		await expect(contact.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", /linkedin\.com\/in\/caio-maciel/);
 		await expect(contact.getByRole("link", { name: "Email" })).toHaveAttribute("href", /^mailto:/);
 		await expect(page.locator("footer").getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/M4ciel");

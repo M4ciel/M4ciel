@@ -581,6 +581,7 @@
 		}
 	},
 	"contacts": {
+		"shortcuts": "Atalhos",
 		"label": "CONTATO · contact.md",
 		"title": "Entre em contato",
 		"description": "Prefere conversar por mensagem? Preencha o formulário ou aproveite os atalhos rápidos para responder ainda hoje.",
