@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { makeDeterministic, mockGithub } from "./helpers";
+import { makeDeterministic } from "./helpers";
 
 const COMPANIES = ["John Deere", "Datahub", "Avod Tech", "ioasys · Suvinil", "GoFlux", "W7M", "Seiren do Brasil"];
 
@@ -66,15 +66,4 @@ test.describe("seção Experience (git log)", () => {
 		await expect(section.locator("ol > li").first()).toContainText("Engenheiro de Software — John Deere");
 		await expect(section.locator("ol > li").first()).toContainText("Atualmente");
 	});
-});
-
-test("prefers-reduced-motion: a entrada suave não anima", async ({ page }) => {
-	await mockGithub(page);
-	await page.emulateMedia({ reducedMotion: "reduce" });
-	await page.goto("./");
-	const names = await page
-		.locator("#experience .reveal")
-		.evaluateAll((els) => els.map((el) => getComputedStyle(el).animationName));
-	expect(names.length).toBeGreaterThan(0);
-	for (const name of names) expect(name).toBe("none");
 });

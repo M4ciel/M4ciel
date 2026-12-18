@@ -1,31 +1,45 @@
+import type * as React from "react";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { Repo } from "@/entities/project";
 import { cancelDebouncedLog, logEventDebounced } from "@/shared/lib";
 import { Badge, Button, Card } from "@/shared/ui";
 
-export function ProjectCard({ repo }: { repo: Repo }) {
+export function ProjectCard({
+	repo,
+	...props
+}: { repo: Repo } & React.ComponentProps<"div">) {
 	const { t } = useTranslation();
 	const stars =
-		typeof repo.stargazers_count === "number" ? `  stars:${repo.stargazers_count}` : "";
+		typeof repo.stargazers_count === "number"
+			? `  stars:${repo.stargazers_count}`
+			: "";
 	const topics = repo.topics?.filter((topic) => topic !== "public") ?? [];
 
 	return (
 		<Card
+			{...props}
 			onMouseEnter={() =>
-				logEventDebounced("project.hover", repo.name, "DEBUG", `project.hover  ${repo.name}${stars}`)
+				logEventDebounced(
+					"project.hover",
+					repo.name,
+					"DEBUG",
+					`project.hover  ${repo.name}${stars}`,
+				)
 			}
 			onMouseLeave={() => cancelDebouncedLog("project.hover")}
-			className="reveal h-full gap-3 px-5 py-5 transition-[border-color,translate] hover:-translate-y-0.5 hover:border-brand/50"
+			className="hover:border-brand/50 h-full gap-3 px-5 py-5 transition-[border-color,translate] hover:-translate-y-0.5"
 		>
-			<p className="font-mono text-xs text-fg-muted">
+			<p className="text-fg-muted font-mono text-xs">
 				<span aria-hidden="true" className="text-brand-ink">
 					{"● "}
 				</span>
 				{repo.language ?? t("projects.languageFallback")}
 			</p>
-			<h3 className="font-mono text-lg font-semibold break-words">{repo.name}</h3>
-			<p className="line-clamp-3 text-sm text-fg-muted">
+			<h3 className="font-mono text-lg font-semibold break-words">
+				{repo.name}
+			</h3>
+			<p className="text-fg-muted line-clamp-3 text-sm">
 				{repo.description ?? t("projects.noDescription")}
 			</p>
 			{topics.length > 0 && (
@@ -46,7 +60,11 @@ export function ProjectCard({ repo }: { repo: Repo }) {
 				</Button>
 				{repo.homepage && (
 					<Button asChild variant="outline" size="sm">
-						<a href={repo.homepage} target="_blank" rel="noreferrer">
+						<a
+							href={repo.homepage}
+							target="_blank"
+							rel="noreferrer"
+						>
 							{t("projects.links.website")}
 							<ArrowUpRight aria-hidden />
 						</a>

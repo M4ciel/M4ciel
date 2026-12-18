@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Badge, Card, LineNumbers, SectionHeading } from "@/shared/ui";
+import { Badge, Card, LineNumbers, Reveal, SectionHeading } from "@/shared/ui";
 import "./data-journey.css";
 
 type StageBlock = {
@@ -40,7 +40,7 @@ const DataJourney = () => {
 	);
 
 	return (
-		<section id="data-journey" className="relative w-full py-16 text-fg">
+		<section id="data-journey" className="text-fg relative w-full py-16">
 			<LineNumbers count={120} data-testid="journey-line-numbers" />
 
 			<div className="mx-auto w-full max-w-6xl space-y-8 px-6 lg:pl-24">
@@ -52,33 +52,58 @@ const DataJourney = () => {
 				>
 					<div className="flex flex-wrap items-center gap-3">
 						<Badge>{t("dataJourney.kicker")}</Badge>
-						<p className="font-mono text-xs text-fg-muted">
+						<p className="text-fg-muted font-mono text-xs">
 							{legend.title} · {legend.hint}
 						</p>
 					</div>
-					<p aria-hidden="true" className="font-mono text-sm text-fg-muted">
-						<span className="text-brand-ink">SELECT</span> * <span className="text-brand-ink">FROM</span>{" "}
-						journey <span className="text-brand-ink">ORDER BY</span> stage;
+					<p
+						aria-hidden="true"
+						className="text-fg-muted font-mono text-sm"
+					>
+						<span className="text-brand-ink">SELECT</span> *{" "}
+						<span className="text-brand-ink">FROM</span> journey{" "}
+						<span className="text-brand-ink">ORDER BY</span> stage;
 					</p>
 				</SectionHeading>
 
 				<ol className="grid gap-8 lg:grid-cols-3 lg:gap-4">
 					{stages.map((stage, index) => (
-						<li key={stage.id} data-testid="stage" className="journey-stage relative">
-							<Card className="reveal h-full gap-3 px-5 py-5 transition-colors hover:border-brand/50">
-								<p className="font-mono text-xs text-fg-muted">
-									<span aria-hidden="true" className="text-brand-ink">
-										{String(index + 1).padStart(2, "0")}{" "}
-									</span>
-									{stage.title}
-								</p>
-								<h3 className="text-xl font-semibold tracking-tight">{stage.badge}</h3>
-								<p className="text-sm text-fg-muted">{stage.description}</p>
-								<p className="mt-auto rounded-lg border border-brand/30 bg-brand/10 px-3 py-2 font-mono text-xs text-brand-ink">
-									{stage.signal}
-								</p>
-							</Card>
-							{index < stages.length - 1 && <span aria-hidden="true" className="journey-connector" />}
+						<li
+							key={stage.id}
+							data-testid="stage"
+							className="journey-stage relative"
+						>
+							<Reveal>
+								<Card className="hover:border-brand/50 h-full gap-3 px-5 py-5 transition-colors">
+									<p className="text-fg-muted font-mono text-xs">
+										<span
+											aria-hidden="true"
+											className="text-brand-ink"
+										>
+											{String(index + 1).padStart(
+												2,
+												"0",
+											)}{" "}
+										</span>
+										{stage.title}
+									</p>
+									<h3 className="text-xl font-semibold tracking-tight">
+										{stage.badge}
+									</h3>
+									<p className="text-fg-muted text-sm">
+										{stage.description}
+									</p>
+									<p className="border-brand/30 bg-brand/10 text-brand-ink mt-auto rounded-lg border px-3 py-2 font-mono text-xs">
+										{stage.signal}
+									</p>
+								</Card>
+							</Reveal>
+							{index < stages.length - 1 && (
+								<span
+									aria-hidden="true"
+									className="journey-connector"
+								/>
+							)}
 						</li>
 					))}
 				</ol>
@@ -86,26 +111,41 @@ const DataJourney = () => {
 				<ul className="grid gap-4 md:grid-cols-2">
 					{tools.map((tool) => (
 						<li key={tool.id} data-testid="tool">
-							<Card className="reveal h-full gap-3 px-5 py-5 transition-colors hover:border-brand/40">
-								<div className="flex flex-wrap items-start justify-between gap-2">
-									<div>
-										<p className="label-mono text-fg-muted">{tool.role}</p>
-										<h3 className="text-xl font-semibold tracking-tight">{tool.title}</h3>
+							<Reveal>
+								<Card className="hover:border-brand/40 h-full gap-3 px-5 py-5 transition-colors">
+									<div className="flex flex-wrap items-start justify-between gap-2">
+										<div>
+											<p className="label-mono text-fg-muted">
+												{tool.role}
+											</p>
+											<h3 className="text-xl font-semibold tracking-tight">
+												{tool.title}
+											</h3>
+										</div>
+										<Badge
+											variant="secondary"
+											className="whitespace-normal"
+										>
+											{tool.pillar}
+										</Badge>
 									</div>
-									<Badge variant="secondary" className="whitespace-normal">
-										{tool.pillar}
-									</Badge>
-								</div>
-								<p className="text-sm text-fg-muted">{tool.description}</p>
-								<p className="text-sm font-medium text-fg">{tool.outcome}</p>
-								<ul className="flex flex-wrap gap-2 pt-1">
-									{tool.tags.map((tag) => (
-										<li key={tag}>
-											<Badge variant="outline">{tag}</Badge>
-										</li>
-									))}
-								</ul>
-							</Card>
+									<p className="text-fg-muted text-sm">
+										{tool.description}
+									</p>
+									<p className="text-fg text-sm font-medium">
+										{tool.outcome}
+									</p>
+									<ul className="flex flex-wrap gap-2 pt-1">
+										{tool.tags.map((tag) => (
+											<li key={tag}>
+												<Badge variant="outline">
+													{tag}
+												</Badge>
+											</li>
+										))}
+									</ul>
+								</Card>
+							</Reveal>
 						</li>
 					))}
 				</ul>

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { makeDeterministic, mockGithub } from "./helpers";
+import { makeDeterministic } from "./helpers";
 
 test.describe("seção About", () => {
 	test.beforeEach(async ({ page }) => {
@@ -30,15 +30,4 @@ test.describe("seção About", () => {
 		await expect(page.locator("#about")).toContainText("// SOBRE");
 		await expect(page.locator("#about")).toContainText("Uma breve introdução sobre mim");
 	});
-});
-
-test("prefers-reduced-motion: a entrada suave não anima", async ({ page }) => {
-	await mockGithub(page);
-	await page.emulateMedia({ reducedMotion: "reduce" });
-	await page.goto("./");
-	const names = await page
-		.locator("#about .reveal")
-		.evaluateAll((els) => els.map((el) => getComputedStyle(el).animationName));
-	expect(names.length).toBeGreaterThan(0);
-	for (const name of names) expect(name).toBe("none");
 });

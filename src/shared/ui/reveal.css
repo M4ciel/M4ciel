@@ -1,0 +1,19 @@
+/* Estados do componente Reveal (o atributo só existe enquanto a entrada não terminou). */
+[data-reveal="pending"] {
+	opacity: 0;
+	transform: translateY(12px);
+}
+
+[data-reveal="in"] {
+	transition:
+		opacity 500ms var(--ease-out-soft) var(--reveal-delay, 0ms),
+		transform 500ms var(--ease-out-soft) var(--reveal-delay, 0ms);
+}
+
+/* Impressão nunca deve sair com conteúdo escondido. */
+@media print {
+	[data-reveal] {
+		opacity: 1 !important;
+		transform: none !important;
+	}
+}
