@@ -3,13 +3,17 @@ import { prefersReducedMotion } from "@/shared/lib";
 
 const GAP = 24;
 const DOT = 1;
-/** Alcance do brilho em volta do cursor (px). */
-const RADIUS = 140;
+/** Pontos acesos são um pouco maiores que os apagados, para o realce discreto ser visível. */
+const LIT = 1.5;
+/** Alcance do brilho em volta do cursor (px) e opacidade no centro. */
+const RADIUS = 120;
+const PEAK = 0.45;
 
 /**
  * Grade de pontos do hero, que acende em lima ao redor do cursor. Só desenha
- * quando algo muda (tamanho ou movimento do ponteiro; no máximo um quadro por
- * evento, sem loop). No toque e com movimento reduzido fica estática.
+ * quando algo muda: o brilho persegue o ponteiro por alguns quadros e para.
+ * Com movimento reduzido o realce continua (é resposta direta ao ponteiro, nada
+ * se desloca), mas sem transição. No toque fica estática.
  */
 export function DotGrid() {
 	const ref = useRef<HTMLCanvasElement>(null);
@@ -20,12 +24,13 @@ export function DotGrid() {
 		const context = canvas?.getContext("2d");
 		if (!canvas || !host || !context) return;
 
-		let pointer: { x: number; y: number } | null = null;
+		let target: { x: number; y: number } | null = null;
+		let current = { x: 0, y: 0 };
+		let strength = 0;
 		let frame = 0;
 		let visible = true;
 
 		const draw = () => {
-			frame = 0;
 			const { clientWidth: width, clientHeight: height } = canvas;
 			const ratio = window.devicePixelRatio || 1;
 			if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
@@ -40,33 +45,58 @@ export function DotGrid() {
 			const lit = style.getPropertyValue("--brand").trim();
 			for (let x = GAP / 2; x < width; x += GAP) {
 				for (let y = GAP / 2; y < height; y += GAP) {
-					const distance = pointer ? Math.hypot(x - pointer.x, y - pointer.y) : RADIUS;
-					const glow = Math.max(0, 1 - distance / RADIUS);
+					const distance = Math.hypot(x - current.x, y - current.y);
+					const glow = Math.max(0, 1 - distance / RADIUS) * strength * PEAK;
 					context.globalAlpha = 1;
 					context.fillStyle = idle;
 					context.fillRect(x - DOT, y - DOT, DOT * 2, DOT * 2);
 					if (glow > 0) {
 						context.globalAlpha = glow;
 						context.fillStyle = lit;
-						context.fillRect(x - DOT, y - DOT, DOT * 2, DOT * 2);
+						context.fillRect(x - LIT, y - LIT, LIT * 2, LIT * 2);
 					}
 				}
 			}
 			canvas.dataset.draws = String(Number(canvas.dataset.draws ?? 0) + 1);
 		};
+		// um passo da transição; só pede outro quadro enquanto não chegou ao destino
+		const step = () => {
+			frame = 0;
+			const goal = target ? 1 : 0;
+			const instant = prefersReducedMotion();
+			strength += (goal - strength) * (instant ? 1 : 0.2);
+			if (target) {
+				const ease = instant ? 1 : 0.35;
+				current = {
+					x: current.x + (target.x - current.x) * ease,
+					y: current.y + (target.y - current.y) * ease,
+				};
+			}
+			const settled =
+				Math.abs(goal - strength) < 0.02 &&
+				(!target || Math.hypot(target.x - current.x, target.y - current.y) < 0.5);
+			if (settled) {
+				strength = goal;
+				if (target) current = target;
+			}
+			draw();
+			if (!settled) schedule();
+		};
 		const schedule = () => {
-			if (visible) frame ||= requestAnimationFrame(draw);
+			if (visible) frame ||= requestAnimationFrame(step);
 		};
 
 		const onMove = (event: PointerEvent) => {
-			if (event.pointerType === "touch" || prefersReducedMotion()) return;
+			if (event.pointerType === "touch") return;
 			const box = canvas.getBoundingClientRect();
-			pointer = { x: event.clientX - box.left, y: event.clientY - box.top };
+			target = { x: event.clientX - box.left, y: event.clientY - box.top };
+			// entrando no hero o brilho nasce no lugar, sem vir de outro ponto
+			if (strength === 0) current = target;
 			schedule();
 		};
 		const onLeave = () => {
-			if (!pointer) return;
-			pointer = null;
+			if (!target) return;
+			target = null;
 			schedule();
 		};
 

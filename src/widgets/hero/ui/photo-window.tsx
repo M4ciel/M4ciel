@@ -66,14 +66,14 @@ export function PhotoWindow() {
 				))}
 			</div>
 
-			{/* a altura fica no contêiner: as duas abas têm a mesma; abaixo de 1024px a foto aparece inteira */}
-			<div className="relative h-40 sm:h-56 lg:aspect-[4/5] lg:h-auto">
+			{/* a altura fica no contêiner: as duas abas têm a mesma; abaixo de 1024px a foto é enquadrada do peito para cima */}
+			<div className="relative h-56 sm:h-72 lg:aspect-[4/5] lg:h-auto">
 				<div
 					role="tabpanel"
 					id={`${id}-panel-webp`}
 					aria-labelledby={`${id}-tab-webp`}
 					hidden={selected !== "webp"}
-					className="absolute inset-0 pt-2 lg:pt-0"
+					className="absolute inset-0 overflow-hidden pt-2 lg:pt-0"
 				>
 					<img
 						src={ProfileImage}
@@ -84,7 +84,7 @@ export function PhotoWindow() {
 						alt={t("hero.altImg")}
 						fetchPriority="high"
 						decoding="async"
-						className="h-full w-full object-contain object-bottom grayscale contrast-105 transition-[filter] duration-500 hover:grayscale-0 lg:object-cover lg:object-top"
+						className="mx-auto h-[142%] w-auto max-w-none grayscale contrast-105 transition-[filter] duration-500 hover:grayscale-0 lg:h-full lg:w-full lg:object-cover lg:object-top"
 					/>
 				</div>
 				<div
