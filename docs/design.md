@@ -162,6 +162,10 @@ mono, 12 px, caixa-alta, tracking aberto). O `Badge` já é mono. Texto corrido 
 - **Footer:** linha com copyright em mono e links discretos.
 - **Fundo:** liso (`bg-bg`); os blobs azul/esmeralda do `App` e os glows das seções saíram.
 
+## Larguras
+Abas na navbar e números de linha só a partir de 1024 px; abaixo disso as abas ficam no menu (a sete abas
+de arquivo não cabem em tablet e os números ficariam sobre o conteúdo).
+
 ## Terminal de debug
 
 Um terminal **fixo no rodapé** que mostra "logs de debug" reais do que a pessoa faz no site. É a

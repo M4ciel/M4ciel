@@ -87,15 +87,15 @@ const Navbar = () => {
 				</a>
 
 				{/* Abas (desktop) */}
-				<div className="ml-2 hidden items-stretch md:flex">{tabs("d")}</div>
+				<div className="ml-2 hidden items-stretch lg:flex">{tabs("d")}</div>
 
 				<div className="ml-auto flex items-center gap-2">
 					<LanguageSwitcher />
-					{/* Menu (mobile) */}
+					{/* Menu (abaixo de 1024px as sete abas não cabem) */}
 					<Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
 						<SheetTrigger
 							aria-label={t("navbar.menu")}
-							className="flex cursor-pointer items-center gap-1.5 rounded-full border border-border-strong px-3 py-1 font-mono text-xs text-fg-muted outline-none transition-colors hover:text-fg focus-visible:ring-2 focus-visible:ring-ring md:hidden"
+							className="flex cursor-pointer items-center gap-1.5 rounded-full border border-border-strong px-3 py-1 font-mono text-xs text-fg-muted outline-none transition-colors hover:text-fg focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
 						>
 							menu <Menu className="size-3.5" aria-hidden />
 						</SheetTrigger>
