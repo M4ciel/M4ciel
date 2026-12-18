@@ -784,7 +784,8 @@
 		},
 		"integrations": {
 			"kicker": "Integrations",
-			"title": "Plugs into your stack."
+			"title": "Plugs into your stack.",
+			"also": "Also in my track record"
 		}
 	}
 }

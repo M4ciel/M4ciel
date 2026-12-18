@@ -98,6 +98,9 @@ test("recursos, benchmarks com a empresa certa e integrações", async ({ page }
 		await expect(benchmarks.filter({ hasText: value })).toContainText(company);
 	}
 	await expect(page.locator(".p-ring li")).toHaveCount(16);
+	for (const name of ["Node.js", "AWS Lambda", "GCP", "SQL Server", "Fiber", "SOAP"]) {
+		await expect(page.locator(".p-also")).toContainText(name);
+	}
 });
 
 test("pipeline: o scroll troca a demonstração (desktop) e vira lista no celular", async ({ page }, testInfo) => {
