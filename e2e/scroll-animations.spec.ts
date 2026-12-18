@@ -52,3 +52,39 @@ test("prefers-reduced-motion: nada escondido e linha inteira", async ({ page }) 
 	await expect(page.locator("[data-reveal]")).toHaveCount(0);
 	expect(await scaleOf(page, "log-line", "d")).toBe(1);
 });
+
+test("ao cruzar 768px o rootMargin é recalculado sem esconder o que já apareceu", async ({ page }) => {
+	await page.addInitScript(() => {
+		const margins: string[] = [];
+		Object.assign(window, { margins });
+		const Native = window.IntersectionObserver;
+		window.IntersectionObserver = class extends Native {
+			constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+				super(callback, options);
+				margins.push(options?.rootMargin ?? "");
+			}
+		};
+	});
+	const margins = () => page.evaluate(() => (window as unknown as { margins: string[] }).margins);
+	const marginNow = () =>
+		page.evaluate(() => {
+			const height = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--terminal-h"));
+			return `0px 0px -${height}px 0px`;
+		});
+
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto("./");
+	await expect(page.locator("#projects h3").first()).toBeAttached();
+	await page.evaluate(() => document.getElementById("about")!.scrollIntoView());
+	const header = page.locator("#about header");
+	await expect(header).toBeInViewport();
+	await expect(header).not.toHaveAttribute("data-reveal");
+	const before = await marginNow();
+	const count = (await margins()).length;
+
+	await page.setViewportSize({ width: 1280, height: 844 });
+	const after = await marginNow();
+	expect(after).not.toBe(before);
+	await expect.poll(async () => (await margins()).slice(count)).toContain(after);
+	await expect(header).not.toHaveAttribute("data-reveal");
+});
