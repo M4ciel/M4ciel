@@ -1,6 +1,7 @@
 // Gera public/og.png (1200x630). Rodar de novo quando cargo ou foto mudarem: npm run og
 import { readFileSync } from "node:fs";
-import { chromium } from "playwright";
+import { fileURLToPath } from "node:url";
+import { chromium } from "@playwright/test";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url));
 const { hero } = JSON.parse(read("src/shared/i18n/locales/pt/common.json"));
@@ -37,6 +38,6 @@ const html = `<style>
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 await page.setContent(html, { waitUntil: "load" });
-await page.screenshot({ path: new URL("../public/og.png", import.meta.url).pathname });
+await page.screenshot({ path: fileURLToPath(new URL("../public/og.png", import.meta.url)) });
 await browser.close();
 console.log("public/og.png");
