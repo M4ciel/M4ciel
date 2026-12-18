@@ -51,28 +51,24 @@ const ScrollToTopButton = () => {
 		return null;
 	}
 
-	const progressDegrees = progress * 360;
-
 	return (
-		<div className="fixed bottom-[calc(var(--terminal-h)+2rem)] right-6 z-50">
+		<div className="fixed right-4 bottom-[calc(var(--terminal-h)+1rem)] z-50 md:right-6">
+			{/* anel de progresso da leitura */}
 			<div
-				className="relative flex h-16 w-16 items-center justify-center rounded-3xl border border-white/10 bg-slate-950/70 shadow-[0_10px_50px_rgba(23,37,84,0.6)] backdrop-blur transition hover:-translate-y-1"
+				className="rounded-xl p-px shadow-lift"
 				style={{
-					backgroundImage: `conic-gradient(rgba(59,130,246,0.4) ${progressDegrees}deg, rgba(255,255,255,0.1) ${progressDegrees}deg)`,
+					backgroundImage: `conic-gradient(var(--brand) ${progress * 360}deg, var(--border-strong) 0deg)`,
 				}}
 			>
 				<Button
 					onClick={smoothScrollToTop}
-					className="group flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-900 text-white transition hover:bg-blue-600 cursor-pointer"
 					size="icon"
+					className="size-11 rounded-[11px] bg-surface text-fg hover:bg-surface-hover"
 					aria-label={t("navbar.backToTop")}
 				>
-					<ArrowUp className="size-5 transition group-hover:-translate-y-1" />
+					<ArrowUp aria-hidden />
 				</Button>
 			</div>
-			<p className="mt-2 text-center text-[0.65rem] font-semibold uppercase tracking-[0.4rem] text-blue-200">
-				Top
-			</p>
 		</div>
 	);
 };

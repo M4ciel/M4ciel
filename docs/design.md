@@ -152,6 +152,16 @@ mono, 12 px, caixa-alta, tracking aberto). O `Badge` já é mono. Texto corrido 
   anos e os três KPIs.
 - Cabeçalhos de seção: componente único `SectionHeading` (`shared/ui`).
 
+## Projects, Contact e Footer (`widgets/*`, `features/contact-form`)
+- **Projects** (`06 ── // PROJECTS · projects.tsx`): filtros como pills mono (`aria-pressed`), cartões glass com
+  linguagem, nome em mono, descrição, tópicos e links; estados de carregando, erro e vazio; hover sobe 2 px e
+  acende a borda. A entrada usa `.reveal` (CSS), que respeita `prefers-reduced-motion`.
+- **Contact** (`07 ── // CONTACT · contact.md`): formulário (`features/contact-form`, com rótulos ligados aos
+  campos e erros em `aria-describedby`) e cartão de atalhos (e-mail, LinkedIn, Calendly). `Input`/`Textarea`
+  em `shared/ui`.
+- **Footer:** linha com copyright em mono e links discretos.
+- **Fundo:** liso (`bg-bg`); os blobs azul/esmeralda do `App` e os glows das seções saíram.
+
 ## Terminal de debug
 
 Um terminal **fixo no rodapé** que mostra "logs de debug" reais do que a pessoa faz no site. É a

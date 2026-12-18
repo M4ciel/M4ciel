@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import type { Repo } from "../interfaces/repo";
+import type { Repo } from "./types";
 import { useQuery } from "@tanstack/react-query";
 import { logEvent } from "@/shared/lib";
 
@@ -36,7 +36,7 @@ const fetchProjects = async (): Promise<Repo[]> => {
 	);
 };
 
-export const useProjectsHook = () => {
+export const useProjects = () => {
 	const [filter, setFilter] = useState<string>(ALL_FILTER);
 
 	const {

@@ -556,7 +556,7 @@
 		}
 	},
 	"projects": {
-		"kicker": "Código em produção",
+		"label": "PROJETOS · projects.tsx",
 		"title": "Projetos",
 		"subtitle": "Dashboards, automações e experiências fullstack orientadas a resultados mensuráveis.",
 		"filters": {
@@ -581,6 +581,8 @@
 		}
 	},
 	"contacts": {
+		"shortcuts": "Atalhos",
+		"label": "CONTATO · contact.md",
 		"title": "Entre em contato",
 		"description": "Prefere conversar por mensagem? Preencha o formulário ou aproveite os atalhos rápidos para responder ainda hoje.",
 		"buttons": {
@@ -599,7 +601,7 @@
 			"submit": "Enviar mensagem",
 			"success": "Obrigado! Recebi sua mensagem e responderei em breve.",
 			"error": "Algo deu errado ao enviar. Tente novamente ou use os canais ao lado.",
-			"missingEndpoint": "Configure a variável VITE_CONTACT_FORM_ENDPOINT para ativar o formulário.",
+			"missingEndpoint": "Envio indisponível agora, use um dos atalhos.",
 			"validation": {
 				"name": "Informe seu nome completo.",
 				"email": "Informe um e-mail válido.",
