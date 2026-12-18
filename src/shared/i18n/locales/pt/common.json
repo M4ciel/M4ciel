@@ -684,7 +684,8 @@
 	"product": {
 		"nav": {
 			"label": "Versão produto",
-			"talk": "Vamos conversar"
+			"talk": "Vamos conversar",
+			"menu": "Menu"
 		},
 		"sections": {
 			"home": "Início",
@@ -786,12 +787,15 @@
 		},
 		"integrations": {
 			"kicker": "Integrações",
-			"title": "Conecta com o seu stack."
+			"title": "Conecta com o seu stack.",
+			"also": "Também no histórico"
 		},
 		"changelog": {
 			"kicker": "Changelog",
 			"title": "Cada versão, uma experiência.",
-			"lead": "A mais recente primeiro. A numeração é só estética."
+			"lead": "A mais recente primeiro. A numeração é só estética.",
+			"notes": "Notas da versão",
+			"close": "Fechar"
 		},
 		"apps": {
 			"kicker": "Apps",
@@ -799,7 +803,9 @@
 			"previous": "Projeto anterior",
 			"next": "Próximo projeto",
 			"pause": "Pausar",
-			"play": "Girar"
+			"play": "Girar",
+			"all": "Ver todos ({{count}})",
+			"less": "Voltar ao carrossel"
 		},
 		"meta": {
 			"description": "Caio v8.0: Caio Maciel, Engenheiro de Software, apresentado como um produto. Do banco de dados até o botão."

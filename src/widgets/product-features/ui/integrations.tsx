@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { useExperience } from "@/entities/experience";
 import { useTechs, type Tech } from "@/entities/tech";
 import { useInView } from "@/shared/lib";
 import "./product-features.css";
@@ -18,11 +19,19 @@ function Ring({ techs, className }: { techs: Tech[]; className: string }) {
 	);
 }
 
+/** Nomes usados nas experiências para tecnologias que já estão na órbita. */
+const ALIASES: Record<string, string> = { Airflow: "Apache Airflow" };
+
 /** As tecnologias em órbita em volta da "v8.0". */
 export function Integrations() {
 	const { t } = useTranslation();
 	const { techs } = useTechs();
 	const { ref, inView } = useInView<HTMLDivElement>();
+	const { items } = useExperience();
+	const orbiting = new Set(techs.map((tech) => tech.name));
+	const also = [...new Set(items.flatMap((item) => item.stack).map((name) => ALIASES[name] ?? name))].filter(
+		(name) => !orbiting.has(name),
+	);
 
 	return (
 		<section id="p-integrations" data-product-section className="p-section p-integrations">
@@ -35,6 +44,12 @@ export function Integrations() {
 				<Ring techs={techs.slice(0, 5)} className="p-ring--inner" />
 				<Ring techs={techs.slice(5)} className="p-ring--outer" />
 			</div>
+			<h3 className="p-also__title">{t("product.integrations.also")}</h3>
+			<ul className="p-also">
+				{also.map((name) => (
+					<li key={name}>{name}</li>
+				))}
+			</ul>
 		</section>
 	);
 }

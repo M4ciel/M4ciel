@@ -98,6 +98,9 @@ test("recursos, benchmarks com a empresa certa e integrações", async ({ page }
 		await expect(benchmarks.filter({ hasText: value })).toContainText(company);
 	}
 	await expect(page.locator(".p-ring li")).toHaveCount(16);
+	for (const name of ["Node.js", "AWS Lambda", "GCP", "SQL Server", "Fiber", "SOAP"]) {
+		await expect(page.locator(".p-also")).toContainText(name);
+	}
 });
 
 test("pipeline: o scroll troca a demonstração (desktop) e vira lista no celular", async ({ page }, testInfo) => {
@@ -172,6 +175,73 @@ for (const [name, status, body, text] of [
 	});
 }
 
+for (const [width, height] of [[1920, 1080], [1366, 768], [1280, 600]]) {
+	test(`caminho real ${width}x${height}: Run e só a roda mostram as 7 versões inteiras e os apps`, async ({ page }, testInfo) => {
+		test.skip(testInfo.project.name === "mobile", "define o próprio viewport");
+		await page.setViewportSize({ width, height });
+		await page.emulateMedia({ reducedMotion: "reduce" });
+		await page.goto("./");
+		await run(page).click();
+		await expect(page).toHaveURL(/#\/run$/);
+		await expect(page.getByTestId("run-transition")).toHaveCount(0);
+		await page.mouse.move(width / 2, height / 2);
+		const seen = new Set<number>();
+		let apps = false;
+		let last = -1;
+		for (let i = 0; i < 120; i++) {
+			await page.waitForTimeout(120);
+			const state = await page.evaluate(() => {
+				// inteiro = abaixo do topo, acima da barra e dentro das laterais
+				const whole = (el: Element) => {
+					const b = el.getBoundingClientRect();
+					return b.height > 0 && b.top >= 0 && b.bottom <= window.innerHeight - 34 && b.left >= -2 && b.right <= window.innerWidth + 2;
+				};
+				return {
+					y: Math.round(window.scrollY),
+					releases: [...document.querySelectorAll(".p-release")].flatMap((el, index) => (whole(el) ? [index] : [])),
+					apps: [...document.querySelectorAll(".p-app h3")].some(whole),
+				};
+			});
+			state.releases.forEach((index) => seen.add(index));
+			apps ||= state.apps;
+			if (state.y === last) break;
+			last = state.y;
+			await page.mouse.wheel(0, Math.round(height * 0.4));
+		}
+		expect([...seen].sort()).toEqual([0, 1, 2, 3, 4, 5, 6]);
+		expect(apps).toBe(true);
+		expect(await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight - window.scrollY)).toBeLessThan(2);
+	});
+}
+
+test("changelog traz descrição, resultados, stack e notas completas", async ({ page }) => {
+	await page.goto("./#/run");
+	const datahub = page.locator(".p-release").nth(1);
+	await expect(datahub).toContainText("Apache Airflow estate");
+	await expect(datahub.locator("dd")).toHaveCount(3);
+	await expect(datahub.locator(".p-release__stack li")).toContainText(["Apache Airflow", "Python", "PostgreSQL", "GCP"]);
+	await datahub.getByRole("button", { name: /Release notes/ }).click();
+	const notes = page.getByRole("dialog");
+	await expect(notes.getByRole("listitem")).toHaveCount(3);
+	await page.keyboard.press("Escape");
+	await expect(notes).toHaveCount(0);
+});
+
+test("pílula leva a Recursos, Changelog e Apps (menu no celular); 'ver todos' lista tudo", async ({ page }, testInfo) => {
+	await page.goto("./#/run");
+	const nav = page.getByRole("navigation", { name: "Product version" });
+	for (const [name, id] of [["Features", "#p-features"], ["Changelog", "#p-changelog"], ["Apps", "#p-apps"]]) {
+		if (testInfo.project.name === "mobile") await nav.getByRole("button", { name: "Menu" }).click();
+		await nav.getByRole("button", { name, exact: true }).click();
+		await expect(page.locator(`${id} h2`)).toBeInViewport();
+	}
+	const apps = page.locator("#p-apps");
+	await apps.getByRole("button", { name: /See all \(\d+\)/ }).click();
+	const cards = apps.locator(".p-apps__grid li");
+	await expect(cards).toHaveCount(3);
+	for (let i = 0; i < 3; i++) await expect(cards.nth(i).getByRole("link", { name: /View on GitHub/ })).toBeVisible();
+});
+
 test("contato: formulário valida sem enviar, CV e redes, título e descrição", async ({ page }) => {
 	const posts: string[] = [];
 	page.on("request", (request) => request.method() === "POST" && posts.push(request.url()));
@@ -225,3 +295,31 @@ for (const width of [360, 390, 768]) {
 		}
 	});
 }
+
+test("chunk do produto falhando em #/run: volta ao editor, sem tela branca", async ({ page }) => {
+	await page.route("**/src/pages/product/**", (route) => route.abort());
+	await page.goto("./#/run");
+	await expect(page.locator("#hero h1")).toBeVisible();
+	await expect(page).toHaveURL(/\/M4ciel\/$/);
+	await run(page).click();
+	await expect(page.getByTestId("debug-terminal")).toContainText("pages/product  failed");
+	await expect(page.locator("#hero h1")).toBeVisible();
+	await expect(page).not.toHaveURL(/#\/run/);
+});
+
+test("editor fica inerte durante a transição", async ({ page }) => {
+	await page.goto("./");
+	await run(page).click();
+	await expect(page.getByTestId("run-transition")).toBeAttached({ timeout: 10_000 });
+	await expect(page.locator("div[inert] #hero")).toBeAttached();
+	await expect(title(page)).toBeVisible();
+	await expect(page.locator("#hero")).toHaveCount(0);
+});
+
+test("apps: homepage que não é http(s) não vira link", async ({ page }) => {
+	const repo = { id: 1, name: "x", description: "", language: "TypeScript", html_url: "https://github.com/M4ciel", topics: ["public"], homepage: "javascript:alert(1)" };
+	await page.route("https://api.github.com/users/*/repos*", (route) => route.fulfill({ json: [repo] }));
+	await page.goto("./#/run");
+	await expect(page.locator("#p-apps h3").first()).toHaveText("x");
+	await expect(page.locator("#p-apps").getByRole("link", { name: /View website/ })).toHaveCount(0);
+});
