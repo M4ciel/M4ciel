@@ -323,3 +323,14 @@ test("apps: homepage que não é http(s) não vira link", async ({ page }) => {
 	await expect(page.locator("#p-apps h3").first()).toHaveText("x");
 	await expect(page.locator("#p-apps").getByRole("link", { name: /View website/ })).toHaveCount(0);
 });
+
+test("o botão de menu só existe em telas estreitas", async ({ page }, testInfo) => {
+	await page.goto("./#/run");
+	const menu = page.locator(".p-nav").getByRole("button", { name: "Menu" });
+	if (testInfo.project.name === "mobile") return expect(menu).toBeVisible();
+	await expect(menu).toBeHidden();
+	await page.setViewportSize({ width: 900, height: 700 });
+	await expect(menu).toBeHidden();
+	const stop = (await page.getByRole("button", { name: "Stop" }).boundingBox())!;
+	expect(stop.x + stop.width).toBeLessThanOrEqual(900);
+});

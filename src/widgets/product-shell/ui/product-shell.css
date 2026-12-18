@@ -25,7 +25,8 @@
 	cursor: pointer;
 }
 
-.p-nav__menu {
+/* dois seletores: precisa vencer o `display` de `.p-button` */
+.p-nav .p-nav__menu {
 	display: none;
 }
 
@@ -47,7 +48,7 @@
 }
 
 @media (max-width: 899px) {
-	.p-nav__menu {
+	.p-nav .p-nav__menu {
 		display: inline-flex;
 	}
 	.p-nav__links {
