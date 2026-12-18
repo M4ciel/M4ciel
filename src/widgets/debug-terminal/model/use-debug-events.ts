@@ -54,23 +54,37 @@ export function useDebugEvents() {
 
 		// Seção entrando na tela: uma vez por seção. O tempo é desde que as
 		// seções foram montadas até aparecerem no viewport (não é tempo de build).
-		const observer = new IntersectionObserver(
-			(entries) => {
-				for (const entry of entries) {
-					const id = (entry.target as HTMLElement).id;
-					if (!entry.isIntersecting || enteredSections.has(id)) continue;
-					enteredSections.add(id);
-					observer.unobserve(entry.target);
-					const seconds = ((performance.now() - t0) / 1000).toFixed(1);
-					logEvent("DEBUG", `section.enter  #${id}  visible after ${seconds}s`);
-				}
-			},
-			{ threshold: 0.15 },
-		);
-		for (const id of SECTION_IDS) {
-			const element = document.getElementById(id);
-			if (element && !enteredSections.has(id)) observer.observe(element);
-		}
+		// O terminal fixo cobre o rodapé da viewport: só conta como "visível" o que
+		// aparece acima dele. A altura muda no breakpoint de 768px, então o observer
+		// (cujo rootMargin é fixo) é recriado quando o media query muda.
+		let observer: IntersectionObserver | undefined;
+		const observeSections = () => {
+			observer?.disconnect();
+			const terminalHeight =
+				parseFloat(
+					getComputedStyle(document.documentElement).getPropertyValue("--terminal-h"),
+				) || 0;
+			observer = new IntersectionObserver(
+				(entries, self) => {
+					for (const entry of entries) {
+						const id = (entry.target as HTMLElement).id;
+						if (!entry.isIntersecting || enteredSections.has(id)) continue;
+						enteredSections.add(id);
+						self.unobserve(entry.target);
+						const seconds = ((performance.now() - t0) / 1000).toFixed(1);
+						logEvent("DEBUG", `section.enter  #${id}  visible after ${seconds}s`);
+					}
+				},
+				{ threshold: 0.15, rootMargin: `0px 0px -${terminalHeight}px 0px` },
+			);
+			for (const id of SECTION_IDS) {
+				const element = document.getElementById(id);
+				if (element && !enteredSections.has(id)) observer.observe(element);
+			}
+		};
+		observeSections();
+		const desktop = window.matchMedia("(min-width: 768px)");
+		desktop.addEventListener("change", observeSections);
 
 		// Troca de idioma.
 		let previous = baseLanguage(i18n.language);
@@ -95,7 +109,8 @@ export function useDebugEvents() {
 		document.addEventListener("click", onClick, true);
 
 		return () => {
-			observer.disconnect();
+			observer?.disconnect();
+			desktop.removeEventListener("change", observeSections);
 			i18n.off("languageChanged", onLanguageChanged);
 			document.removeEventListener("click", onClick, true);
 		};

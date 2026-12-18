@@ -108,6 +108,19 @@ mono, 12 px, caixa-alta, tracking aberto). O `Badge` já é mono. Texto corrido 
   `brand-ink`/`bg` 13,2:1 · pill de idioma ativa `brand-ink` sobre `brand/10` 11,2:1 · CTA `brand-contrast`/`brand`
   12,8:1 · status `text-muted`/`bg` 7,8:1. Números de linha são decoração (isentos).
 
+## About (`widgets/about`)
+
+- Rótulo de seção mono `02 ── // SOBRE` (o número e a linha são `aria-hidden`; o `//` também) e números de
+  linha na margem (`LineNumbers`, em `shared/ui`: decorativo, `aria-hidden`, some no mobile).
+- Texto do About inalterado (só o primeiro parágrafo é exibido, como antes). Quatro cartões glass leves
+  (`Card`) para Values/Soft skills/Hobbies/Community impact, todos com ícone e marcadores na cor de destaque
+  (sem as cores antigas azul/verde/rosa/âmbar) e hover com borda lima. A ilustração antiga saiu.
+- **Entrada suave (`.reveal`):** fade + 8 px ao entrar na tela, só CSS (`animation-timeline: view()`), só onde
+  o navegador suporta e sem `prefers-reduced-motion`; no resto o conteúdo simplesmente aparece. A animação de
+  scroll principal virá em PR própria.
+- Contraste AA: título/itens `text` sobre o cartão 17:1 · descrição e parágrafo `text-muted` 7,4:1 · rótulo
+  `brand-ink` 13,2:1.
+
 ## Terminal de debug
 
 Um terminal **fixo no rodapé** que mostra "logs de debug" reais do que a pessoa faz no site. É a
@@ -150,7 +163,8 @@ fade + `translateY(4px)` em 120 ms.
 | hover em card de projeto | `project.hover  <repo>  stars:<n>` (debounce 300 ms, sem repetir o mesmo seguido) |
 
 Todas as durações e contagens são medidas de verdade. `section.enter` mede o tempo desde que as seções
-foram montadas até entrarem no viewport; **não** é tempo de build/render (por isso "visible after", e
+foram montadas até entrarem no viewport (acima do painel; o observer é recriado no breakpoint de 768px,
+onde a altura do terminal muda); **não** é tempo de build/render (por isso "visible after", e
 não "built in"). Se o GitHub já estiver em cache (TanStack Query, 1 h), não há `GET` na visita.
 
 ### Privacidade

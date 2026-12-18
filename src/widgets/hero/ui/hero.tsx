@@ -8,6 +8,7 @@ import {
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
+	LineNumbers,
 } from "@/shared/ui";
 import ProfileImage from "../assets/profile.webp";
 import ProfileImageSm from "../assets/profile-sm.webp";
@@ -55,17 +56,11 @@ const Hero = () => {
 			className="relative flex min-h-[calc(100svh-var(--terminal-h))] flex-col overflow-hidden border-b border-border bg-bg pt-(--nav-h) text-fg"
 		>
 			{/* Números de linha na margem: decorativos */}
-			<div
-				aria-hidden="true"
+			<LineNumbers
+				count={LINE_COUNT}
 				data-testid="hero-line-numbers"
-				className="pointer-events-none absolute inset-y-0 left-6 hidden w-8 overflow-hidden pt-[calc(var(--nav-h)+2rem)] font-mono text-[11px] leading-5 text-fg-muted/60 select-none md:block"
-			>
-				{Array.from({ length: LINE_COUNT }, (_, index) => (
-					<div key={index} className="h-5">
-						{String(index + 1).padStart(2, "0")}
-					</div>
-				))}
-			</div>
+				className="pt-[calc(var(--nav-h)+2rem)]"
+			/>
 
 			<div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center gap-6 px-6 py-6 md:py-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:pl-24">
 				<div className="space-y-4 lg:max-w-xl lg:flex-1">
