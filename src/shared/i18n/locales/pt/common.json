@@ -556,7 +556,7 @@
 		}
 	},
 	"projects": {
-		"kicker": "Código em produção",
+		"label": "PROJETOS · projects.tsx",
 		"title": "Projetos",
 		"subtitle": "Dashboards, automações e experiências fullstack orientadas a resultados mensuráveis.",
 		"filters": {
@@ -581,6 +581,7 @@
 		}
 	},
 	"contacts": {
+		"label": "CONTATO · contact.md",
 		"title": "Entre em contato",
 		"description": "Prefere conversar por mensagem? Preencha o formulário ou aproveite os atalhos rápidos para responder ainda hoje.",
 		"buttons": {

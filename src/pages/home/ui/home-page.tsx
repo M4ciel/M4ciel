@@ -11,7 +11,7 @@ import { Techs } from "@/widgets/techs";
 /** A única página do site: as seções na ordem de leitura. */
 export function HomePage() {
 	return (
-		<div className="relative space-y-12 pb-14">
+		<div className="relative">
 			<Hero />
 			<About />
 			<Experience />

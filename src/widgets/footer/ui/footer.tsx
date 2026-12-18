@@ -1,6 +1,7 @@
-import { useTranslation } from "react-i18next";
 import { Github, Linkedin } from "lucide-react";
 import type { JSX } from "react";
+import { useTranslation } from "react-i18next";
+import { Button } from "@/shared/ui";
 
 type FooterLink = {
 	id: string;
@@ -9,37 +10,32 @@ type FooterLink = {
 };
 
 const footerIcons: Record<string, JSX.Element> = {
-	github: <Github className="size-4" />,
-	linkedin: <Linkedin className="size-4" />,
+	github: <Github aria-hidden />,
+	linkedin: <Linkedin aria-hidden />,
 };
 
 const Footer = () => {
 	const { t } = useTranslation();
-	const links = t("footer.links", {
-		returnObjects: true,
-	}) as FooterLink[];
+	const links = t("footer.links", { returnObjects: true }) as FooterLink[];
 
 	return (
-		<footer className="text-white">
-			<div className="mx-auto mt-12 flex w-full max-w-7xl flex-col gap-6 px-6 py-10 text-sm text-zinc-400 lg:px-12">
-				<div className="flex flex-wrap gap-4">
-					{links?.map((link) => (
-						<a
-							key={link.id}
-							href={link.href}
-							target="_blank"
-							className="flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-white transition hover:border-blue-400 hover:text-blue-300"
-						>
-							{footerIcons[link.id] ?? (
-								<span className="size-2 rounded-full bg-blue-300" />
-							)}
-							<span>{link.label}</span>
-						</a>
-					))}
-				</div>
-				<p className="text-xs text-zinc-500">
+		<footer className="border-t border-border text-fg">
+			<div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 py-8 sm:flex-row sm:items-center sm:justify-between lg:pl-24">
+				<p className="font-mono text-xs text-fg-muted">
 					{t("footer.copy", { year: new Date().getFullYear() })}
 				</p>
+				<ul className="flex flex-wrap gap-2">
+					{links?.map((link) => (
+						<li key={link.id}>
+							<Button asChild variant="ghost" size="sm">
+								<a href={link.href} target="_blank" rel="noreferrer">
+									{footerIcons[link.id]}
+									{link.label}
+								</a>
+							</Button>
+						</li>
+					))}
+				</ul>
 			</div>
 		</footer>
 	);

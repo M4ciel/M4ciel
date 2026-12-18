@@ -556,7 +556,7 @@
 		}
 	},
 	"projects": {
-		"kicker": "Code in production",
+		"label": "PROJECTS · projects.tsx",
 		"title": "Projects",
 		"subtitle": "Dashboards, automation pipelines and fullstack experiences focused on measurable outcomes.",
 		"filters": {
@@ -581,6 +581,7 @@
 		}
 	},
 	"contacts": {
+		"label": "CONTACT · contact.md",
 		"title": "Get in touch",
 		"description": "Prefer async conversations? Drop a quick note below or use the shortcuts for an instant reply.",
 		"buttons": {
