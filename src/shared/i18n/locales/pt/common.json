@@ -786,7 +786,8 @@
 		},
 		"integrations": {
 			"kicker": "Integrações",
-			"title": "Conecta com o seu stack."
+			"title": "Conecta com o seu stack.",
+			"also": "Também no histórico"
 		},
 		"changelog": {
 			"kicker": "Changelog",
