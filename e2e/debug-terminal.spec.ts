@@ -22,6 +22,27 @@ test("sobe com os logs de boot e com o terminal sempre expandido", async ({ page
 	await expect(terminal(page)).toHaveAttribute("aria-hidden", "true");
 });
 
+test("ao cruzar 768px o observer de seções passa a usar a nova altura do terminal", async ({ page }, testInfo) => {
+	test.skip(testInfo.project.name === "mobile", "o teste redimensiona a partir do desktop");
+	await page.addInitScript(() => {
+		const margins: string[] = [];
+		(window as unknown as { margins: string[] }).margins = margins;
+		const Original = window.IntersectionObserver;
+		window.IntersectionObserver = class extends Original {
+			constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+				super(callback, options);
+				if (options?.threshold === 0.15 && options.rootMargin) margins.push(options.rootMargin);
+			}
+		};
+	});
+	await page.reload();
+	await page.waitForLoadState("networkidle");
+	const margins = () => page.evaluate(() => (window as unknown as { margins: string[] }).margins);
+	expect((await margins()).at(-1)).toBe("0px 0px -190px 0px");
+	await page.setViewportSize({ width: 500, height: 900 });
+	await expect.poll(async () => (await margins()).at(-1)).toBe("0px 0px -112px 0px");
+});
+
 test("clicar numa aba da navbar adiciona uma linha nav.click", async ({ page }, testInfo) => {
 	if (testInfo.project.name === "mobile") {
 		await page.getByRole("button", { name: "Menu" }).click();

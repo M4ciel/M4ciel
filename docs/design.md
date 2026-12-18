@@ -163,7 +163,8 @@ fade + `translateY(4px)` em 120 ms.
 | hover em card de projeto | `project.hover  <repo>  stars:<n>` (debounce 300 ms, sem repetir o mesmo seguido) |
 
 Todas as durações e contagens são medidas de verdade. `section.enter` mede o tempo desde que as seções
-foram montadas até entrarem no viewport; **não** é tempo de build/render (por isso "visible after", e
+foram montadas até entrarem no viewport (acima do painel; o observer é recriado no breakpoint de 768px,
+onde a altura do terminal muda); **não** é tempo de build/render (por isso "visible after", e
 não "built in"). Se o GitHub já estiver em cache (TanStack Query, 1 h), não há `GET` na visita.
 
 ### Privacidade
