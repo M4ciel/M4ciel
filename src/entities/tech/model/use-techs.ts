@@ -1,19 +1,19 @@
 import type { Tech } from "./types";
 import Airflow from "../assets/airflow.svg";
-import Airbyte from "../assets/airbyte.svg";
+import Airbyte from "../assets/airbyte.webp";
 import Dbt from "../assets/dbt.svg";
 import BigQuery from "../assets/bigquery.svg";
-import Postgres from "../assets/postgresql.svg";
-import DataLake from "../assets/datalake.svg";
+import Postgres from "../assets/postgresql.webp";
+import DataLake from "../assets/datalake.webp";
 import Python from "../assets/python.svg";
 import Go from "../assets/go.svg";
 import Nest from "../assets/nestjs.svg";
 import Next from "../assets/nextjs.svg";
 import Typescript from "../assets/typescript.svg";
 import React from "../assets/react.svg";
-import Vue from "../assets/vue.svg";
-import Laravel from "../assets/laravel.svg";
-import Mysql from "../assets/mysql.svg";
+import Vue from "../assets/vue.webp";
+import Laravel from "../assets/laravel.webp";
+import Mysql from "../assets/mysql.webp";
 import Dotnet from "../assets/dotnet.svg";
 
 export const useTechs = () => {
