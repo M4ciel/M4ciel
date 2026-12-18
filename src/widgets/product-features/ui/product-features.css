@@ -18,9 +18,11 @@
 	.p-card {
 		grid-column: span 2;
 	}
-	.p-card--data,
-	.p-card--leadership {
+	.p-card--data {
 		grid-column: span 4;
+	}
+	.p-card--leadership {
+		grid-column: span 6;
 	}
 }
 

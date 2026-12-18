@@ -754,6 +754,15 @@
 					]
 				},
 				{
+					"id": "clean",
+					"title": "Clean architecture",
+					"description": "Robust, scalable and performance-driven solutions.",
+					"tags": [
+						"TypeScript",
+						"Python"
+					]
+				},
+				{
 					"id": "leadership",
 					"title": "Tech leadership",
 					"description": "At GoFlux, a squad of seven devs plus UX and QA: architecture, code review and clean code.",
@@ -761,15 +770,6 @@
 						"Code review",
 						"Clean code",
 						"SOLID"
-					]
-				},
-				{
-					"id": "clean",
-					"title": "Clean architecture",
-					"description": "Robust, scalable and performance-driven solutions.",
-					"tags": [
-						"TypeScript",
-						"Python"
 					]
 				}
 			]
