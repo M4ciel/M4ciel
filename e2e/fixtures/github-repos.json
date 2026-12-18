@@ -7,7 +7,12 @@
 		"language": "TypeScript",
 		"html_url": "https://github.com/exemplo/projeto-exemplo-web",
 		"homepage": "https://exemplo.dev/web",
-		"topics": ["public", "react", "typescript"]
+		"topics": [
+			"public",
+			"react",
+			"typescript"
+		],
+		"pushed_at": "2026-01-12T09:00:00Z"
 	},
 	{
 		"id": 2,
@@ -16,7 +21,12 @@
 		"description": "API de exemplo usada nos testes visuais.",
 		"language": "Go",
 		"html_url": "https://github.com/exemplo/projeto-exemplo-api",
-		"topics": ["public", "golang", "api"]
+		"topics": [
+			"public",
+			"golang",
+			"api"
+		],
+		"pushed_at": "2026-01-11T09:00:00Z"
 	},
 	{
 		"id": 3,
@@ -25,7 +35,12 @@
 		"description": "Pipeline de dados de exemplo usado nos testes visuais.",
 		"language": "Python",
 		"html_url": "https://github.com/exemplo/projeto-exemplo-dados",
-		"topics": ["public", "python", "airflow"]
+		"topics": [
+			"public",
+			"python",
+			"airflow"
+		],
+		"pushed_at": "2026-01-10T09:00:00Z"
 	},
 	{
 		"id": 4,
@@ -33,6 +48,9 @@
 		"description": "Não deve aparecer (sem o tópico public).",
 		"language": "TypeScript",
 		"html_url": "https://github.com/exemplo/repo-privado-exemplo",
-		"topics": ["react"]
+		"topics": [
+			"react"
+		],
+		"pushed_at": "2026-01-09T09:00:00Z"
 	}
 ]

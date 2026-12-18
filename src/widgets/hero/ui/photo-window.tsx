@@ -1,6 +1,7 @@
 import { Fragment, useId, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib";
+import { PROFILE } from "../model/profile";
 import ProfileImage from "../assets/profile.webp";
 import ProfileImageSm from "../assets/profile-sm.webp";
 
@@ -30,11 +31,11 @@ export function PhotoWindow() {
 	};
 
 	const profile = {
-		name: "Caio Maciel",
+		name: PROFILE.name,
 		role: t("hero.role"),
-		company: "John Deere",
-		since: 2018,
-		stack: ["Node", "NestJS", "React", "Python"],
+		company: PROFILE.company,
+		since: PROFILE.since,
+		stack: PROFILE.stack,
 	};
 	const entries = Object.entries(profile);
 

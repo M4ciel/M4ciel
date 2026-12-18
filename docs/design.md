@@ -185,6 +185,11 @@ de arquivo não cabem em tablet e os números ficariam sobre o conteúdo).
 - Grade de pontos (canvas, só no hero) em `--border`, acendendo em `--brand` a até 140 px do cursor. Sem loop de
   animação, pausada fora da tela, estática no toque e com movimento reduzido.
 
+- `caio.run()` + **Run** escreve nome, cargo, stack e como baixar o CV no terminal (sem repetir em cliques
+  seguidos); como o terminal é `aria-hidden`, o resultado também vai para uma região `role="status"`.
+- Linha de status: último push entre os repositórios exibidos no site (mesma query de projetos).
+- GitHub e LinkedIn em ícones, com as URLs do footer.
+
 ## Terminal de debug
 
 Um terminal **fixo no rodapé** que mostra "logs de debug" reais do que a pessoa faz no site. É a

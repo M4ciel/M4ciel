@@ -32,7 +32,12 @@
 		},
 		"status": "available for projects",
 		"altImg": "Caio Maciel",
-		"photoSource": "Profile format"
+		"photoSource": "Profile format",
+		"lastPush": "last push {{when}}",
+		"run": {
+			"cv": "CV: \"Download CV\" button",
+			"announce": "Summary written to the terminal: {{name}}, {{role}} at {{company}}. Stack: {{stack}}. For the CV, use the Download CV button."
+		}
 	},
 	"about": {
 		"label": "ABOUT",
