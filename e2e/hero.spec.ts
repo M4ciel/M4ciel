@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 
 test("guias: valores medidos, decorativas, plenas no load e discretas depois", async ({ page }) => {
 	const guides = page.getByTestId("name-guides");
-	const overlay = guides.locator(".name-guides__overlay");
+	const overlay = guides.locator(".name-guides__margin");
 	const { width, height } = await page
 		.locator("#hero h1")
 		.evaluate((el: HTMLElement) => ({ width: el.offsetWidth, height: el.offsetHeight }));

@@ -177,7 +177,7 @@ de arquivo não cabem em tablet e os números ficariam sobre o conteúdo).
 ## Hero: código em volta do conteúdo
 - Tags decorativas (`<h1>`, `<br />`, `<p>`) em mono, `text-muted` a 75% (≈4,7:1), com `aria-hidden`.
 - Guias estilo devtools no nome: margin tracejada, padding hachurado e valores **medidos** (computados +
-  `ResizeObserver`). Plenas por 3 s no load, no hover e no toque; depois a 30% de opacidade.
+  `ResizeObserver`). Plenas por 3 s no load, no hover e no toque; depois linhas a 30% e rótulos a 80% de opacidade.
 
 ## Terminal de debug
 

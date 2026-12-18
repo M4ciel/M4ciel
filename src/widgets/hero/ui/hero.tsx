@@ -148,14 +148,15 @@ const Hero = () => {
 				</div>
 
 				{/* "Janela" de editor com a foto */}
-				<div className="order-first w-full max-w-sm overflow-hidden rounded-xl border border-border-strong bg-surface shadow-soft lg:order-none lg:max-w-[20rem]">
+				<div className="order-first mx-auto w-full max-w-sm lg:mx-0 overflow-hidden rounded-xl border border-border-strong bg-surface shadow-soft lg:order-none lg:max-w-[20rem]">
 					<div
 						aria-hidden="true"
 						className="border-b border-border bg-glass px-4 py-2 font-mono text-xs text-fg-muted"
 					>
 						profile.webp
 					</div>
-					<div className="aspect-[2.2/1] sm:aspect-video lg:aspect-[4/5]">
+					{/* abaixo de 1024px a foto aparece inteira (sem recorte), centralizada */}
+					<div className="h-40 pt-2 sm:h-56 lg:aspect-[4/5] lg:h-auto lg:pt-0">
 						<img
 							src={ProfileImage}
 							srcSet={`${ProfileImageSm} 480w, ${ProfileImage} 656w`}
@@ -165,7 +166,7 @@ const Hero = () => {
 							alt={t("hero.altImg")}
 							fetchPriority="high"
 							decoding="async"
-							className="h-full w-full object-cover object-[50%_22%] grayscale contrast-105 lg:object-top"
+							className="h-full w-full object-contain object-bottom grayscale contrast-105 lg:object-cover lg:object-top"
 						/>
 					</div>
 				</div>
