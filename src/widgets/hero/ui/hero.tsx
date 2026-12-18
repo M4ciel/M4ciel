@@ -8,7 +8,6 @@ import {
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
-	LineNumbers,
 } from "@/shared/ui";
 import { CodeTag } from "./code-tag";
 import { LastPush } from "./last-push";
@@ -22,7 +21,6 @@ import PT_DEV_CV from "../assets/files/pt/cv_dev.pdf";
 import EN_DATA_CV from "../assets/files/en/cv_data.pdf";
 import EN_DEV_CV from "../assets/files/en/cv_dev.pdf";
 
-const LINE_COUNT = 60; // números de linha decorativos (cortados pela altura do hero)
 
 const Hero = () => {
 	const { t, i18n } = useTranslation();
@@ -57,15 +55,8 @@ const Hero = () => {
 		<section
 			id="hero"
 			// Altura útil = viewport − terminal fixo; fundo liso (sem halos coloridos).
-			className="relative flex min-h-[calc(100svh-var(--terminal-h))] flex-col overflow-hidden border-b border-border pt-(--nav-h) text-fg"
+			className="relative flex min-h-[calc(100svh-var(--terminal-h))] flex-col overflow-hidden pt-(--nav-h) text-fg"
 		>
-			{/* Números de linha na margem: decorativos */}
-			<LineNumbers
-				count={LINE_COUNT}
-				data-testid="hero-line-numbers"
-				className="pt-[calc(var(--nav-h)+2rem)]"
-			/>
-
 			<div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center gap-2.5 px-6 py-2 md:gap-6 md:py-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:pl-24">
 				<div className="space-y-2.5 sm:space-y-3 lg:max-w-xl lg:flex-1">
 					<p className="font-mono text-sm text-brand-ink">{t("hero.comment")}</p>

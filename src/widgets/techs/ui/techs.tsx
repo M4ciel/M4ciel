@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useTechs, type Tech } from "@/entities/tech";
-import { Card, LineNumbers, Reveal, SectionHeading } from "@/shared/ui";
+import { Card, Reveal, SectionHeading } from "@/shared/ui";
 import { TechCaseSheet } from "./tech-case-sheet";
 
 type TechKpi = {
@@ -25,8 +25,6 @@ const Techs = () => {
 
 	return (
 		<section id="techs" className="text-fg relative w-full py-16">
-			<LineNumbers count={90} data-testid="techs-line-numbers" />
-
 			<div className="mx-auto w-full max-w-6xl space-y-8 px-6 lg:pl-24">
 				<SectionHeading
 					number="05"

@@ -4,7 +4,6 @@ import { ContactForm } from "@/features/contact-form";
 import {
 	Button,
 	Card,
-	LineNumbers,
 	Reveal,
 	SectionHeading,
 	Sheet,
@@ -20,8 +19,6 @@ const Contact = () => {
 
 	return (
 		<section id="contact" className="text-fg relative w-full py-16">
-			<LineNumbers count={60} data-testid="contact-line-numbers" />
-
 			<div className="mx-auto w-full max-w-6xl space-y-8 px-6 lg:pl-24">
 				<SectionHeading
 					number="07"

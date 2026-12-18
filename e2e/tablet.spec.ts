@@ -14,8 +14,7 @@ for (const width of [768, 900]) {
 			const box = (await control.boundingBox())!;
 			expect(box.x + box.width).toBeLessThanOrEqual(width);
 		}
-		await expect(page.getByTestId("hero-line-numbers")).toBeHidden();
-		await expect(page.getByTestId("about-line-numbers")).toBeHidden();
+		await expect(page.getByTestId("line-numbers")).toBeHidden();
 		await menu.click();
 		await expect(page.getByRole("dialog").locator('a[href="#contact"]')).toBeVisible();
 	});

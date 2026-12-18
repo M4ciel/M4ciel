@@ -48,11 +48,7 @@ test.describe("seção Experience (git log)", () => {
 		expect(again).toBe(text);
 	});
 
-	test("números de linha decorativos e coluna única alinhada à esquerda", async ({ page }, testInfo) => {
-		const lines = page.getByTestId("experience-line-numbers");
-		await expect(lines).toHaveAttribute("aria-hidden", "true");
-		if (testInfo.project.name === "mobile") await expect(lines).toBeHidden();
-		else await expect(lines).toBeVisible();
+	test("coluna única alinhada à esquerda", async ({ page }) => {
 		const xs = await page
 			.locator("#experience ol > li")
 			.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().left)));

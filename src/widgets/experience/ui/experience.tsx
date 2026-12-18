@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useScrollDraw } from "../model/use-scroll-draw";
 import { shortHash, useExperience } from "@/entities/experience";
 import { cn } from "@/shared/lib";
-import { Badge, Card, LineNumbers, Reveal, SectionHeading } from "@/shared/ui";
+import { Badge, Card, Reveal, SectionHeading } from "@/shared/ui";
 
 /**
  * Experiência como `git log`: linha vertical com nós, a posição atual como
@@ -17,8 +17,6 @@ const Experience = () => {
 
 	return (
 		<section id="experience" className="text-fg relative w-full py-16">
-			<LineNumbers count={160} data-testid="experience-line-numbers" />
-
 			<div className="mx-auto w-full max-w-6xl space-y-8 px-6 lg:pl-24">
 				<SectionHeading
 					number="03"

@@ -110,8 +110,9 @@ mono, 12 px, caixa-alta, tracking aberto). O `Badge` já é mono. Texto corrido 
 
 ## About (`widgets/about`)
 
-- Rótulo de seção mono `02 ── // SOBRE` (o número e a linha são `aria-hidden`; o `//` também) e números de
-  linha na margem (`LineNumbers`, em `shared/ui`: decorativo, `aria-hidden`, some no mobile).
+- Rótulo de seção mono `02 ── // SOBRE` (o número e a linha são `aria-hidden`; o `//` também) e sem coluna própria de números.
+- **Números de linha** (`LineNumbers`, em `shared/ui`): uma única coluna, renderizada pela página, contínua do
+  topo ao footer e recalculada com `ResizeObserver`; decorativa (`aria-hidden`), some abaixo de 1024 px.
 - Texto do About inalterado (só o primeiro parágrafo é exibido, como antes). Quatro cartões glass leves
   (`Card`) para Values/Soft skills/Hobbies/Community impact, todos com ícone e marcadores na cor de destaque
   (sem as cores antigas azul/verde/rosa/âmbar) e hover com borda lima. A ilustração antiga saiu.
