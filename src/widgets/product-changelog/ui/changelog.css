@@ -1,0 +1,117 @@
+.p-changelog {
+	position: relative;
+}
+
+.p-changelog__view {
+	padding: 5rem 1.25rem;
+}
+
+.p-changelog[data-pinned="true"] .p-changelog__view {
+	position: sticky;
+	top: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 2rem;
+	height: 100svh;
+	padding: 5rem 0 3rem;
+	overflow: hidden;
+}
+
+.p-changelog__head {
+	width: 100%;
+	max-width: 74rem;
+	margin: 0 auto;
+}
+
+.p-changelog[data-pinned="true"] .p-changelog__head {
+	padding-inline: 1.25rem;
+}
+
+.p-releases {
+	display: grid;
+	gap: 1rem;
+	max-width: 74rem;
+	margin: 2rem auto 0;
+}
+
+.p-changelog[data-pinned="true"] .p-releases {
+	display: flex;
+	align-self: flex-start;
+	width: max-content;
+	max-width: none;
+	margin: 0;
+	padding-inline: max(1.25rem, calc((100vw - 74rem) / 2 + 1.25rem));
+}
+
+.p-release {
+	position: relative;
+	padding: 1.5rem;
+	border: 1px solid rgb(255 255 255 / 0.12);
+	border-radius: 1.5rem;
+	background: var(--surface);
+}
+
+.p-changelog[data-pinned="true"] .p-release {
+	width: 22rem;
+	flex: none;
+}
+
+.p-release[data-latest="true"] {
+	border-color: var(--brand);
+	background: linear-gradient(160deg, rgb(34 211 238 / 0.14), var(--surface) 60%);
+}
+
+.p-release__version {
+	font-size: 2.75rem;
+	font-weight: 800;
+	letter-spacing: -0.03em;
+	line-height: 1;
+	color: var(--brand-ink);
+}
+
+.p-release__period {
+	margin: 0.5rem 0 1rem;
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	color: var(--text-muted);
+}
+
+.p-release h3 {
+	font-size: 1.125rem;
+	font-weight: 700;
+}
+
+.p-release__company {
+	margin-bottom: 0.75rem;
+	font-weight: 600;
+}
+
+.p-release > p:not([class]) {
+	font-size: 0.9375rem;
+	color: var(--text-muted);
+}
+
+.p-release ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem;
+	margin-top: 1rem;
+}
+
+.p-release ul li {
+	padding: 0.125rem 0.5rem;
+	border: 1px solid rgb(255 255 255 / 0.16);
+	border-radius: 999px;
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+}
+
+.p-changelog__bar {
+	width: min(74rem, 100% - 2.5rem);
+	height: 2px;
+	margin: 0 auto;
+	background: var(--brand);
+	transform: scaleX(var(--progress, 0));
+	transform-origin: left;
+}

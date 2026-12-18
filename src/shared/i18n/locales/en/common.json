@@ -692,7 +692,9 @@
 			"features": "Features",
 			"pipeline": "Pipeline",
 			"benchmarks": "Benchmarks",
-			"integrations": "Integrations"
+			"integrations": "Integrations",
+			"changelog": "Changelog",
+			"apps": "Apps"
 		},
 		"monitor": {
 			"onPage": "on page",
@@ -785,6 +787,19 @@
 		"integrations": {
 			"kicker": "Integrations",
 			"title": "Plugs into your stack."
+		},
+		"changelog": {
+			"kicker": "Changelog",
+			"title": "Every release, a role.",
+			"lead": "Newest first. Version numbers are just for style."
+		},
+		"apps": {
+			"kicker": "Apps",
+			"title": "Built and published on GitHub.",
+			"previous": "Previous project",
+			"next": "Next project",
+			"pause": "Pause",
+			"play": "Rotate"
 		}
 	}
 }

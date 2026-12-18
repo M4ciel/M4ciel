@@ -122,3 +122,52 @@ test("pipeline: o scroll troca a demonstração (desktop) e vira lista no celula
 	await at(0.95);
 	await expect(signal).toContainText("90s");
 });
+
+test("changelog: 7 versões, v8.0 é a John Deere; no desktop o scroll anda para o lado", async ({ page }, testInfo) => {
+	await page.goto("./#/run");
+	const releases = page.locator(".p-release");
+	await expect(releases).toHaveCount(7);
+	await expect(releases.first()).toContainText("v8.0");
+	await expect(releases.first()).toContainText("John Deere");
+	await expect(releases.last()).toContainText("v2.0");
+	const section = page.locator("#p-changelog");
+	if (testInfo.project.name === "mobile") {
+		await expect(section).toHaveAttribute("data-pinned", "false");
+		return;
+	}
+	await section.evaluate((el) => {
+		const top = el.getBoundingClientRect().top + window.scrollY;
+		window.scrollTo({ top: top + el.clientHeight - window.innerHeight, behavior: "instant" });
+	});
+	await expect(releases.last()).toBeInViewport();
+});
+
+test("apps: carrossel com teclado e pausa no desktop, faixa no celular", async ({ page }, testInfo) => {
+	await page.goto("./#/run");
+	const section = page.locator("#p-apps");
+	await section.scrollIntoViewIfNeeded();
+	if (testInfo.project.name === "mobile") {
+		await expect(section.locator(".p-apps__strip li")).not.toHaveCount(0);
+		return;
+	}
+	const position = page.getByTestId("carousel-position");
+	await section.getByRole("button", { name: "Pause" }).click();
+	const before = Number((await position.innerText()).split("/")[0]);
+	const total = Number((await position.innerText()).split("/")[1]);
+	await section.getByRole("button", { name: "Next project" }).press("ArrowRight");
+	await expect(position).toHaveText(`${(before % total) + 1} / ${total}`);
+	await expect(section.locator("li[data-offset='0'] a").first()).toBeVisible();
+});
+
+for (const [name, status, body, text] of [
+	["erro", 500, "x", "We couldn't load the projects"],
+	["vazio", 200, "[]", "No projects found"],
+] as const) {
+	test(`apps: estado de ${name}`, async ({ page }) => {
+		await page.route("https://api.github.com/users/*/repos*", (route) =>
+			route.fulfill({ status, contentType: "application/json", body }),
+		);
+		await page.goto("./#/run");
+		await expect(page.locator("#p-apps")).toContainText(text, { timeout: 15_000 });
+	});
+}
