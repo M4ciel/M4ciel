@@ -15,7 +15,7 @@
 	"hero": {
 		"comment": "// olá, mundo",
 		"role": "Engenheiro de Software",
-		"summary": "Hoje na John Deere. Mais de 5 anos entre dados e desenvolvimento fullstack, construindo soluções robustas, escaláveis e voltadas para performance.",
+		"summary": "Hoje na John Deere. Mais de 8 anos entre dados e desenvolvimento fullstack, construindo soluções robustas, escaláveis e voltadas para performance.",
 		"cta": {
 			"cv": "Baixar CV",
 			"projects": "Ver projetos"
@@ -37,7 +37,7 @@
 		"label": "SOBRE",
 		"title": "Uma breve introdução sobre mim",
 		"paragraphs": {
-			"first": "Sou o Caio Maciel, Engenheiro de Software na John Deere desde junho de 2026. Ao longo de mais de 5 anos de carreira atuei com dados e desenvolvimento fullstack, construindo soluções robustas, escaláveis e voltadas para performance, de pipelines com Airflow, dbt e BigQuery a aplicações em TypeScript, Go e Python. Gosto de APIs bem feitas e arquitetura limpa.",
+			"first": "Sou o Caio Maciel, Engenheiro de Software na John Deere desde junho de 2026. Ao longo de mais de 8 anos de carreira atuei com dados e desenvolvimento fullstack, construindo soluções robustas, escaláveis e voltadas para performance, de pipelines com Airflow, dbt e BigQuery a aplicações em TypeScript, Go e Python. Gosto de APIs bem feitas e arquitetura limpa.",
 			"second": "Fora do teclado, sou apaixonado por esportes (vôlei principalmente 🏐), música (de sertanejo a Bruno Mars 🎵), violão e boas conversas. Acredito que a tecnologia é uma ponte e meu objetivo é construir caminhos que conectem pessoas, tecnologia e resultados reais."
 		},
 		"cards": {
@@ -382,7 +382,7 @@
 		"title": "Techs & estudos de caso",
 		"subtitle": "Ferramentas, automações e o contexto que sustenta cada escolha.",
 		"stats": {
-			"years": "+7",
+			"years": "+8",
 			"label": "Anos de experiência profissional"
 		},
 		"highlights": {

@@ -15,7 +15,7 @@
 	"hero": {
 		"comment": "// hello, world",
 		"role": "Software Engineer",
-		"summary": "Now at John Deere. Over 5 years across data and fullstack development, building robust, scalable and performance-driven solutions.",
+		"summary": "Now at John Deere. Over 8 years across data and fullstack development, building robust, scalable and performance-driven solutions.",
 		"cta": {
 			"cv": "Download CV",
 			"projects": "See projects"
@@ -37,7 +37,7 @@
 		"label": "ABOUT",
 		"title": "A brief introduction about me",
 		"paragraphs": {
-			"first": "I'm Caio Maciel, a Software Engineer at John Deere since June 2026. Over more than 5 years in my career I've worked with data and fullstack development, building robust, scalable and performance-driven solutions, from pipelines with Airflow, dbt and BigQuery to applications in TypeScript, Go and Python. I like well-crafted APIs and clean architecture.",
+			"first": "I'm Caio Maciel, a Software Engineer at John Deere since June 2026. Over 8 years in my career I've worked with data and fullstack development, building robust, scalable and performance-driven solutions, from pipelines with Airflow, dbt and BigQuery to applications in TypeScript, Go and Python. I like well-crafted APIs and clean architecture.",
 			"second": "Away from the keyboard I'm passionate about sports (mainly volleyball 🏐), music (from sertanejo to Bruno Mars 🎵), playing guitar and good conversations. I believe technology is a bridge, and my goal is to build paths that connect people, technology and real results."
 		},
 		"cards": {
@@ -382,7 +382,7 @@
 		"title": "Techs & case studies",
 		"subtitle": "Tools, workflows and the context that proves each stack choice.",
 		"stats": {
-			"years": "+7",
+			"years": "+8",
 			"label": "Years of professional experience"
 		},
 		"highlights": {

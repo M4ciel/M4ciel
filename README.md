@@ -2,7 +2,7 @@
 <img src="https://raw.githubusercontent.com/MicaelliMedeiros/micaellimedeiros/master/image/computer-illustration.png" min-width="400px" max-width="400px" width="400px" align="right">
 
 <p align="left"> 
-<b>Engenheiro de Dados</b> com mais de 5 anos de experiência no desenvolvimento de sistemas, com forte 
+<b>Engenheiro de Dados</b> com mais de 8 anos de experiência no desenvolvimento de sistemas, com forte 
 atuação em arquitetura de dados, pipelines ETL/ELT e modelagem analítica. Especializado em <b>Airflow</b> 
 (Astro Python SDK), <b>Airbyte</b>, <b>dbt</b> e <b>BigQuery</b>, com expertise em migração de dados, escalabilidade e 
 otimização de performance.</br></br>

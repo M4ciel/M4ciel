@@ -20,7 +20,7 @@ test.describe("Techs e Data journey", () => {
 		for (const name of TECHS) {
 			await expect(section.getByRole("button", { name, exact: true })).toHaveCount(1);
 		}
-		await expect(section).toContainText("+7");
+		await expect(section).toContainText("+8");
 		await expect(section.getByTestId("kpi")).toHaveCount(3);
 	});
 
