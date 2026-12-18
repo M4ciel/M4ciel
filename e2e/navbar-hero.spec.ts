@@ -37,9 +37,47 @@ test.describe("com a página determinística", () => {
 
 		await page.locator('nav a[href="#about"]:visible').click();
 		await expect(activeTab(page)).toHaveAttribute("href", "#about");
+		// Espera o smooth scroll do clique terminar antes de rolar por código.
+		await expect(page.locator('[role="log"]')).toContainText("nav.click");
 
 		await page.evaluate(() => document.getElementById("projects")!.scrollIntoView());
 		await expect(activeTab(page)).toHaveAttribute("href", "#projects");
+	});
+
+	test("a aba clicada não é sobrescrita durante o smooth scroll e contact fica ativa", async ({ page }, testInfo) => {
+		const contact = async () => {
+			if (testInfo.project.name === "mobile") {
+				await page.getByRole("button", { name: "Menu" }).click();
+				await page.getByRole("dialog").locator('a[href="#contact"]').click();
+			} else {
+				await page.locator('nav a[href="#contact"]:visible').click();
+			}
+		};
+		// Registra todas as abas que ficaram ativas na navbar desktop durante o trajeto.
+		await page.evaluate(() => {
+			const seen: string[] = [];
+			(window as unknown as { seen: string[] }).seen = seen;
+			new MutationObserver(() => {
+				const href = document
+					.querySelector('nav a[aria-current="location"]')
+					?.getAttribute("href");
+				if (href && seen.at(-1) !== href) seen.push(href);
+			}).observe(document.querySelector("nav")!, { attributes: true, subtree: true });
+		});
+		await contact();
+		await page.waitForTimeout(1200);
+		const seen = await page.evaluate(() => (window as unknown as { seen: string[] }).seen);
+		// Só a aba de partida e a clicada: nenhuma das seções atravessadas no caminho.
+		// (`#hero`, a aba de partida, pode ou não ser registrada: abrir o menu mexe na nav.)
+		expect(seen.filter((href) => href !== "#hero")).toEqual(["#contact"]);
+	});
+
+	test("no fim da página a última aba (contact) fica ativa", async ({ page }, testInfo) => {
+		test.skip(testInfo.project.name === "mobile", "as abas ficam no menu no mobile");
+		await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+		await expect(activeTab(page)).toHaveAttribute("href", "#contact");
+		await page.mouse.wheel(0, -20000);
+		await expect(activeTab(page)).toHaveAttribute("href", "#hero");
 	});
 
 	test("trocar PT/EN atualiza hero e navbar (textos i18n)", async ({ page }) => {
