@@ -5,7 +5,7 @@ import { chromium } from "@playwright/test";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url));
 const { hero } = JSON.parse(read("src/shared/i18n/locales/pt/common.json"));
-const photo = read("src/widgets/hero/assets/profile.webp").toString("base64");
+const photo = read("src/shared/config/files/profile.webp").toString("base64");
 
 const html = `<style>
 	* { box-sizing: border-box; margin: 0; }

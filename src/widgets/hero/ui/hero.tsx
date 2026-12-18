@@ -13,20 +13,15 @@ import { CodeTag } from "./code-tag";
 import { LastPush } from "./last-push";
 import { RunSnippet } from "./run-snippet";
 import { SocialLinks } from "./social-links";
+import { CV_FILES } from "@/shared/config";
 import { PROFILE } from "../model/profile";
 import { NameGuides } from "./name-guides";
 import { PhotoWindow } from "./photo-window";
-import PT_DATA_CV from "../assets/files/pt/cv_dados.pdf";
-import PT_DEV_CV from "../assets/files/pt/cv_dev.pdf";
-import EN_DATA_CV from "../assets/files/en/cv_data.pdf";
-import EN_DEV_CV from "../assets/files/en/cv_dev.pdf";
-
 
 const Hero = () => {
 	const { t, i18n } = useTranslation();
 	const isPT = i18n.language?.startsWith("pt");
-	const dataCv = isPT ? PT_DATA_CV : EN_DATA_CV;
-	const devCv = isPT ? PT_DEV_CV : EN_DEV_CV;
+	const { data: dataCv, dev: devCv } = CV_FILES[isPT ? "pt" : "en"];
 	const formattedDate = new Date().toISOString().split("T")[0];
 
 	const scrollToProjects = (event: MouseEvent<HTMLAnchorElement>) => {

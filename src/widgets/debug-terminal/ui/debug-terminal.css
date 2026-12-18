@@ -173,3 +173,12 @@
 		opacity: 0;
 	}
 }
+
+/* Durante o build da versão produto o terminal cresce. */
+.debug-terminal {
+	transition: height 420ms var(--ease-out-soft);
+}
+
+:root[data-building] .debug-terminal {
+	height: max(var(--terminal-h), 55svh);
+}

@@ -208,9 +208,10 @@ section[id] {
 
 /* Respeita prefers-reduced-motion: sem transições/animações longas. */
 @media (prefers-reduced-motion: reduce) {
-	*,
-	*::before,
-	*::after {
+	/* `data-force-motion`: a pessoa pediu animação na versão produto (Run ou botão) */
+	html:not([data-force-motion]) *,
+	html:not([data-force-motion]) *::before,
+	html:not([data-force-motion]) *::after {
 		animation-duration: 0.01ms !important;
 		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;

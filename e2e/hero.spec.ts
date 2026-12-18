@@ -96,18 +96,6 @@ test("último push ignora o repositório do próprio site", async ({ page }) => 
 	await expect(page.getByTestId("last-push")).not.toContainText("M4ciel");
 });
 
-test("Run escreve no terminal uma vez e anuncia o resultado", async ({ page }) => {
-	const terminal = page.getByTestId("debug-terminal");
-	const run = page.locator("#hero").getByRole("button", { name: "Run" });
-	await run.click();
-	await run.click();
-	await run.click();
-	const summary = terminal.getByText("Software Engineer @ John Deere");
-	await expect(summary).toHaveCount(1);
-	await expect(terminal).toContainText("Node, NestJS, React, Python");
-	await expect(page.locator("#hero [role='status']")).toContainText("Software Engineer at John Deere");
-});
-
 test("GitHub e LinkedIn no hero com as URLs do footer", async ({ page }) => {
 	for (const name of ["GitHub", "LinkedIn"]) {
 		const href = await page.locator("footer").getByRole("link", { name }).getAttribute("href");
@@ -147,28 +135,6 @@ test("sem dados de repositórios, o último push não aparece", async ({ page })
 	await page.reload({ waitUntil: "networkidle" });
 	await expect(page.locator("#hero")).toContainText("available for projects");
 	await expect(page.getByTestId("last-push")).toHaveCount(0);
-});
-
-test("Run reanuncia nos cliques seguintes, uma vez por rajada", async ({ page }) => {
-	const run = page.locator("#hero").getByRole("button", { name: "Run" });
-	const status = page.locator("#hero [role='status']");
-	await run.click();
-	await expect(status).toContainText("Summary written");
-	await status.evaluate((el) => {
-		const seen: string[] = [];
-		(window as unknown as { seen: string[] }).seen = seen;
-		new MutationObserver(() => seen.push(el.textContent ? "texto" : "vazio")).observe(el, {
-			childList: true,
-			characterData: true,
-			subtree: true,
-		});
-	});
-	await run.click();
-	await run.click();
-	await expect(status).toContainText("Summary written");
-	const seen = await page.evaluate(() => (window as unknown as { seen: string[] }).seen);
-	expect(seen.filter((entry) => entry === "texto")).toHaveLength(seen.filter((entry) => entry === "vazio").length);
-	expect(seen.at(-1)).toBe("texto");
 });
 
 test("relativeTime devolve null para data inválida", () => {

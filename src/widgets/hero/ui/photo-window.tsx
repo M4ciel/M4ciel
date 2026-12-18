@@ -1,9 +1,8 @@
 import { Fragment, useId, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
+import { PROFILE_PHOTO } from "@/shared/config";
 import { cn } from "@/shared/lib";
 import { PROFILE } from "../model/profile";
-import ProfileImage from "../assets/profile.webp";
-import ProfileImageSm from "../assets/profile-sm.webp";
 
 const TABS = ["webp", "json"] as const;
 type Tab = (typeof TABS)[number];
@@ -76,8 +75,8 @@ export function PhotoWindow() {
 					className="absolute inset-0 overflow-hidden pt-2 lg:pt-0"
 				>
 					<img
-						src={ProfileImage}
-						srcSet={`${ProfileImageSm} 480w, ${ProfileImage} 656w`}
+						src={PROFILE_PHOTO.src}
+						srcSet={`${PROFILE_PHOTO.small} 480w, ${PROFILE_PHOTO.src} 656w`}
 						sizes="(min-width: 1024px) 320px, 384px"
 						width={656}
 						height={875}
