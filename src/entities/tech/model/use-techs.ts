@@ -1,22 +1,22 @@
-import type { Tech } from "../interfaces/tech";
-import Airflow from "../assets/techs/airflow.svg";
-import Airbyte from "../assets/techs/airbyte.svg";
-import Dbt from "../assets/techs/dbt.svg";
-import BigQuery from "../assets/techs/bigquery.svg";
-import Postgres from "../assets/techs/postgresql.svg";
-import DataLake from "../assets/techs/datalake.svg";
-import Python from "../assets/techs/python.svg";
-import Go from "../assets/techs/go.svg";
-import Nest from "../assets/techs/nestjs.svg";
-import Next from "../assets/techs/nextjs.svg";
-import Typescript from "../assets/techs/typescript.svg";
-import React from "../assets/techs/react.svg";
-import Vue from "../assets/techs/vue.svg";
-import Laravel from "../assets/techs/laravel.svg";
-import Mysql from "../assets/techs/mysql.svg";
-import Dotnet from "../assets/techs/dotnet.svg";
+import type { Tech } from "./types";
+import Airflow from "../assets/airflow.svg";
+import Airbyte from "../assets/airbyte.svg";
+import Dbt from "../assets/dbt.svg";
+import BigQuery from "../assets/bigquery.svg";
+import Postgres from "../assets/postgresql.svg";
+import DataLake from "../assets/datalake.svg";
+import Python from "../assets/python.svg";
+import Go from "../assets/go.svg";
+import Nest from "../assets/nestjs.svg";
+import Next from "../assets/nextjs.svg";
+import Typescript from "../assets/typescript.svg";
+import React from "../assets/react.svg";
+import Vue from "../assets/vue.svg";
+import Laravel from "../assets/laravel.svg";
+import Mysql from "../assets/mysql.svg";
+import Dotnet from "../assets/dotnet.svg";
 
-export const useTechsHook = () => {
+export const useTechs = () => {
 	const techs: Tech[] = [
 		{
 			name: "Apache Airflow",

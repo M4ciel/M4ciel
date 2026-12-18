@@ -139,6 +139,19 @@ mono, 12 px, caixa-alta, tracking aberto). O `Badge` já é mono. Texto corrido 
 - Contraste AA: título/conquistas `text` 17:1 · contexto/metadados `text-muted` 7,4:1 · hash/selo `brand-ink`
   13,2:1 · valor das métricas `text` 17:1.
 
+## Data journey (`widgets/data-journey`)
+- Rótulo `04 ── // DATA JOURNEY · journey.sql` e prompt decorativo `SELECT * FROM journey ORDER BY stage;`.
+  As três etapas são cartões numerados ligados por um conector (vertical no mobile, horizontal ≥ 1024 px) com um
+  ponto lima que pulsa (parado com `prefers-reduced-motion`). Ferramentas em grade 2×2, com papel, pilar,
+  descrição, resultado e tags. Sem glows coloridos.
+
+## Techs (`widgets/techs` + `entities/tech`)
+- Rótulo `05 ── // TECHS · dependencies`. As **16** tecnologias aparecem como um bloco `"dependencies": { … }`
+  agrupado por linguagens, frameworks e ferramentas (antes só 12 estavam na grade; as outras só no letreiro,
+  que saiu junto com os tooltips). Cada item abre o estudo de caso num painel lateral. Ao lado, o número de
+  anos e os três KPIs.
+- Cabeçalhos de seção: componente único `SectionHeading` (`shared/ui`).
+
 ## Terminal de debug
 
 Um terminal **fixo no rodapé** que mostra "logs de debug" reais do que a pessoa faz no site. É a

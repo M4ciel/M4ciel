@@ -70,12 +70,15 @@ src/
 │  └─ styles/index.css  # estilos globais (Tailwind)
 ├─ pages/
 ├─ entities/
-│  └─ experience/       # model/ (tipos, ordenação, leitura do i18n) — API: index.ts
+│  ├─ experience/       # model/ (tipos, ordenação, leitura do i18n) — API: index.ts
+│  └─ tech/             # model/ (lista e tipos) + assets/ (ícones) — API: index.ts
 ├─ widgets/
 │  ├─ navbar/           # ui/ — API: index.ts
 │  ├─ hero/             # ui/ + assets/ (foto e CVs) — API: index.ts
 │  ├─ about/            # ui/ — API: index.ts
 │  ├─ experience/       # ui/ — API: index.ts
+│  ├─ data-journey/     # ui/ — API: index.ts
+│  ├─ techs/            # ui/ — API: index.ts
 │  └─ debug-terminal/   # terminal fixo do rodapé: ui/ + model/ — API: index.ts
 ├─ features/
 │  └─ language-switcher/   # ui/ — API: index.ts

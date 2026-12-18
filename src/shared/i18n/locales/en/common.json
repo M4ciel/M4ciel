@@ -15,7 +15,7 @@
 	"hero": {
 		"comment": "// hello, world",
 		"role": "Software Engineer",
-		"summary": "Now at John Deere. Over 5 years across data and fullstack development, building robust, scalable and performance-driven solutions.",
+		"summary": "Now at John Deere. Over 8 years across data and fullstack development, building robust, scalable and performance-driven solutions.",
 		"cta": {
 			"cv": "Download CV",
 			"projects": "See projects"
@@ -37,7 +37,7 @@
 		"label": "ABOUT",
 		"title": "A brief introduction about me",
 		"paragraphs": {
-			"first": "I'm Caio Maciel, a Software Engineer at John Deere since June 2026. Over more than 5 years in my career I've worked with data and fullstack development, building robust, scalable and performance-driven solutions, from pipelines with Airflow, dbt and BigQuery to applications in TypeScript, Go and Python. I like well-crafted APIs and clean architecture.",
+			"first": "I'm Caio Maciel, a Software Engineer at John Deere since June 2026. Over 8 years in my career I've worked with data and fullstack development, building robust, scalable and performance-driven solutions, from pipelines with Airflow, dbt and BigQuery to applications in TypeScript, Go and Python. I like well-crafted APIs and clean architecture.",
 			"second": "Away from the keyboard I'm passionate about sports (mainly volleyball 🏐), music (from sertanejo to Bruno Mars 🎵), playing guitar and good conversations. I believe technology is a bridge, and my goal is to build paths that connect people, technology and real results."
 		},
 		"cards": {
@@ -306,12 +306,13 @@
 		]
 	},
 	"dataJourney": {
+		"label": "DATA JOURNEY · journey.sql",
 		"kicker": "Modern Data Stack",
 		"title": "Interactive roadmap from ingestion to analytics",
 		"subtitle": "A canvas that shows how the stack flows in production when I mix Airbyte, Airflow, dbt and BigQuery for clients.",
 		"legend": {
 			"title": "Live canvas",
-			"hint": "Hover each block to see how the signals travel from ingestion to analytics."
+			"hint": "Follow the signal from ingestion to analytics."
 		},
 		"stages": [
 			{
@@ -376,11 +377,12 @@
 		]
 	},
 	"techs": {
-		"kicker": "Stack intelligence",
+		"label": "TECHS · dependencies",
+		"groups": {"language": "languages", "framework": "frameworks", "tool": "tools", "cloud": "cloud"},
 		"title": "Techs & case studies",
 		"subtitle": "Tools, workflows and the context that proves each stack choice.",
 		"stats": {
-			"years": "+7",
+			"years": "+8",
 			"label": "Years of professional experience"
 		},
 		"highlights": {
@@ -390,7 +392,7 @@
 		},
 		"ticker": {
 			"label": "Core stack",
-			"hint": "Hover to pause, then click any tech to open its case study."
+			"hint": "Open a dependency to read its case study."
 		},
 		"kpis": {
 			"lead": "Proof in numbers",
