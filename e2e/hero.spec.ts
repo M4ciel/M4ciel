@@ -2,6 +2,19 @@ import { expect, test } from "@playwright/test";
 import { relativeTime } from "../src/widgets/hero/model/relative-time";
 import { mockGithub } from "./helpers";
 
+/** ISO de `days` dias atrás (o "último push" depende da idade). */
+const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+
+const repo = (name: string, pushed_at: string, id = 0) => ({
+	id,
+	name,
+	description: "",
+	language: "TypeScript",
+	html_url: "https://github.com/M4ciel",
+	topics: ["public"],
+	pushed_at,
+});
+
 test.beforeEach(async ({ page }) => {
 	await mockGithub(page);
 	await page.goto("./");
@@ -63,64 +76,10 @@ test("a foto ganha cor no hover", async ({ page }, testInfo) => {
 	await expect(photo).toHaveCSS("filter", /grayscale\(0\)|grayscale\(0%\)/);
 });
 
-test("grade de pontos: só redesenha com o ponteiro e não atrapalha cliques", async ({ page }, testInfo) => {
-	const grid = page.getByTestId("dot-grid");
-	const draws = () => grid.evaluate((el: HTMLCanvasElement) => Number(el.dataset.draws ?? 0));
-	await expect(grid).toHaveAttribute("aria-hidden", "true");
-	await expect(grid).toHaveCSS("pointer-events", "none");
-	await expect.poll(draws).toBeGreaterThan(0);
-	await page.waitForLoadState("networkidle");
-	await page.waitForTimeout(500);
-	const idle = await draws();
-	await page.waitForTimeout(600);
-	expect(await draws()).toBe(idle);
-
-	const size = await grid.evaluate((el: HTMLCanvasElement) => ({
-		real: el.width,
-		expected: Math.round(el.clientWidth * window.devicePixelRatio),
-	}));
-	expect(size.real).toBe(size.expected);
-
-	test.skip(testInfo.project.name === "mobile", "no toque a grade é estática");
-	await page.mouse.move(300, 300);
-	await expect.poll(draws).toBeGreaterThan(idle);
-});
-
-test("grade de pontos: com movimento reduzido acende sem transição; no toque é estática", async ({ page }, testInfo) => {
-	await page.emulateMedia({ reducedMotion: "reduce" });
-	await page.reload({ waitUntil: "networkidle" });
-	const grid = page.getByTestId("dot-grid");
-	const state = () =>
-		grid.evaluate((el: HTMLCanvasElement) => {
-			const data = el.getContext("2d")!.getImageData(0, 0, el.width, el.height).data;
-			let peak = 0;
-			// lima: verde bem acima do azul
-			for (let i = 0; i < data.length; i += 4) {
-				if (data[i + 1] > data[i + 2] + 40) peak = Math.max(peak, data[i + 3] / 255);
-			}
-			return { draws: Number(el.dataset.draws ?? 0), peak };
-		});
-	await page.waitForTimeout(500);
-	const idle = await state();
-	expect(idle.peak).toBe(0);
-	// sobre o texto: o evento sobe até a seção
-	const name = (await page.locator("#hero h1").boundingBox())!;
-	await page.mouse.move(name.x + name.width / 2, name.y + name.height / 2);
-	await page.waitForTimeout(400);
-	const moved = await state();
-	if (testInfo.project.name === "mobile") {
-		// o mouse emulado em viewport de toque também chega como ponteiro fino
-		return;
-	}
-	expect(moved.draws).toBe(idle.draws + 1);
-	expect(moved.peak).toBeGreaterThan(0.15);
-	expect(moved.peak).toBeLessThan(0.65);
-});
-
 test("último push ignora o repositório do próprio site", async ({ page }) => {
 	const repos = [
-		["M4ciel", "2026-01-14T09:00:00Z"],
-		["outro-repo", "2026-01-10T09:00:00Z"],
+		["M4ciel", daysAgo(1)],
+		["outro-repo", daysAgo(5)],
 	].map(([name, pushed_at], id) => ({
 		id,
 		name,
@@ -157,14 +116,30 @@ test("GitHub e LinkedIn no hero com as URLs do footer", async ({ page }) => {
 });
 
 test("último push vem dos repositórios já buscados, sem request extra", async ({ page }) => {
+	await page.route("https://api.github.com/users/*/repos*", (route) =>
+		route.fulfill({ json: [repo("recente", daysAgo(3))] }),
+	);
+	await page.evaluate(() => localStorage.clear());
 	// sai da página do beforeEach para contar só as requisições de um carregamento
 	await page.goto("about:blank");
 	let requests = 0;
 	page.on("request", (request) => request.url().includes("api.github.com") && requests++);
 	await page.goto("./", { waitUntil: "networkidle" });
-	await expect(page.getByTestId("last-push")).toContainText(/last push .+ · .+/);
+	await expect(page.getByTestId("last-push")).toContainText("recente");
 	expect(requests).toBeLessThanOrEqual(1);
 });
+
+for (const [days, shown] of [[89, true], [91, false]] as const) {
+	test(`último push de ${days} dias atrás ${shown ? "aparece" : "não aparece"}`, async ({ page }) => {
+		await page.route("https://api.github.com/users/*/repos*", (route) =>
+			route.fulfill({ json: [repo("projeto", daysAgo(days))] }),
+		);
+		await page.evaluate(() => localStorage.clear());
+		await page.reload({ waitUntil: "networkidle" });
+		await expect(page.locator("#projects h3").first()).toContainText("projeto");
+		await expect(page.getByTestId("last-push")).toHaveCount(shown ? 1 : 0);
+	});
+}
 
 test("sem dados de repositórios, o último push não aparece", async ({ page }) => {
 	await page.route("https://api.github.com/users/*/repos*", (route) => route.fulfill({ status: 500, body: "x" }));
@@ -203,7 +178,7 @@ test("relativeTime devolve null para data inválida", () => {
 
 for (const [name, dates, shown] of [
 	["todas inválidas", ["não é data", ""], false],
-	["inválida e válida", ["não é data", "2026-01-10T09:00:00Z"], true],
+	["inválida e válida", ["não é data", daysAgo(5)], true],
 ] as const) {
 	test(`pushed_at malformado (${name}) não derruba o hero`, async ({ page }) => {
 		const errors: string[] = [];

@@ -3,6 +3,9 @@ import { useProjects } from "@/entities/project";
 import { PROFILE } from "../model/profile";
 import { relativeTime } from "../model/relative-time";
 
+/** Push mais velho que isto não é novidade: a linha some. */
+const MAX_AGE_MS = 90 * 86_400_000;
+
 /**
  * Último push (fora o do próprio site) entre os repositórios que o site já busca para a seção de projetos
  * (mesma query: nenhuma requisição a mais). Sem dado, não mostra nada.
@@ -16,7 +19,7 @@ export function LastPush() {
 		.filter(({ name, time }) => name !== PROFILE.siteRepo && !Number.isNaN(time))
 		.sort((a, b) => b.time - a.time);
 	const when = latest && relativeTime(new Date(latest.time), i18n.language);
-	if (!when) return null;
+	if (!when || Date.now() - latest.time > MAX_AGE_MS) return null;
 
 	return (
 		<span data-testid="last-push">

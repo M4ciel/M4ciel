@@ -13,7 +13,7 @@ function Card({
 		<Comp
 			data-slot="card"
 			className={cn(
-				"bg-glass text-card-foreground flex flex-col gap-6 rounded-xl border border-border py-6 shadow-soft backdrop-blur-sm",
+				"bg-surface text-card-foreground flex flex-col gap-6 rounded-xl border border-border py-6 shadow-soft",
 				className,
 			)}
 			{...props}

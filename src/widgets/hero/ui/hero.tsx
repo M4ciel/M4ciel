@@ -11,7 +11,6 @@ import {
 	LineNumbers,
 } from "@/shared/ui";
 import { CodeTag } from "./code-tag";
-import { DotGrid } from "./dot-grid";
 import { LastPush } from "./last-push";
 import { RunSnippet } from "./run-snippet";
 import { SocialLinks } from "./social-links";
@@ -58,10 +57,8 @@ const Hero = () => {
 		<section
 			id="hero"
 			// Altura útil = viewport − terminal fixo; fundo liso (sem halos coloridos).
-			className="relative flex min-h-[calc(100svh-var(--terminal-h))] flex-col overflow-hidden border-b border-border bg-bg pt-(--nav-h) text-fg"
+			className="relative flex min-h-[calc(100svh-var(--terminal-h))] flex-col overflow-hidden border-b border-border pt-(--nav-h) text-fg"
 		>
-			<DotGrid />
-
 			{/* Números de linha na margem: decorativos */}
 			<LineNumbers
 				count={LINE_COUNT}

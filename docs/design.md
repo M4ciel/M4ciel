@@ -80,7 +80,7 @@ mono, 12 px, caixa-alta, tracking aberto). O `Badge` já é mono. Texto corrido 
 ## Primitivos (`@/shared/ui`)
 - **Button:** `default` (lima, texto escuro), `secondary` (vidro), `outline`, `ghost`, `link`, `destructive`.
 - **Badge:** mono; `default` (lima translúcido), `secondary`, `outline`, `destructive`.
-- **Card:** vidro leve + borda fina + sombra suave.
+- **Card:** superfície opaca + borda fina + sombra suave.
 - Não há `Input`/`Textarea` em `shared/ui` ainda (o formulário de contato usa elementos nativos): entram quando o
   formulário for migrado.
 
@@ -182,14 +182,18 @@ de arquivo não cabem em tablet e os números ficariam sobre o conteúdo).
 - Janela da foto (abaixo de 1024 px: do peito para cima, com folga sobre a cabeça): abas `profile.webp` | `profile.json` (padrão WAI-ARIA de abas), foto em cinza que ganha cor
   no hover e brilho difuso do destaque (`shadow-glow`).
 
-- Grade de pontos (canvas, só no hero) em `--border`; perto do cursor acende em `--brand` (raio 120 px, pico
-  45%). O brilho persegue o ponteiro e o quadro para quando assenta. **Com `prefers-reduced-motion` o realce
-  continua**, sem transição: é resposta direta ao ponteiro, sem deslocamento (no Windows, desligar "efeitos de
-  animação" ativa essa preferência). Estática no toque, pausada fora da tela.
 - `caio.run()` + **Run** escreve nome, cargo, stack e como baixar o CV no terminal (sem repetir em cliques
   seguidos); como o terminal é `aria-hidden`, o resultado também vai para uma região `role="status"`.
-- Linha de status: último push entre os repositórios exibidos no site (fora o do próprio site) (mesma query de projetos).
+- Linha de status: último push entre os repositórios exibidos no site (fora o do próprio site; mesma query de projetos). Some se o push tiver mais de 90 dias.
 - GitHub e LinkedIn em ícones, com as URLs do footer.
+
+## Fundo de pontos (`shared/ui/dot-grid`)
+- Grade em `--border` no site todo; perto do cursor acende em `--brand` (raio 120 px, pico 45%).
+- Canvas `fixed` do tamanho do viewport, atrás do conteúdo (`-z-10`). **`<main>` e seções não têm cor de fundo**
+  (a cor vem do `:root`); cartões são `bg-surface` opacos, para o texto não ficar sobre os pontos.
+- A grade apagada é desenhada uma vez fora da tela; só a área do cursor é repintada; sem movimento, sem quadros.
+- **Com `prefers-reduced-motion` o realce continua**, sem transição: é resposta direta ao ponteiro, sem
+  deslocamento (no Windows, desligar "efeitos de animação" ativa essa preferência). Estática no toque.
 
 ## Terminal de debug
 
