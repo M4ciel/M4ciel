@@ -684,7 +684,8 @@
 	"product": {
 		"nav": {
 			"label": "Versão produto",
-			"talk": "Vamos conversar"
+			"talk": "Vamos conversar",
+			"menu": "Menu"
 		},
 		"sections": {
 			"home": "Início",
@@ -692,7 +693,9 @@
 			"features": "Recursos",
 			"pipeline": "Pipeline",
 			"benchmarks": "Benchmarks",
-			"integrations": "Integrações"
+			"integrations": "Integrações",
+			"changelog": "Changelog",
+			"apps": "Apps"
 		},
 		"monitor": {
 			"onPage": "na página",
@@ -786,6 +789,23 @@
 			"kicker": "Integrações",
 			"title": "Conecta com o seu stack.",
 			"also": "Também no histórico"
+		},
+		"changelog": {
+			"kicker": "Changelog",
+			"title": "Cada versão, uma experiência.",
+			"lead": "A mais recente primeiro. A numeração é só estética.",
+			"notes": "Notas da versão",
+			"close": "Fechar"
+		},
+		"apps": {
+			"kicker": "Apps",
+			"title": "Construído e publicado no GitHub.",
+			"previous": "Projeto anterior",
+			"next": "Próximo projeto",
+			"pause": "Pausar",
+			"play": "Girar",
+			"all": "Ver todos ({{count}})",
+			"less": "Voltar ao carrossel"
 		}
 	}
 }
