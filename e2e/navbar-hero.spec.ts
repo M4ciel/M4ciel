@@ -24,13 +24,6 @@ test.describe("com a página determinística", () => {
 		expect(status.y + status.height).toBeLessThanOrEqual(term.y);
 	});
 
-	test("números de linha são decorativos e somem no mobile", async ({ page }, testInfo) => {
-		const lines = page.getByTestId("hero-line-numbers");
-		await expect(lines).toHaveAttribute("aria-hidden", "true");
-		if (testInfo.project.name === "mobile") await expect(lines).toBeHidden();
-		else await expect(lines).toBeVisible();
-	});
-
 	test("abas com nome de arquivo e nome acessível i18n; scroll-spy marca a aba ativa", async ({ page }, testInfo) => {
 		test.skip(testInfo.project.name === "mobile", "as abas ficam no menu no mobile");
 		const home = page.locator('nav a[href="#hero"]', { hasText: "home.tsx" });

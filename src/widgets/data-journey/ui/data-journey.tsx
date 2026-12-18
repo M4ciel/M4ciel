@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Badge, Card, LineNumbers, Reveal, SectionHeading } from "@/shared/ui";
+import { Badge, Card, Reveal, SectionHeading } from "@/shared/ui";
 import "./data-journey.css";
 
 type StageBlock = {
@@ -41,8 +41,6 @@ const DataJourney = () => {
 
 	return (
 		<section id="data-journey" className="text-fg relative w-full py-16">
-			<LineNumbers count={120} data-testid="journey-line-numbers" />
-
 			<div className="mx-auto w-full max-w-6xl space-y-8 px-6 lg:pl-24">
 				<SectionHeading
 					number="04"

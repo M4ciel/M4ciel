@@ -1,3 +1,4 @@
+import { LineNumbers } from "@/shared/ui";
 import { ScrollToTopButton } from "@/features/scroll-to-top";
 import { About } from "@/widgets/about";
 import { Contact } from "@/widgets/contact";
@@ -12,6 +13,8 @@ import { Techs } from "@/widgets/techs";
 export function HomePage() {
 	return (
 		<div className="relative">
+			{/* uma coluna só para a página inteira: a numeração não reinicia por seção */}
+			<LineNumbers className="pt-[calc(var(--nav-h)+2rem)]" />
 			<Hero />
 			<About />
 			<Experience />

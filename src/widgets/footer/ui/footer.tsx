@@ -19,7 +19,7 @@ const Footer = () => {
 	const links = t("footer.links", { returnObjects: true }) as FooterLink[];
 
 	return (
-		<footer className="border-t border-border text-fg">
+		<footer className="text-fg">
 			<div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 py-8 sm:flex-row sm:items-center sm:justify-between lg:pl-24">
 				<p className="font-mono text-xs text-fg-muted">
 					{t("footer.copy", { year: new Date().getFullYear() })}

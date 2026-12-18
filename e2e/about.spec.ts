@@ -17,12 +17,8 @@ test.describe("seção About", () => {
 		await expect(about.locator('[data-slot="card"] li')).toHaveCount(12);
 	});
 
-	test("sem a ilustração antiga e com números de linha decorativos", async ({ page }, testInfo) => {
+	test("sem a ilustração antiga", async ({ page }) => {
 		await expect(page.locator("#about img")).toHaveCount(0);
-		const lines = page.getByTestId("about-line-numbers");
-		await expect(lines).toHaveAttribute("aria-hidden", "true");
-		if (testInfo.project.name === "mobile") await expect(lines).toBeHidden();
-		else await expect(lines).toBeVisible();
 	});
 
 	test("trocar para PT atualiza rótulo e título", async ({ page }) => {

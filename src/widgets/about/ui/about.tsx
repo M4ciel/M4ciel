@@ -12,7 +12,6 @@ import {
 	CardDescription,
 	CardHeader,
 	CardTitle,
-	LineNumbers,
 	Reveal,
 	SectionHeading,
 } from "@/shared/ui";
@@ -40,8 +39,6 @@ const About = () => {
 
 	return (
 		<section id="about" className="text-fg relative w-full py-16">
-			<LineNumbers count={50} data-testid="about-line-numbers" />
-
 			<div className="mx-auto w-full max-w-6xl space-y-8 px-6 lg:pl-24">
 				<SectionHeading
 					number="02"

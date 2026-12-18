@@ -4,7 +4,6 @@ import { ALL_FILTER, useProjects } from "@/entities/project";
 import {
 	Button,
 	Card,
-	LineNumbers,
 	Reveal,
 	SectionHeading,
 	Skeleton,
@@ -27,8 +26,6 @@ const Projects = () => {
 
 	return (
 		<section id="projects" className="text-fg relative w-full py-16">
-			<LineNumbers count={90} data-testid="projects-line-numbers" />
-
 			<div className="mx-auto w-full max-w-6xl space-y-8 px-6 lg:pl-24">
 				<SectionHeading
 					number="06"
