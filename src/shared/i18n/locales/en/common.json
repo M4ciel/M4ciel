@@ -306,12 +306,13 @@
 		]
 	},
 	"dataJourney": {
+		"label": "DATA JOURNEY · journey.sql",
 		"kicker": "Modern Data Stack",
 		"title": "Interactive roadmap from ingestion to analytics",
 		"subtitle": "A canvas that shows how the stack flows in production when I mix Airbyte, Airflow, dbt and BigQuery for clients.",
 		"legend": {
 			"title": "Live canvas",
-			"hint": "Hover each block to see how the signals travel from ingestion to analytics."
+			"hint": "Follow the signal from ingestion to analytics."
 		},
 		"stages": [
 			{
@@ -376,7 +377,8 @@
 		]
 	},
 	"techs": {
-		"kicker": "Stack intelligence",
+		"label": "TECHS · dependencies",
+		"groups": {"language": "languages", "framework": "frameworks", "tool": "tools", "cloud": "cloud"},
 		"title": "Techs & case studies",
 		"subtitle": "Tools, workflows and the context that proves each stack choice.",
 		"stats": {
@@ -390,7 +392,7 @@
 		},
 		"ticker": {
 			"label": "Core stack",
-			"hint": "Hover to pause, then click any tech to open its case study."
+			"hint": "Open a dependency to read its case study."
 		},
 		"kpis": {
 			"lead": "Proof in numbers",

@@ -306,12 +306,13 @@
 		]
 	},
 	"dataJourney": {
+		"label": "JORNADA DE DADOS · journey.sql",
 		"kicker": "Modern Data Stack",
 		"title": "Roadmap interativo da ingestão ao analytics",
 		"subtitle": "Um canvas que mostra como conecto Airbyte, Airflow, dbt e BigQuery em produção para clientes reais.",
 		"legend": {
 			"title": "Canvas vivo",
-			"hint": "Passe o mouse em cada bloco e veja os sinais atravessando ingestão, transformação e analytics."
+			"hint": "Acompanhe o sinal da ingestão até o analytics."
 		},
 		"stages": [
 			{
@@ -376,7 +377,8 @@
 		]
 	},
 	"techs": {
-		"kicker": "Stack em produção",
+		"label": "TECNOLOGIAS · dependencies",
+		"groups": {"language": "linguagens", "framework": "frameworks", "tool": "ferramentas", "cloud": "cloud"},
 		"title": "Techs & estudos de caso",
 		"subtitle": "Ferramentas, automações e o contexto que sustenta cada escolha.",
 		"stats": {
@@ -390,7 +392,7 @@
 		},
 		"ticker": {
 			"label": "Stack em destaque",
-			"hint": "Passe o mouse para pausar e clique em qualquer tecnologia para abrir o case."
+			"hint": "Abra uma dependência para ver o estudo de caso."
 		},
 		"kpis": {
 			"lead": "Resultados práticos",

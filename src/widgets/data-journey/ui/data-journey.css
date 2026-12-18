@@ -1,0 +1,48 @@
+/* Conector entre etapas: vertical no mobile, horizontal a partir de 1024px. */
+.journey-connector {
+	position: absolute;
+	left: 50%;
+	top: 100%;
+	width: 1px;
+	height: 2rem;
+	background: var(--border-strong);
+}
+
+/* Ponto lima que percorre o conector (o "sinal" do pipeline). */
+.journey-connector::after {
+	content: "";
+	position: absolute;
+	left: -2px;
+	top: 50%;
+	width: 5px;
+	height: 5px;
+	border-radius: 999px;
+	background: var(--brand);
+}
+
+@media (min-width: 1024px) {
+	.journey-connector {
+		left: 100%;
+		top: 50%;
+		width: 1rem;
+		height: 1px;
+	}
+
+	.journey-connector::after {
+		left: 50%;
+		top: -2px;
+		translate: -50% 0;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.journey-connector::after {
+		animation: journey-pulse 1.8s var(--ease-out-soft) infinite;
+	}
+}
+
+@keyframes journey-pulse {
+	50% {
+		opacity: 0.25;
+	}
+}

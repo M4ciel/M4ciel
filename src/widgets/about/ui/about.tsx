@@ -1,6 +1,6 @@
 import { Globe, Heart, Sparkles, UsersRound, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, LineNumbers } from "@/shared/ui";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, LineNumbers, SectionHeading } from "@/shared/ui";
 
 type AboutCard = {
 	id: string;
@@ -28,25 +28,15 @@ const About = () => {
 			<LineNumbers count={50} data-testid="about-line-numbers" />
 
 			<div className="mx-auto w-full max-w-6xl space-y-8 px-6 lg:pl-24">
-				<header className="reveal space-y-4">
-					{/* Rótulo de seção: o número e a linha são decoração */}
-					<div className="flex items-center gap-3 font-mono text-xs">
-						<span aria-hidden="true" className="text-fg-muted">
-							02
-						</span>
-						<span aria-hidden="true" className="h-px w-12 bg-border-strong" />
-						<span className="text-brand-ink">
-							<span aria-hidden="true">{"// "}</span>
-							{t("about.label")}
-						</span>
-					</div>
-					<h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
-						{t("about.title")}
-					</h2>
+				<SectionHeading
+					number="02"
+					label={t("about.label")}
+					title={t("about.title")}
+				>
 					<p className="max-w-3xl text-base text-fg-muted md:text-lg">
 						{t("about.paragraphs.first")}
 					</p>
-				</header>
+				</SectionHeading>
 
 				<div className="grid gap-4 md:grid-cols-2">
 					{cards.map((card) => {

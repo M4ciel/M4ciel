@@ -3,6 +3,7 @@ export * from "./button";
 export * from "./card";
 export * from "./dropdown-menu";
 export * from "./line-numbers";
+export * from "./section-heading";
 export * from "./separator";
 export * from "./sheet";
 export * from "./skeleton";

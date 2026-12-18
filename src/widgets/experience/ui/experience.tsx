@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { shortHash, useExperience } from "@/entities/experience";
 import { cn } from "@/shared/lib";
-import { Badge, Card, LineNumbers } from "@/shared/ui";
+import { Badge, Card, LineNumbers, SectionHeading } from "@/shared/ui";
 
 /**
  * Experiência como `git log`: linha vertical com nós, a posição atual como
@@ -18,27 +18,16 @@ const Experience = () => {
 			<LineNumbers count={160} data-testid="experience-line-numbers" />
 
 			<div className="mx-auto w-full max-w-6xl space-y-8 px-6 lg:pl-24">
-				<header className="reveal space-y-4">
-					<div className="flex items-center gap-3 font-mono text-xs">
-						<span aria-hidden="true" className="text-fg-muted">
-							03
-						</span>
-						<span aria-hidden="true" className="h-px w-12 bg-border-strong" />
-						<span className="text-brand-ink">
-							<span aria-hidden="true">{"// "}</span>
-							{t("experience.label")}
-						</span>
-					</div>
-					<h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
-						{t("experience.title")}
-					</h2>
-					<p className="max-w-3xl text-base text-fg-muted md:text-lg">
-						{t("experience.subtitle")}
-					</p>
+				<SectionHeading
+					number="03"
+					label={t("experience.label")}
+					title={t("experience.title")}
+					description={t("experience.subtitle")}
+				>
 					<p aria-hidden="true" className="font-mono text-sm text-fg-muted">
 						<span className="text-brand-ink">$</span> git log --oneline --graph
 					</p>
-				</header>
+				</SectionHeading>
 
 				<ol className="relative max-w-4xl space-y-4 before:absolute before:top-3 before:bottom-3 before:left-[5px] before:w-px before:bg-border-strong">
 					{items.map((item) => {
