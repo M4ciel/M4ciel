@@ -179,6 +179,9 @@ de arquivo não cabem em tablet e os números ficariam sobre o conteúdo).
 - Guias estilo devtools no nome: margin tracejada, padding hachurado e valores **medidos** (computados +
   `ResizeObserver`). Plenas por 3 s no load, no hover e no toque; depois linhas a 30% e rótulos a 80% de opacidade.
 
+- Janela da foto: abas `profile.webp` | `profile.json` (padrão WAI-ARIA de abas), foto em cinza que ganha cor
+  no hover e brilho difuso do destaque (`shadow-glow`).
+
 ## Terminal de debug
 
 Um terminal **fixo no rodapé** que mostra "logs de debug" reais do que a pessoa faz no site. É a
