@@ -671,5 +671,9 @@
 			}
 		],
 		"copy": "© {{year}} Caio Maciel. All rights reserved."
+	},
+	"meta": {
+		"title": "Caio Maciel · Software Engineer",
+		"description": "Caio Maciel, Software Engineer at John Deere. Over 8 years across data and fullstack development."
 	}
 }

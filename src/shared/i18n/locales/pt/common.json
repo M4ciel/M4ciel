@@ -671,5 +671,9 @@
 			}
 		],
 		"copy": "© {{year}} Caio Maciel. Todos os direitos reservados."
+	},
+	"meta": {
+		"title": "Caio Maciel · Engenheiro de Software",
+		"description": "Caio Maciel, Engenheiro de Software na John Deere. Mais de 8 anos entre dados e desenvolvimento fullstack."
 	}
 }
