@@ -9,7 +9,8 @@
 		"projects": "Projects",
 		"contact": "Contact",
 		"menu": "Menu",
-		"menuTitle": "Navigation"
+		"menuTitle": "Navigation",
+		"backToTop": "Back to top"
 	},
 	"hero": {
 		"comment": "// hello, world",
@@ -88,7 +89,7 @@
 		}
 	},
 	"experience": {
-		"kicker": "Trajectory",
+		"label": "EXPERIENCE · git log",
 		"title": "Experience that builds a narrative before the stack",
 		"subtitle": "Each chapter mixes leadership, delivery and data reliability so the technical stack makes sense once you arrive there.",
 		"present": "Present",

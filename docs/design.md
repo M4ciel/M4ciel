@@ -121,6 +121,24 @@ mono, 12 px, caixa-alta, tracking aberto). O `Badge` já é mono. Texto corrido 
 - Contraste AA: título/itens `text` sobre o cartão 17:1 · descrição e parágrafo `text-muted` 7,4:1 · rótulo
   `brand-ink` 13,2:1.
 
+## Experience (`widgets/experience` + `entities/experience`)
+
+- Conceito `git log`: rótulo `03 ── // EXPERIENCE · git log`, título e subtítulo da seção, prompt decorativo
+  `$ git log --oneline --graph` e uma **linha vertical fina** com um nó por experiência.
+- **HEAD:** a experiência atual (sem data de fim, hoje a John Deere) tem nó lima cheio, borda lima no cartão e o
+  selo `HEAD → main`. As anteriores são commits (nó vazado, cartão neutro).
+- Cada cartão (glass leve): hash curto + período + local + etiqueta, título `cargo — empresa` (o `feat:` é
+  decoração), contexto, conquistas, **métricas** e **stack em badges mono**; blocos vazios não renderizam.
+- **Hash decorativo:** FNV-1a do `id` da experiência (7 hex). Estável, não é dado real; `aria-hidden`, assim
+  como o selo `HEAD → main` (a informação "atual" já vem no período: "Atualmente"/"Present").
+- **Layout:** coluna única alinhada à esquerda em desktop e mobile (escolhida em vez da timeline alternada: lê como
+  um log, não divide a atenção entre dois lados nem briga com a margem de números de linha, e o mobile é o mesmo
+  layout). Cartões de até 56 rem (`max-w-4xl`).
+- FSD: a entity guarda tipos, ordenação (atual primeiro, depois fim/início mais recentes) e leitura do i18n; o
+  widget só desenha.
+- Contraste AA: título/conquistas `text` 17:1 · contexto/metadados `text-muted` 7,4:1 · hash/selo `brand-ink`
+  13,2:1 · valor das métricas `text` 17:1.
+
 ## Terminal de debug
 
 Um terminal **fixo no rodapé** que mostra "logs de debug" reais do que a pessoa faz no site. É a
