@@ -1,11 +1,18 @@
 /* Guias do título: plenas no load, no hover e no toque; discretas no resto do tempo. */
-.name-guides__overlay {
+.name-guides__margin,
+.name-guides__padding,
+.name-guides__label {
 	opacity: 0.3;
 	transition: opacity var(--duration-slow) var(--ease-out-soft);
 }
 
-.name-guides[data-active] .name-guides__overlay,
-.name-guides:hover .name-guides__overlay {
+/* os rótulos são texto: em repouso ficam mais fortes que o desenho */
+.name-guides__label {
+	opacity: 0.8;
+}
+
+.name-guides[data-active] .name-guides__overlay > *,
+.name-guides:hover .name-guides__overlay > * {
 	opacity: 1;
 }
 
@@ -27,7 +34,7 @@
 
 .name-guides__label {
 	font-family: var(--font-mono);
-	font-size: 0.625rem;
+	font-size: 0.6875rem;
 	line-height: 1rem;
 	white-space: nowrap;
 	color: var(--brand-ink);
