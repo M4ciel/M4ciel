@@ -40,7 +40,7 @@ export function PhotoWindow() {
 	const entries = Object.entries(profile);
 
 	return (
-		<div className="order-first w-full max-w-sm overflow-hidden rounded-xl border border-border-strong bg-surface shadow-glow lg:order-none lg:max-w-[20rem]">
+		<div className="order-first mx-auto w-full max-w-sm lg:mx-0 overflow-hidden rounded-xl border border-border-strong bg-surface shadow-glow lg:order-none lg:max-w-[20rem]">
 			<div role="tablist" aria-label={t("hero.photoSource")} className="flex border-b border-border bg-glass">
 				{TABS.map((tab) => (
 					<button
@@ -66,14 +66,14 @@ export function PhotoWindow() {
 				))}
 			</div>
 
-			{/* a proporção fica no contêiner: as duas abas têm a mesma altura */}
-			<div className="relative aspect-[2.2/1] sm:aspect-video lg:aspect-[4/5]">
+			{/* a altura fica no contêiner: as duas abas têm a mesma; abaixo de 1024px a foto aparece inteira */}
+			<div className="relative h-40 sm:h-56 lg:aspect-[4/5] lg:h-auto">
 				<div
 					role="tabpanel"
 					id={`${id}-panel-webp`}
 					aria-labelledby={`${id}-tab-webp`}
 					hidden={selected !== "webp"}
-					className="absolute inset-0"
+					className="absolute inset-0 pt-2 lg:pt-0"
 				>
 					<img
 						src={ProfileImage}
@@ -84,7 +84,7 @@ export function PhotoWindow() {
 						alt={t("hero.altImg")}
 						fetchPriority="high"
 						decoding="async"
-						className="h-full w-full object-cover object-[50%_22%] grayscale contrast-105 transition-[filter] duration-500 hover:grayscale-0 lg:object-top"
+						className="h-full w-full object-contain object-bottom grayscale contrast-105 transition-[filter] duration-500 hover:grayscale-0 lg:object-cover lg:object-top"
 					/>
 				</div>
 				<div
