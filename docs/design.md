@@ -174,6 +174,11 @@ mono, 12 px, caixa-alta, tracking aberto). O `Badge` já é mono. Texto corrido 
 Abas na navbar e números de linha só a partir de 1024 px; abaixo disso as abas ficam no menu (a sete abas
 de arquivo não cabem em tablet e os números ficariam sobre o conteúdo).
 
+## Hero: código em volta do conteúdo
+- Tags decorativas (`<h1>`, `<br />`, `<p>`) em mono, `text-muted` a 75% (≈4,7:1), com `aria-hidden`.
+- Guias estilo devtools no nome: margin tracejada, padding hachurado e valores **medidos** (computados +
+  `ResizeObserver`). Plenas por 3 s no load, no hover e no toque; depois a 30% de opacidade.
+
 ## Terminal de debug
 
 Um terminal **fixo no rodapé** que mostra "logs de debug" reais do que a pessoa faz no site. É a
