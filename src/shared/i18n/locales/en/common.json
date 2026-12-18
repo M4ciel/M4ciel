@@ -684,7 +684,8 @@
 	"product": {
 		"nav": {
 			"label": "Product version",
-			"talk": "Let's talk"
+			"talk": "Let's talk",
+			"menu": "Menu"
 		},
 		"sections": {
 			"home": "Home",
@@ -792,7 +793,9 @@
 		"changelog": {
 			"kicker": "Changelog",
 			"title": "Every release, a role.",
-			"lead": "Newest first. Version numbers are just for style."
+			"lead": "Newest first. Version numbers are just for style.",
+			"notes": "Release notes",
+			"close": "Close"
 		},
 		"apps": {
 			"kicker": "Apps",
@@ -800,7 +803,9 @@
 			"previous": "Previous project",
 			"next": "Next project",
 			"pause": "Pause",
-			"play": "Rotate"
+			"play": "Rotate",
+			"all": "See all ({{count}})",
+			"less": "Back to the carousel"
 		}
 	}
 }

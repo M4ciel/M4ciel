@@ -684,7 +684,8 @@
 	"product": {
 		"nav": {
 			"label": "Versão produto",
-			"talk": "Vamos conversar"
+			"talk": "Vamos conversar",
+			"menu": "Menu"
 		},
 		"sections": {
 			"home": "Início",
@@ -792,7 +793,9 @@
 		"changelog": {
 			"kicker": "Changelog",
 			"title": "Cada versão, uma experiência.",
-			"lead": "A mais recente primeiro. A numeração é só estética."
+			"lead": "A mais recente primeiro. A numeração é só estética.",
+			"notes": "Notas da versão",
+			"close": "Fechar"
 		},
 		"apps": {
 			"kicker": "Apps",
@@ -800,7 +803,9 @@
 			"previous": "Projeto anterior",
 			"next": "Próximo projeto",
 			"pause": "Pausar",
-			"play": "Girar"
+			"play": "Girar",
+			"all": "Ver todos ({{count}})",
+			"less": "Voltar ao carrossel"
 		}
 	}
 }

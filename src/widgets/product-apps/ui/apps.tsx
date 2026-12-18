@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useProjects } from "@/entities/project";
 import { useMediaQuery, useMotion } from "@/shared/lib";
@@ -11,6 +12,7 @@ export function Apps() {
 	const { repos, isLoading, isError, refetch } = useProjects();
 	const motion = useMotion();
 	const wide = useMediaQuery("(min-width: 768px)");
+	const [showAll, setShowAll] = useState(false);
 
 	return (
 		<section id="p-apps" data-product-section className="p-section p-apps">
@@ -34,6 +36,14 @@ export function Apps() {
 					<h3>{t("projects.state.empty")}</h3>
 					<p>{t("projects.state.emptyDescription")}</p>
 				</div>
+			) : showAll ? (
+				<ul id="p-apps-list" className="p-apps__grid">
+					{repos.map((repo) => (
+						<li key={repo.id}>
+							<AppCard repo={repo} />
+						</li>
+					))}
+				</ul>
 			) : motion && wide ? (
 				<Carousel repos={repos} />
 			) : (
@@ -44,6 +54,16 @@ export function Apps() {
 						</li>
 					))}
 				</ul>
+			)}
+			{!isError && !isLoading && repos.length > 0 && (
+				<button
+					type="button"
+					className="p-button p-apps__all"
+					aria-expanded={showAll}
+					onClick={() => setShowAll((value) => !value)}
+				>
+					{showAll ? t("product.apps.less") : t("product.apps.all", { count: repos.length })}
+				</button>
 			)}
 		</section>
 	);

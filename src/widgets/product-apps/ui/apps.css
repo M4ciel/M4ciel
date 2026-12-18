@@ -136,3 +136,14 @@
 		rotate: 360deg;
 	}
 }
+
+.p-apps__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+	gap: 1rem;
+	margin-top: 2rem;
+}
+
+.p-apps__all {
+	margin-top: 1.5rem;
+}
