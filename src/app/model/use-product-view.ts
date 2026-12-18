@@ -81,5 +81,12 @@ export function useProductView(loadPage: () => Promise<unknown>) {
 		[],
 	);
 
-	return { view, layerRef, finish };
+	// a página não carregou: tira o `#/run` e volta direto ao editor, sem transição
+	const abort = useCallback(() => {
+		window.history.replaceState(null, "", window.location.pathname + window.location.search);
+		setMotion(null);
+		setView("editor");
+	}, []);
+
+	return { view, layerRef, finish, abort };
 }

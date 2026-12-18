@@ -36,16 +36,21 @@ export async function runBuild(loadPage: () => Promise<unknown>, queryClient: Qu
 		return false;
 	}
 	await pause();
+	let timeout: ReturnType<typeof setTimeout> | undefined;
 	try {
 		const { result, ms } = await measure(() =>
 			Promise.race([
 				queryClient.ensureQueryData(projectsQuery),
-				new Promise<never>((_, reject) => setTimeout(reject, DATA_TIMEOUT_MS)),
+				new Promise<never>((_, reject) => {
+					timeout = setTimeout(reject, DATA_TIMEOUT_MS);
+				}),
 			]),
 		);
 		logEvent("OK", `data    github repos  ${result.length}  ${ms}ms`);
 	} catch {
 		logEvent("WARN", "data    github repos  unavailable");
+	} finally {
+		clearTimeout(timeout);
 	}
 	await pause();
 	const timeline = i18n.t("experience.timeline", { returnObjects: true }) as object;

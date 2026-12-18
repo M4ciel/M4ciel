@@ -14,7 +14,8 @@ export function AppCard({ repo }: { repo: Repo }) {
 					{t("projects.links.github")}
 					<span className="sr-only"> ({repo.name})</span>
 				</a>
-				{repo.homepage && (
+				{/* só links web: nada de `javascript:` vindo da API */}
+				{/^https?:\/\//i.test(repo.homepage ?? "") && (
 					<a className="p-button p-button--small p-button--primary" href={repo.homepage} target="_blank" rel="noreferrer">
 						{t("projects.links.website")}
 						<span className="sr-only"> ({repo.name})</span>

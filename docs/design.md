@@ -203,6 +203,10 @@ de arquivo não cabem em tablet e os números ficariam sobre o conteúdo).
   revela o produto. **Stop** ou o voltar do navegador devolvem o editor.
 - **Movimento:** quem chega pelo Run vê as animações mesmo com `prefers-reduced-motion` (pedido explícito) e tem
   o botão "sem animações"; quem entra direto por `#/run` segue o sistema e pode "ativar animações".
+- Seções: hero, recursos (bento), pipeline preso ao scroll, benchmarks (com a empresa), integrações, changelog
+  horizontal (numeração só estética), apps (carrossel 3D) e contato. Abaixo de 1024 px pipeline e changelog
+  viram listas; abaixo de 768 px o carrossel vira faixa deslizante.
+- Acessibilidade: botão de pular, um só `h1`, foco visível, carrossel com pausa e setas, cartões de trás `inert`.
 - Só `transform`/`opacity` em loop; fora da tela as animações pausam. Só fatos que o site já traz.
 
 ## Terminal de debug

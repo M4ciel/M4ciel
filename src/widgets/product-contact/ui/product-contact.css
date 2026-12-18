@@ -1,0 +1,36 @@
+.p-contact__grid {
+	display: grid;
+	gap: 1.25rem;
+	margin-top: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+	.p-contact__grid {
+		grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+		align-items: start;
+	}
+}
+
+.p-contact__links {
+	display: grid;
+	gap: 0.75rem;
+}
+
+.p-contact__links a {
+	width: 100%;
+	white-space: normal;
+}
+
+.p-footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	max-width: 74rem;
+	margin: 0 auto;
+	padding: 2rem 1.25rem 3rem;
+	border-top: 1px solid rgb(255 255 255 / 0.12);
+	font-size: 0.875rem;
+	color: var(--text-muted);
+}
