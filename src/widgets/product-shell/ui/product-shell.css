@@ -96,15 +96,3 @@
 		display: none;
 	}
 }
-
-.p-footer {
-	padding-bottom: 5rem;
-	text-align: center;
-}
-
-.p-footer__links {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 0.75rem;
-}

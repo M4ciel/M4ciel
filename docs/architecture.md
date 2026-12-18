@@ -67,7 +67,7 @@ src/
 ├─ features/    # language-switcher, scroll-to-top
 ├─ entities/    # experience, tech, project
 └─ shared/
-   ├─ ui/       # primitivos (button, badge, card, sheet, line-numbers, section-heading...)
+   ├─ ui/       # primitivos (button, badge, card, sheet, line-numbers, section-heading, counter...)
    ├─ lib/      # utilitários (cn) e debug-log
    ├─ i18n/     # init do i18next + locales/{pt,en}/common.json
    └─ api/  config/   # vazios (.gitkeep)

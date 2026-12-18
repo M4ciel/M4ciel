@@ -171,3 +171,57 @@ for (const [name, status, body, text] of [
 		await expect(page.locator("#p-apps")).toContainText(text, { timeout: 15_000 });
 	});
 }
+
+test("contato: formulário valida sem enviar, CV e redes, título e descrição", async ({ page }) => {
+	const posts: string[] = [];
+	page.on("request", (request) => request.method() === "POST" && posts.push(request.url()));
+	await page.goto("./#/run");
+	const contact = page.locator("#p-contact");
+	await contact.getByRole("button", { name: "Send message" }).click();
+	await expect(contact).toContainText("Please");
+	expect(posts).toEqual([]);
+	for (const link of await contact.locator("a[download]").all()) {
+		const response = await page.request.get((await link.getAttribute("href"))!);
+		expect(response.ok()).toBe(true);
+	}
+	await expect(contact.locator("a[download]")).toHaveCount(2);
+	await expect(contact.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", /linkedin/);
+	await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Caio v8\.0/);
+	await page.getByRole("button", { name: "Back to the editor" }).click();
+	await expect(page.locator("#hero")).toBeVisible();
+	await expect(page.locator('meta[name="description"]')).not.toHaveAttribute("content", /v8\.0/);
+});
+
+test("teclado: pular para o conteúdo, foco visível e sem armadilha até o rodapé", async ({ page }, testInfo) => {
+	test.skip(testInfo.project.name === "mobile", "teclado é coberto no desktop");
+	await page.goto("./#/run");
+	await expect(page.locator("#p-title")).toBeFocused();
+	await page.locator(".p-skip").focus();
+	await expect(page.locator(".p-skip")).toBeInViewport();
+	await page.keyboard.press("Enter");
+	await expect(page.locator("#p-title")).toBeFocused();
+	const back = page.getByRole("button", { name: "Back to the editor" });
+	let reached = false;
+	for (let i = 0; i < 90 && !reached; i++) {
+		await page.keyboard.press("Tab");
+		reached = await back.evaluate((el) => el === document.activeElement);
+	}
+	expect(reached).toBe(true);
+	await expect(back).toBeInViewport();
+	expect(await page.locator("h1").count()).toBe(1);
+});
+
+for (const width of [360, 390, 768]) {
+	test(`${width}px: sem rolagem lateral, changelog e pipeline na vertical`, async ({ page }, testInfo) => {
+		test.skip(testInfo.project.name === "mobile", "define a própria largura");
+		await page.setViewportSize({ width, height: 800 });
+		await page.goto("./#/run");
+		await expect(page.locator("#p-pipeline")).toHaveAttribute("data-pinned", "false");
+		await expect(page.locator("#p-changelog")).toHaveAttribute("data-pinned", "false");
+		const height = await page.evaluate(() => document.documentElement.scrollHeight);
+		for (let y = 0; y < height; y += 700) {
+			await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), y);
+			expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+		}
+	});
+}

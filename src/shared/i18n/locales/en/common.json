@@ -800,6 +800,14 @@
 			"next": "Next project",
 			"pause": "Pause",
 			"play": "Rotate"
+		},
+		"meta": {
+			"description": "Caio v8.0: Caio Maciel, Software Engineer, presented as a product. From the database to the button."
+		},
+		"skip": "Skip to content",
+		"contact": {
+			"kicker": "Contact",
+			"back": "Back to the editor"
 		}
 	}
 }

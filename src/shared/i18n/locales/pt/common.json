@@ -800,6 +800,14 @@
 			"next": "Próximo projeto",
 			"pause": "Pausar",
 			"play": "Girar"
+		},
+		"meta": {
+			"description": "Caio v8.0: Caio Maciel, Engenheiro de Software, apresentado como um produto. Do banco de dados até o botão."
+		},
+		"skip": "Pular para o conteúdo",
+		"contact": {
+			"kicker": "Contato",
+			"back": "Voltar ao editor"
 		}
 	}
 }
