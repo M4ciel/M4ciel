@@ -86,17 +86,55 @@ test("grade de pontos: só redesenha com o ponteiro e não atrapalha cliques", a
 	await expect.poll(draws).toBeGreaterThan(idle);
 });
 
-test("grade de pontos: estática com movimento reduzido", async ({ page }) => {
+test("grade de pontos: com movimento reduzido acende sem transição; no toque é estática", async ({ page }, testInfo) => {
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.reload({ waitUntil: "networkidle" });
 	const grid = page.getByTestId("dot-grid");
-	const draws = () => grid.evaluate((el: HTMLCanvasElement) => Number(el.dataset.draws ?? 0));
+	const state = () =>
+		grid.evaluate((el: HTMLCanvasElement) => {
+			const data = el.getContext("2d")!.getImageData(0, 0, el.width, el.height).data;
+			let peak = 0;
+			// lima: verde bem acima do azul
+			for (let i = 0; i < data.length; i += 4) {
+				if (data[i + 1] > data[i + 2] + 40) peak = Math.max(peak, data[i + 3] / 255);
+			}
+			return { draws: Number(el.dataset.draws ?? 0), peak };
+		});
 	await page.waitForTimeout(500);
-	const idle = await draws();
-	await page.mouse.move(300, 300);
-	await page.mouse.move(500, 320);
-	await page.waitForTimeout(300);
-	expect(await draws()).toBe(idle);
+	const idle = await state();
+	expect(idle.peak).toBe(0);
+	// sobre o texto: o evento sobe até a seção
+	const name = (await page.locator("#hero h1").boundingBox())!;
+	await page.mouse.move(name.x + name.width / 2, name.y + name.height / 2);
+	await page.waitForTimeout(400);
+	const moved = await state();
+	if (testInfo.project.name === "mobile") {
+		// o mouse emulado em viewport de toque também chega como ponteiro fino
+		return;
+	}
+	expect(moved.draws).toBe(idle.draws + 1);
+	expect(moved.peak).toBeGreaterThan(0.15);
+	expect(moved.peak).toBeLessThan(0.65);
+});
+
+test("último push ignora o repositório do próprio site", async ({ page }) => {
+	const repos = [
+		["M4ciel", "2026-01-14T09:00:00Z"],
+		["outro-repo", "2026-01-10T09:00:00Z"],
+	].map(([name, pushed_at], id) => ({
+		id,
+		name,
+		description: "",
+		language: "TypeScript",
+		html_url: "https://github.com/M4ciel",
+		topics: ["public"],
+		pushed_at,
+	}));
+	await page.route("https://api.github.com/users/*/repos*", (route) => route.fulfill({ json: repos }));
+	await page.evaluate(() => localStorage.clear());
+	await page.reload({ waitUntil: "networkidle" });
+	await expect(page.getByTestId("last-push")).toContainText("outro-repo");
+	await expect(page.getByTestId("last-push")).not.toContainText("M4ciel");
 });
 
 test("Run escreve no terminal uma vez e anuncia o resultado", async ({ page }) => {

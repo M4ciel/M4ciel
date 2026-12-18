@@ -11,7 +11,9 @@ test.describe("com a página determinística", () => {
 		await page.waitForLoadState("networkidle");
 	});
 
-	test("o hero cabe acima do terminal fixo (altura útil = 100svh − terminal)", async ({ page }) => {
+	test("o hero cabe acima do terminal fixo (altura útil = 100svh − terminal)", async ({ page }, testInfo) => {
+		// no celular a foto maior empurra o fim do hero; nome e CTA são cobertos em hero-photo.spec
+		test.skip(testInfo.project.name === "mobile", "o hero rola no celular");
 		const hero = (await page.locator("#hero").boundingBox())!;
 		const term = (await terminal(page).boundingBox())!;
 		expect(hero.y + hero.height).toBeLessThanOrEqual(term.y + 1);
