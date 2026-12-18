@@ -55,7 +55,9 @@ export function useContactForm() {
 
 		if (!formEndpoint) {
 			setStatus("missingEndpoint");
-			logEvent("WARN", "POST /contact  skipped (endpoint not configured)");
+			// A instrução técnica vai só para o console; o visitante vê a mensagem genérica.
+			console.warn("Formulário de contato desativado: defina VITE_CONTACT_FORM_ENDPOINT.");
+			logEvent("WARN", "POST /contact  skipped (unavailable)");
 			return;
 		}
 

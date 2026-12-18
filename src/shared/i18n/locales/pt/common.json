@@ -601,7 +601,7 @@
 			"submit": "Enviar mensagem",
 			"success": "Obrigado! Recebi sua mensagem e responderei em breve.",
 			"error": "Algo deu errado ao enviar. Tente novamente ou use os canais ao lado.",
-			"missingEndpoint": "Configure a variável VITE_CONTACT_FORM_ENDPOINT para ativar o formulário.",
+			"missingEndpoint": "Envio indisponível agora, use um dos atalhos.",
 			"validation": {
 				"name": "Informe seu nome completo.",
 				"email": "Informe um e-mail válido.",

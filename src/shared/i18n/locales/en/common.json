@@ -601,7 +601,7 @@
 			"submit": "Send message",
 			"success": "Thanks! I received your message and will reply shortly.",
 			"error": "I couldn’t send this message. Please try again or use the quick links.",
-			"missingEndpoint": "Set VITE_CONTACT_FORM_ENDPOINT to enable form submissions.",
+			"missingEndpoint": "Sending is unavailable right now, please use one of the shortcuts.",
 			"validation": {
 				"name": "Please share your full name.",
 				"email": "Provide a valid email address.",
