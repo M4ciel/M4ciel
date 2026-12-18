@@ -1,6 +1,15 @@
 import { expect, test } from "@playwright/test";
 import { makeDeterministic } from "./helpers";
 
+test("falha da API mostra só a mensagem traduzida, sem texto técnico nem 'carregando'", async ({ page }) => {
+	await page.route("https://api.github.com/users/*/repos*", (route) => route.fulfill({ status: 500, body: "x" }));
+	await page.goto("./");
+	const section = page.locator("#projects");
+	await expect(section).toContainText("We couldn't load the projects", { timeout: 15_000 });
+	await expect(section).not.toContainText("Failed to fetch");
+	await expect(section).not.toContainText("Loading projects");
+});
+
 test.describe("Projects, Contact e Footer", () => {
 	test.beforeEach(async ({ page }) => {
 		await makeDeterministic(page);
