@@ -182,6 +182,9 @@ de arquivo não cabem em tablet e os números ficariam sobre o conteúdo).
 - Janela da foto: abas `profile.webp` | `profile.json` (padrão WAI-ARIA de abas), foto em cinza que ganha cor
   no hover e brilho difuso do destaque (`shadow-glow`).
 
+- Grade de pontos (canvas, só no hero) em `--border`, acendendo em `--brand` a até 140 px do cursor. Sem loop de
+  animação, pausada fora da tela, estática no toque e com movimento reduzido.
+
 ## Terminal de debug
 
 Um terminal **fixo no rodapé** que mostra "logs de debug" reais do que a pessoa faz no site. É a

@@ -61,3 +61,39 @@ test("a foto ganha cor no hover", async ({ page }, testInfo) => {
 	await photo.hover();
 	await expect(photo).toHaveCSS("filter", /grayscale\(0\)|grayscale\(0%\)/);
 });
+
+test("grade de pontos: só redesenha com o ponteiro e não atrapalha cliques", async ({ page }, testInfo) => {
+	const grid = page.getByTestId("dot-grid");
+	const draws = () => grid.evaluate((el: HTMLCanvasElement) => Number(el.dataset.draws ?? 0));
+	await expect(grid).toHaveAttribute("aria-hidden", "true");
+	await expect(grid).toHaveCSS("pointer-events", "none");
+	await expect.poll(draws).toBeGreaterThan(0);
+	await page.waitForLoadState("networkidle");
+	await page.waitForTimeout(500);
+	const idle = await draws();
+	await page.waitForTimeout(600);
+	expect(await draws()).toBe(idle);
+
+	const size = await grid.evaluate((el: HTMLCanvasElement) => ({
+		real: el.width,
+		expected: Math.round(el.clientWidth * window.devicePixelRatio),
+	}));
+	expect(size.real).toBe(size.expected);
+
+	test.skip(testInfo.project.name === "mobile", "no toque a grade é estática");
+	await page.mouse.move(300, 300);
+	await expect.poll(draws).toBeGreaterThan(idle);
+});
+
+test("grade de pontos: estática com movimento reduzido", async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await page.reload({ waitUntil: "networkidle" });
+	const grid = page.getByTestId("dot-grid");
+	const draws = () => grid.evaluate((el: HTMLCanvasElement) => Number(el.dataset.draws ?? 0));
+	await page.waitForTimeout(500);
+	const idle = await draws();
+	await page.mouse.move(300, 300);
+	await page.mouse.move(500, 320);
+	await page.waitForTimeout(300);
+	expect(await draws()).toBe(idle);
+});
