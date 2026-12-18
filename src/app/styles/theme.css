@@ -160,6 +160,9 @@ section[id] {
 	--shadow-soft: 0 1px 2px rgb(0 0 0 / 0.35);
 	--shadow-lift: 0 10px 30px -12px rgb(0 0 0 / 0.65);
 
+	/* Brilho difuso do destaque (janela da foto no hero) */
+	--shadow-glow: 0 24px 80px -24px color-mix(in oklab, #a3e635 35%, transparent);
+
 	/* Espaçamento: ritmo vertical entre seções (py-section) */
 	--spacing-section: 5rem;
 }

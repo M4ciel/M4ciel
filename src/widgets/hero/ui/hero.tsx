@@ -12,8 +12,7 @@ import {
 } from "@/shared/ui";
 import { CodeTag } from "./code-tag";
 import { NameGuides } from "./name-guides";
-import ProfileImage from "../assets/profile.webp";
-import ProfileImageSm from "../assets/profile-sm.webp";
+import { PhotoWindow } from "./photo-window";
 import PT_DATA_CV from "../assets/files/pt/cv_dados.pdf";
 import PT_DEV_CV from "../assets/files/pt/cv_dev.pdf";
 import EN_DATA_CV from "../assets/files/en/cv_data.pdf";
@@ -147,28 +146,7 @@ const Hero = () => {
 					</ul>
 				</div>
 
-				{/* "Janela" de editor com a foto */}
-				<div className="order-first w-full max-w-sm overflow-hidden rounded-xl border border-border-strong bg-surface shadow-soft lg:order-none lg:max-w-[20rem]">
-					<div
-						aria-hidden="true"
-						className="border-b border-border bg-glass px-4 py-2 font-mono text-xs text-fg-muted"
-					>
-						profile.webp
-					</div>
-					<div className="aspect-[2.2/1] sm:aspect-video lg:aspect-[4/5]">
-						<img
-							src={ProfileImage}
-							srcSet={`${ProfileImageSm} 480w, ${ProfileImage} 656w`}
-							sizes="(min-width: 1024px) 320px, 384px"
-							width={656}
-							height={875}
-							alt={t("hero.altImg")}
-							fetchPriority="high"
-							decoding="async"
-							className="h-full w-full object-cover object-[50%_22%] grayscale contrast-105 lg:object-top"
-						/>
-					</div>
-				</div>
+				<PhotoWindow />
 			</div>
 
 			<p className="relative mx-auto w-full max-w-6xl px-6 pb-4 font-mono text-xs text-fg-muted lg:pl-24">
