@@ -1,6 +1,6 @@
 /*
  * Terminal de debug (rodapé fixo). Usa só tokens de theme.css.
- * Altura: var(--terminal-h) (112px mobile, 190px >= 768px).
+ * Altura: var(--terminal-h) (64px mobile, 190px >= 768px).
  */
 .debug-terminal {
 	position: fixed;
@@ -12,7 +12,7 @@
 	flex-direction: column;
 	font-family: var(--font-mono);
 	--line: 18px; /* altura de cada linha */
-	--lines: 4; /* linhas visíveis (mobile) */
+	--lines: 2; /* linhas visíveis (mobile) */
 	font-size: 10px;
 	line-height: var(--line);
 	color: var(--text-muted);
@@ -38,7 +38,7 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 0.75rem;
-	height: 24px;
+	height: 22px;
 	flex: none;
 	padding-inline: 1rem;
 	border-bottom: 1px solid var(--border);

@@ -215,8 +215,8 @@ Um terminal **fixo no rodapé** que mostra "logs de debug" reais do que a pessoa
 assinatura do site (evocação de editor/terminal), não uma ferramenta.
 
 **Sempre expandido.** Não há botão de recolher/ocultar nem preferência salva (nada em `localStorage`):
-a graça é ele estar sempre ali. Por isso o site **reserva o espaço dele**: `--terminal-h` (112 px no
-mobile, 190 px a partir de 768 px) vira `padding-bottom` do `App`, `scroll-padding-bottom` do `html`,
+a graça é ele estar sempre ali. Por isso o site **reserva o espaço dele**: `--terminal-h` (64 px no
+mobile, com a barra de status e 2 linhas; 190 px a partir de 768 px, com 7 linhas) vira `padding-bottom` do `App`, `scroll-padding-bottom` do `html`,
 `scroll-margin-bottom` das seções e a base do botão "voltar ao topo". O rodapé do site fica sempre
 visível acima do painel (há teste E2E para isso).
 

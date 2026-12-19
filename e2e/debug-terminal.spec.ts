@@ -40,7 +40,7 @@ test("ao cruzar 768px o observer de seções passa a usar a nova altura do termi
 	const margins = () => page.evaluate(() => (window as unknown as { margins: string[] }).margins);
 	expect((await margins()).at(-1)).toBe("0px 0px -190px 0px");
 	await page.setViewportSize({ width: 500, height: 900 });
-	await expect.poll(async () => (await margins()).at(-1)).toBe("0px 0px -112px 0px");
+	await expect.poll(async () => (await margins()).at(-1)).toBe("0px 0px -64px 0px");
 });
 
 test("clicar numa aba da navbar adiciona uma linha nav.click", async ({ page }, testInfo) => {
@@ -97,4 +97,30 @@ test("hover num card de projeto loga project.hover com as estrelas reais", async
 	await card.scrollIntoViewIfNeeded();
 	await card.hover();
 	await expect(log(page)).toContainText(/project\.hover\s+projeto-exemplo-web\s+stars:12/);
+});
+
+test("altura: 64px com 2 linhas inteiras no celular, 190px no desktop", async ({ page }, testInfo) => {
+	await page.goto("./");
+	const terminal = page.getByTestId("debug-terminal");
+	const mobile = testInfo.project.name === "mobile";
+	await expect(terminal).toContainText("section.enter");
+	const box = (await terminal.boundingBox())!;
+	expect(box.height).toBe(mobile ? 64 : 190);
+	expect(box.y + box.height).toBe(page.viewportSize()!.height);
+	const whole = await terminal.locator(".debug-terminal__lines").evaluate((el) => {
+		const area = el.getBoundingClientRect();
+		const panel = el.closest(".debug-terminal")!.getBoundingClientRect();
+		return {
+			insidePanel: area.top >= panel.top && area.bottom <= panel.bottom,
+			visible: [...el.children].filter((line) => {
+				const b = line.getBoundingClientRect();
+				return b.top >= area.top - 0.5 && b.bottom <= area.bottom + 0.5;
+			}).length,
+		};
+	});
+	expect(whole.insidePanel).toBe(true);
+	if (mobile) expect(whole.visible).toBe(2);
+	// o que depende da altura acompanha
+	await expect(page.locator("main")).toHaveCSS("padding-bottom", `${box.height}px`);
+	await expect(page.locator("#about")).toHaveCSS("scroll-margin-bottom", `${box.height}px`);
 });
