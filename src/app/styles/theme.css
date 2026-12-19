@@ -29,7 +29,7 @@
 	--nav-h: 2.75rem; /* altura da navbar fixa */
 
 	/* ── Terminal de debug (rodapé fixo, sempre visível) ── */
-	--terminal-h: 112px; /* mobile; 190px a partir de 768px (abaixo) */
+	--terminal-h: 64px; /* mobile (status + 2 linhas); 190px a partir de 768px (abaixo) */
 
 	/* ── Raio base (os demais derivam dele em @theme) ─ */
 	--radius: 0.625rem;
