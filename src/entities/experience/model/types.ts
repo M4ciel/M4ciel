@@ -10,6 +10,12 @@ export type ExperiencePeriod = {
 	end: string | null;
 };
 
+/** Um "arquivo" do diff. Cada linha começa com `+ ` (incluída) ou `- ` (removida). */
+export type ExperienceFile = {
+	path: string;
+	lines: string[];
+};
+
 export type ExperienceItem = {
 	id: string;
 	company: string;
@@ -21,4 +27,5 @@ export type ExperienceItem = {
 	achievements: string[];
 	metrics: ExperienceMetric[];
 	stack: string[];
+	files: ExperienceFile[];
 };

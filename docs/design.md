@@ -130,6 +130,11 @@ mono, 12 px, caixa-alta, tracking aberto). O `Badge` já é mono. Texto corrido 
   selo `HEAD → main`. As anteriores são commits (nó vazado, cartão neutro).
 - Cada cartão (glass leve): hash curto + período + local + etiqueta, título `cargo — empresa` (o `feat:` é
   decoração), contexto, conquistas, **métricas** e **stack em badges mono**; blocos vazios não renderizam.
+- **Diff:** cada commit abre e fecha pelo cabeçalho (`h3 > button`, `aria-expanded`); só o HEAD começa aberto.
+  Dentro, "arquivos" por tema, linhas `+`/`-`, as métricas como linhas de destaque e a stack em badges.
+- **Para editar o diff** (`experience.timeline[].files` em `shared/i18n/locales/{pt,en}/common.json`):
+  1. acrescente uma string em `lines`: `"+ o que entrou"` ou `"- o que saiu"` (mesma posição em pt e en);
+  2. para um tema novo, acrescente `{ "path": "arquivo.ext", "lines": [...] }`; o `+N -M` se recalcula sozinho.
 - **Hash decorativo:** FNV-1a do `id` da experiência (7 hex). Estável, não é dado real; `aria-hidden`, assim
   como o selo `HEAD → main` (a informação "atual" já vem no período: "Atualmente"/"Present").
 - **Layout:** coluna única alinhada à esquerda em desktop e mobile (escolhida em vez da timeline alternada: lê como
