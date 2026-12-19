@@ -169,3 +169,96 @@ for (const [name, dates, shown] of [
 		expect(errors).toEqual([]);
 	});
 }
+
+test("convite do Run: só na primeira visita, fecha pelo teclado e não desloca nada", async ({ page }) => {
+	const invite = page.getByTestId("run-invite");
+	const run = page.locator("#hero").getByRole("button", { name: "Run" });
+	await expect(invite).toContainText("click Run to see the compiled version");
+	await expect(run).toHaveAttribute("aria-describedby", /.+/);
+	const badges = page.locator("#hero ul").last();
+	const before = await badges.boundingBox();
+	await run.focus();
+	await page.keyboard.press("Tab");
+	await expect(page.getByRole("button", { name: "Close tip" })).toBeFocused();
+	await page.keyboard.press("Enter");
+	await expect(invite).toHaveCount(0);
+	await expect(run).toBeFocused();
+	expect(await badges.boundingBox()).toEqual(before);
+	await page.reload();
+	await expect(run).toBeVisible();
+	await expect(invite).toHaveCount(0);
+});
+
+test("convite do Run some ao usar o Run, também depois de voltar", async ({ page }) => {
+	const run = page.locator("#hero").getByRole("button", { name: "Run" });
+	await run.click();
+	await expect(page).toHaveURL(/#\/run$/);
+	await page.goBack();
+	await expect(run).toBeVisible();
+	await expect(page.getByTestId("run-invite")).toHaveCount(0);
+});
+
+test("convite do Run não aparece para quem entra por #/run", async ({ page }) => {
+	await page.evaluate(() => localStorage.clear());
+	await page.goto("about:blank");
+	await page.goto("./#/run");
+	await page.getByRole("button", { name: "Stop" }).click();
+	await expect(page.locator("#hero")).toBeVisible();
+	await expect(page.getByTestId("run-invite")).toHaveCount(0);
+});
+
+test("convite do Run funciona sem localStorage", async ({ page }) => {
+	const errors: string[] = [];
+	page.on("pageerror", (error) => errors.push(error.message));
+	await page.addInitScript(() => {
+		const original = Storage.prototype.getItem;
+		Storage.prototype.getItem = function (key: string) {
+			if (key === "caio-run-invite") throw new Error("blocked");
+			return original.call(this, key);
+		};
+		const write = Storage.prototype.setItem;
+		Storage.prototype.setItem = function (key: string, value: string) {
+			if (key === "caio-run-invite") throw new Error("blocked");
+			write.call(this, key, value);
+		};
+	});
+	await page.reload();
+	await page.getByRole("button", { name: "Close tip" }).click();
+	await expect(page.getByTestId("run-invite")).toHaveCount(0);
+	expect(errors).toEqual([]);
+});
+
+for (const [width, height] of [[360, 800], [390, 844], [768, 1024], [1440, 900]]) {
+	test(`convite do Run em ${width}px não cobre nome nem CTAs`, async ({ page }, testInfo) => {
+		test.skip(testInfo.project.name === "mobile", "define a própria largura");
+		await page.setViewportSize({ width, height });
+		// carrega já na largura testada (a altura do terminal anima ao redimensionar) e como primeira visita
+		await page.evaluate(() => localStorage.clear());
+		await page.reload({ waitUntil: "networkidle" });
+		// em 360 e 768 o próprio botão nasce atrás do terminal: o balão aparece junto ao rolar
+		if (width === 360 || width === 768) {
+			await page
+				.locator("#hero")
+				.getByRole("button", { name: "Run" })
+				.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+		}
+		const box = (await page.getByTestId("run-invite").boundingBox())!;
+		expect(box.x).toBeGreaterThanOrEqual(0);
+		expect(box.x + box.width).toBeLessThanOrEqual(width);
+		// uma linha só, inteiro acima do terminal
+		expect(box.height).toBeLessThanOrEqual(40);
+		const terminal = (await page.getByTestId("debug-terminal").boundingBox())!;
+		expect(box.y + box.height).toBeLessThanOrEqual(terminal.y);
+		for (const target of [
+			page.locator("#hero h1"),
+			page.getByRole("button", { name: /CV/ }),
+			page.locator("#hero a[href='#projects']"),
+			page.locator("#hero").getByRole("button", { name: "Run" }),
+		]) {
+			const other = (await target.boundingBox())!;
+			const overlap =
+				box.x < other.x + other.width && other.x < box.x + box.width && box.y < other.y + other.height && other.y < box.y + box.height;
+			expect(overlap).toBe(false);
+		}
+	});
+}

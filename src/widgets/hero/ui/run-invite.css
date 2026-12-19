@@ -1,0 +1,58 @@
+/* Convite do Run: balão sob o botão, fora do fluxo (sem layout shift). */
+.run-invite {
+	position: absolute;
+	top: calc(100% + 0.625rem);
+	/* começa na borda do texto, à esquerda do `caio.run()` */
+	left: -5.25rem;
+	z-index: 10;
+	display: flex;
+	align-items: flex-start;
+	gap: 0.25rem;
+	width: max-content;
+	max-width: min(22rem, calc(100vw - 3rem));
+}
+
+@media (max-width: 379px) {
+	.run-invite > span {
+		font-size: 0.625rem;
+	}
+}
+
+/* telas estreitas: sobram poucos px entre o botão e o terminal fixo */
+@media (max-width: 1023px) {
+	.run-invite {
+		top: calc(100% + 0.375rem);
+		padding-block: 0;
+		align-items: center;
+	}
+}
+
+/* seta apontando para o botão */
+.run-invite::before {
+	content: "";
+	position: absolute;
+	top: -0.3125rem;
+	left: calc(5.25rem + 1.9rem);
+	width: 0.5rem;
+	height: 0.5rem;
+	border-top: 1px solid var(--brand);
+	border-left: 1px solid var(--brand);
+	background: var(--surface);
+	rotate: 45deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.run-invite-pulse {
+		animation: run-invite-pulse 2.4s ease-out infinite;
+	}
+}
+
+@keyframes run-invite-pulse {
+	0% {
+		box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand) 55%, transparent);
+	}
+	70%,
+	100% {
+		box-shadow: 0 0 0 0.5rem transparent;
+	}
+}

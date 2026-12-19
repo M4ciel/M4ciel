@@ -46,6 +46,8 @@ export async function makeDeterministic(page: Page) {
 	await mockGithub(page);
 	// Sem movimento: os prints não podem pegar elementos no meio da entrada.
 	await page.emulateMedia({ reducedMotion: "reduce" });
+	// fora dos prints: o convite do Run só aparece na primeira visita
+	await page.addInitScript(() => localStorage.setItem("caio-run-invite", "1"));
 	await page.addInitScript(() => {
 		const css =
 			"*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}";
