@@ -180,7 +180,8 @@ de arquivo não cabem em tablet e os números ficariam sobre o conteúdo).
 - Guias estilo devtools no nome: margin tracejada, padding hachurado e valores **medidos** (computados +
   `ResizeObserver`). Plenas por 3 s no load, no hover e no toque; depois linhas a 30% e rótulos a 80% de opacidade.
 
-- Janela da foto (abaixo de 1024 px: do peito para cima, com folga sobre a cabeça): abas `profile.webp` | `profile.json` (padrão WAI-ARIA de abas), foto em cinza que ganha cor
+- Janela da foto (abaixo de 1024 px: do peito para cima, com folga sobre a cabeça; altura e largura contidas
+  para nome, CTAs, Run e o convite ficarem acima do terminal no load em 360x800, 390x844 e 768x1024): abas `profile.webp` | `profile.json` (padrão WAI-ARIA de abas), foto em cinza que ganha cor
   no hover e brilho difuso do destaque (`shadow-glow`).
 
 - **Convite do Run** (só na primeira visita): balão mono sob o botão, com seta e pulso sutil (sem pulso com

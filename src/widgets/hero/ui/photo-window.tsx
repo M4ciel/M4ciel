@@ -39,7 +39,7 @@ export function PhotoWindow() {
 	const entries = Object.entries(profile);
 
 	return (
-		<div className="order-first mx-auto w-full max-w-sm lg:mx-0 overflow-hidden rounded-xl border border-border-strong bg-surface shadow-glow lg:order-none lg:max-w-[20rem]">
+		<div className="order-first mx-auto w-full max-w-sm sm:max-w-xs lg:mx-0 overflow-hidden rounded-xl border border-border-strong bg-surface shadow-glow lg:order-none lg:max-w-[20rem]">
 			<div role="tablist" aria-label={t("hero.photoSource")} className="flex border-b border-border bg-glass">
 				{TABS.map((tab) => (
 					<button
@@ -66,7 +66,7 @@ export function PhotoWindow() {
 			</div>
 
 			{/* a altura fica no contêiner: as duas abas têm a mesma; abaixo de 1024px a foto é enquadrada do peito para cima */}
-			<div className="relative h-56 sm:h-72 lg:aspect-[4/5] lg:h-auto">
+			<div className="relative h-56 max-[379px]:h-52 lg:aspect-[4/5] lg:h-auto">
 				<div
 					role="tabpanel"
 					id={`${id}-panel-webp`}

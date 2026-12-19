@@ -235,13 +235,6 @@ for (const [width, height] of [[360, 800], [390, 844], [768, 1024], [1440, 900]]
 		// carrega já na largura testada (a altura do terminal anima ao redimensionar) e como primeira visita
 		await page.evaluate(() => localStorage.clear());
 		await page.reload({ waitUntil: "networkidle" });
-		// em 360 e 768 o próprio botão nasce atrás do terminal: o balão aparece junto ao rolar
-		if (width === 360 || width === 768) {
-			await page
-				.locator("#hero")
-				.getByRole("button", { name: "Run" })
-				.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
-		}
 		const box = (await page.getByTestId("run-invite").boundingBox())!;
 		expect(box.x).toBeGreaterThanOrEqual(0);
 		expect(box.x + box.width).toBeLessThanOrEqual(width);
