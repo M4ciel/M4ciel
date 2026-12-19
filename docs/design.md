@@ -183,6 +183,9 @@ de arquivo não cabem em tablet e os números ficariam sobre o conteúdo).
 - Janela da foto (abaixo de 1024 px: do peito para cima, com folga sobre a cabeça): abas `profile.webp` | `profile.json` (padrão WAI-ARIA de abas), foto em cinza que ganha cor
   no hover e brilho difuso do destaque (`shadow-glow`).
 
+- **Convite do Run** (só na primeira visita): balão mono sob o botão, com seta e pulso sutil (sem pulso com
+  movimento reduzido); fecha no X ou Esc, some ao usar o Run ou entrar em `#/run`; lembrado em `localStorage`.
+  Fica fora do fluxo (sem layout shift) e não cobre nome nem CTAs.
 - `caio.run()` + **Run** escreve nome, cargo, stack e como baixar o CV no terminal (sem repetir em cliques
   seguidos); como o terminal é `aria-hidden`, o resultado também vai para uma região `role="status"`.
 - Linha de status: último push entre os repositórios exibidos no site (fora o do próprio site; mesma query de projetos). Some se o push tiver mais de 90 dias.

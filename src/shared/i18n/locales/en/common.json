@@ -35,7 +35,9 @@
 		"photoSource": "Profile format",
 		"lastPush": "last push {{when}}",
 		"run": {
-			"announce": "Building the product version. Use the Stop button to come back."
+			"announce": "Building the product version. Use the Stop button to come back.",
+			"invite": "// click Run to see the compiled version",
+			"dismiss": "Close tip"
 		}
 	},
 	"about": {

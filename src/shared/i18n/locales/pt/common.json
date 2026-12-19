@@ -35,7 +35,9 @@
 		"photoSource": "Formato do perfil",
 		"lastPush": "último push {{when}}",
 		"run": {
-			"announce": "Compilando a versão produto. Para voltar, use o botão Stop."
+			"announce": "Compilando a versão produto. Para voltar, use o botão Stop.",
+			"invite": "// clique em Run para ver a versão compilada",
+			"dismiss": "Fechar dica"
 		}
 	},
 	"about": {
