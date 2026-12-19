@@ -111,7 +111,21 @@
 					"Desenvolvimento e evolução de software em equipe de engenharia."
 				],
 				"metrics": [],
-				"stack": []
+				"stack": [],
+				"files": [
+					{
+						"path": "carreira.md",
+						"lines": [
+							"+ Desenvolvimento de software em uma equipe de engenharia na John Deere."
+						]
+					},
+					{
+						"path": "software.ts",
+						"lines": [
+							"+ Desenvolvimento e evolução de software em equipe de engenharia."
+						]
+					}
+				]
 			},
 			{
 				"id": "datahub-2025",
@@ -148,6 +162,27 @@
 					"Python",
 					"PostgreSQL",
 					"GCP"
+				],
+				"files": [
+					{
+						"path": "carreira.md",
+						"lines": [
+							"+ Modernizei fluxos de ingestão e transformação no ecossistema Apache Airflow da Datahub para clientes fintech."
+						]
+					},
+					{
+						"path": "airflow/dags.py",
+						"lines": [
+							"+ Atualizei DAGs no Apache Airflow aplicando modularização, versionamento e boas práticas."
+						]
+					},
+					{
+						"path": "pipelines.py",
+						"lines": [
+							"+ Implementei multithreading em rotinas críticas, acelerando a ingestão e transformação.",
+							"+ Reduzi mais de 10h em uma carga de 1M de registros e fortaleci observabilidade, logging estruturado e segurança."
+						]
+					}
 				]
 			},
 			{
@@ -186,6 +221,32 @@
 					"dbt",
 					"BigQuery",
 					"PostgreSQL"
+				],
+				"files": [
+					{
+						"path": "carreira.md",
+						"lines": [
+							"+ Desenhei e implementei a Modern Data Stack combinando ingestão, modelagem e governança na Avod Tech."
+						]
+					},
+					{
+						"path": "airflow/ingestao.py",
+						"lines": [
+							"+ Estruturei ingestões com Airflow, Airbyte e dbt orquestrando a camada semântica no BigQuery."
+						]
+					},
+					{
+						"path": "pipelines.py",
+						"lines": [
+							"+ Reduzi em 50% o tempo de ingestão com pipelines escaláveis e padrões operacionais."
+						]
+					},
+					{
+						"path": "data_lake.sql",
+						"lines": [
+							"+ Liderei a migração de cargas PostgreSQL para data lakes em nuvem, garantindo governança e acessibilidade."
+						]
+					}
 				]
 			},
 			{
@@ -224,12 +285,38 @@
 					"PostgreSQL",
 					"Next.js",
 					"Scrum"
+				],
+				"files": [
+					{
+						"path": "carreira.md",
+						"lines": [
+							"+ Atuei no projeto Suvinil sustentando backend (Node.js, AWS Lambda, PostgreSQL) e frontend (Next.js)."
+						]
+					},
+					{
+						"path": "lambda/servicos.ts",
+						"lines": [
+							"+ Mantive e evoluí serviços em Node.js + AWS Lambda que suportavam o B2B da Suvinil."
+						]
+					},
+					{
+						"path": "web/suvinil.tsx",
+						"lines": [
+							"+ Dei sustentação ao frontend em Next.js resolvendo incidentes críticos."
+						]
+					},
+					{
+						"path": "docs/onboarding.md",
+						"lines": [
+							"+ Padronizei documentação técnica e playbooks de onboarding, reduzindo ramp-up."
+						]
+					}
 				]
 			},
 			{
 				"id": "goflux-2021",
 				"company": "GoFlux",
-				"role": "Líder técnico · Fullstack",
+				"role": "Desenvolvedor FullStack",
 				"badge": "Marketplace logístico",
 				"period": {
 					"start": "01/08/2021",
@@ -262,6 +349,32 @@
 					"Golang",
 					"Fiber",
 					"AWS"
+				],
+				"files": [
+					{
+						"path": "carreira.md",
+						"lines": [
+							"+ Liderei a squad logística entregando produtos de frete, negociação e marketplace."
+						]
+					},
+					{
+						"path": "equipe.md",
+						"lines": [
+							"+ Gerenciei uma squad com sete devs, além de UX e QA, definindo rituais e cadência."
+						]
+					},
+					{
+						"path": "api/fretes.ts",
+						"lines": [
+							"+ Construí APIs em NestJS e serviços em Golang que suportavam fluxos de frete e precificação."
+						]
+					},
+					{
+						"path": "arquitetura.go",
+						"lines": [
+							"+ Defini arquitetura, code review e padrões de clean code adotados pelo time."
+						]
+					}
 				]
 			},
 			{
@@ -299,6 +412,27 @@
 					"Node.js",
 					"Vue.js",
 					"MySQL"
+				],
+				"files": [
+					{
+						"path": "carreira.md",
+						"lines": [
+							"+ Construí plataforma de gestão Adsense para streamers e creators."
+						]
+					},
+					{
+						"path": "adsense.php",
+						"lines": [
+							"+ Desenvolvi a solução com Laravel, Node.js/Vue.js e MySQL.",
+							"+ Otimizei fluxos de gestão de anúncios aumentando a monetização para streamers."
+						]
+					},
+					{
+						"path": "kanban.md",
+						"lines": [
+							"+ Entreguei funcionalidades em fluxo Kanban focado em entrega contínua."
+						]
+					}
 				]
 			},
 			{
@@ -335,9 +469,41 @@
 					".NET",
 					"SOAP",
 					"SQL Server"
+				],
+				"files": [
+					{
+						"path": "carreira.md",
+						"lines": [
+							"+ Desenvolvi serviços backend sustentando a operação fabril e integrações."
+						]
+					},
+					{
+						"path": "soap/servicos.cs",
+						"lines": [
+							"+ Construí serviços em .NET com webservices SOAP para sistemas da fábrica."
+						]
+					},
+					{
+						"path": "integracoes.cs",
+						"lines": [
+							"+ Garantí integrações entre equipamentos e sistemas corporativos."
+						]
+					},
+					{
+						"path": "suporte.md",
+						"lines": [
+							"+ Prestei suporte técnico e onboarding para novos desenvolvedores."
+						]
+					}
 				]
 			}
-		]
+		],
+		"diff": {
+			"metricsFile": "resultados.log",
+			"added": "linhas adicionadas",
+			"removed": "linhas removidas",
+			"removedLine": "removido"
+		}
 	},
 	"dataJourney": {
 		"label": "JORNADA DE DADOS · journey.sql",
