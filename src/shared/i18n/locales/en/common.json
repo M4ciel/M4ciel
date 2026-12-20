@@ -114,12 +114,6 @@
 				"stack": [],
 				"files": [
 					{
-						"path": "career.md",
-						"lines": [
-							"+ Software development within an engineering team at John Deere."
-						]
-					},
-					{
 						"path": "software.ts",
 						"lines": [
 							"+ Developing and evolving software as part of an engineering team."

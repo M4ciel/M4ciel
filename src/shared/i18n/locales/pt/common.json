@@ -114,12 +114,6 @@
 				"stack": [],
 				"files": [
 					{
-						"path": "carreira.md",
-						"lines": [
-							"+ Desenvolvimento de software em uma equipe de engenharia na John Deere."
-						]
-					},
-					{
 						"path": "software.ts",
 						"lines": [
 							"+ Desenvolvimento e evolução de software em equipe de engenharia."

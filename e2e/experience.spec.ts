@@ -100,4 +100,12 @@ test.describe("seção Experience (git log)", () => {
 		await page.getByRole("button", { name: /^PT,/ }).click();
 		await expect(goflux).toContainText("Desenvolvedor FullStack — GoFlux");
 	});
+
+	test("John Deere tem uma única linha, sem arquivo vazio", async ({ page }) => {
+		const head = page.locator("#experience ol > li").first();
+		await expect(head.locator("li[data-sign]")).toHaveCount(1);
+		await expect(head).toContainText("software.ts");
+		await expect(head).not.toContainText("career.md");
+		await expect(head.getByTestId("exp-stats")).toHaveText("+1-0");
+	});
 });
