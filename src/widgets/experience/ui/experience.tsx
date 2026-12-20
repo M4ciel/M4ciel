@@ -1,12 +1,13 @@
 import { useTranslation } from "react-i18next";
 import { useScrollDraw } from "../model/use-scroll-draw";
-import { shortHash, useExperience } from "@/entities/experience";
+import { Commit } from "./commit";
+import { useExperience } from "@/entities/experience";
 import { cn } from "@/shared/lib";
-import { Badge, Card, Reveal, SectionHeading } from "@/shared/ui";
+import { Reveal, SectionHeading } from "@/shared/ui";
 
 /**
  * Experiência como `git log`: linha vertical com nós, a posição atual como
- * `HEAD → main` e as anteriores como commits. Coluna única (alinhada à
+ * `HEAD → main` (aberta) e as anteriores como commits fechados. Coluna única (alinhada à
  * esquerda) em qualquer largura: lê como um log e não disputa espaço com a
  * margem de números de linha.
  */
@@ -56,114 +57,9 @@ const Experience = () => {
 										)}
 									/>
 									<Reveal>
-										<Card
-											className={cn(
-												"hover:border-brand/40 gap-3 px-5 py-5 transition-colors",
-												isHead && "border-brand/60",
-											)}
-										>
-											<div className="text-fg-muted flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
-												<span
-													aria-hidden="true"
-													data-testid="exp-hash"
-													className="text-brand-ink"
-												>
-													{shortHash(item.id)}
-												</span>
-												{isHead && (
-													<span
-														aria-hidden="true"
-														className="border-brand/50 text-brand-ink rounded border px-1.5 py-0.5"
-													>
-														HEAD → main
-													</span>
-												)}
-												<span>
-													{formatPeriod(item.period)}
-												</span>
-												<span>· {item.location}</span>
-												<Badge variant="secondary">
-													{item.badge}
-												</Badge>
-											</div>
-
-											<h3 className="text-lg font-semibold tracking-tight md:text-xl">
-												<span
-													aria-hidden="true"
-													className="text-fg-muted font-mono"
-												>
-													feat:{" "}
-												</span>
-												{item.role} — {item.company}
-											</h3>
-
-											<p className="text-fg-muted text-sm md:text-base">
-												{item.context}
-											</p>
-
-											<ul className="text-fg space-y-1.5 text-sm">
-												{item.achievements.map(
-													(achievement) => (
-														<li
-															key={`${item.id}-${achievement}`}
-															className="flex items-start gap-2.5"
-														>
-															<span
-																aria-hidden="true"
-																className="bg-brand mt-2 size-1 shrink-0 rounded-full"
-															/>
-															<span>
-																{achievement}
-															</span>
-														</li>
-													),
-												)}
-											</ul>
-
-											{item.metrics.length > 0 && (
-												<div
-													data-testid="exp-metrics"
-													className="grid grid-cols-3 gap-2 pt-1 sm:gap-3"
-												>
-													{item.metrics.map(
-														(metric) => (
-															<div
-																key={`${item.id}-${metric.label}`}
-																className="border-border bg-glass rounded-lg border px-2.5 py-2 sm:px-3"
-															>
-																<p className="text-fg font-mono text-base font-semibold [overflow-wrap:anywhere] sm:text-lg">
-																	{
-																		metric.value
-																	}
-																</p>
-																<p className="text-fg-muted font-mono text-[11px] leading-snug sm:text-xs">
-																	{
-																		metric.label
-																	}
-																</p>
-															</div>
-														),
-													)}
-												</div>
-											)}
-
-											{item.stack.length > 0 && (
-												<ul
-													data-testid="exp-stack"
-													className="flex flex-wrap gap-2 pt-1"
-												>
-													{item.stack.map((tech) => (
-														<li
-															key={`${item.id}-${tech}`}
-														>
-															<Badge variant="outline">
-																{tech}
-															</Badge>
-														</li>
-													))}
-												</ul>
-											)}
-										</Card>
+										<div>
+											<Commit item={item} period={formatPeriod(item.period)} isHead={isHead} />
+										</div>
 									</Reveal>
 								</li>
 							);

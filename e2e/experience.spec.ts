@@ -62,4 +62,50 @@ test.describe("seção Experience (git log)", () => {
 		await expect(section.locator("ol > li").first()).toContainText("Engenheiro de Software — John Deere");
 		await expect(section.locator("ol > li").first()).toContainText("Atualmente");
 	});
+
+	test("HEAD aberto, demais fechados; o cabeçalho abre por teclado e loga git.show", async ({ page }) => {
+		const items = page.locator("#experience ol > li");
+		const header = (n: number) => items.nth(n).getByRole("button");
+		await expect(header(0)).toHaveAttribute("aria-expanded", "true");
+		for (let i = 1; i < COMPANIES.length; i++) await expect(header(i)).toHaveAttribute("aria-expanded", "false");
+		await expect(items.nth(1).getByTestId("exp-diff")).toBeHidden();
+
+		const hash = (await items.nth(1).getByTestId("exp-hash").innerText()).trim();
+		await header(1).focus();
+		await page.keyboard.press("Enter");
+		await expect(header(1)).toHaveAttribute("aria-expanded", "true");
+		await expect(items.nth(1).getByTestId("exp-diff")).toBeVisible();
+		await expect(page.getByTestId("debug-terminal")).toContainText(`git.show  ${hash}`);
+		await page.keyboard.press("Space");
+		await expect(items.nth(1).getByTestId("exp-diff")).toBeHidden();
+	});
+
+	test("diff: arquivos, linhas + vindas do texto, métricas e contagem; nenhuma linha - inventada", async ({ page }) => {
+		const datahub = page.locator("#experience ol > li").nth(1);
+		await datahub.getByRole("button").click();
+		for (const path of ["career.md", "airflow/dags.py", "pipelines.py", "results.log"]) {
+			await expect(datahub).toContainText(path);
+		}
+		await expect(datahub.locator("li[data-sign='+']")).toHaveCount(4);
+		await expect(datahub.getByTestId("exp-metrics").locator("li")).toHaveCount(3);
+		await expect(datahub.getByTestId("exp-stats")).toHaveText("+7-0");
+		await expect(page.locator("#experience li[data-sign='-']")).toHaveCount(0);
+		await expect(datahub.getByRole("button")).toHaveAccessibleName(/7 lines added, 0 lines removed/);
+	});
+
+	test("GoFlux aparece como FullStack Developer, em pt e en", async ({ page }) => {
+		const goflux = page.locator("#experience ol > li").nth(4);
+		await expect(goflux).toContainText("FullStack Developer — GoFlux");
+		await expect(goflux.getByRole("button")).not.toContainText("Tech Lead");
+		await page.getByRole("button", { name: /^PT,/ }).click();
+		await expect(goflux).toContainText("Desenvolvedor FullStack — GoFlux");
+	});
+
+	test("John Deere tem uma única linha, sem arquivo vazio", async ({ page }) => {
+		const head = page.locator("#experience ol > li").first();
+		await expect(head.locator("li[data-sign]")).toHaveCount(1);
+		await expect(head).toContainText("software.ts");
+		await expect(head).not.toContainText("career.md");
+		await expect(head.getByTestId("exp-stats")).toHaveText("+1-0");
+	});
 });

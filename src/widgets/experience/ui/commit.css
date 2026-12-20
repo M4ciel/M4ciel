@@ -1,0 +1,13 @@
+/* O diff entra ao abrir (a animação recomeça sempre que `hidden` sai). */
+@media (prefers-reduced-motion: no-preference) {
+	.commit-body:not([hidden]) {
+		animation: commit-open 220ms var(--ease-out-soft);
+	}
+}
+
+@keyframes commit-open {
+	from {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+}
